@@ -178,19 +178,19 @@ export const milestones = [
 /* ------------------------------------------------------------------ */
 
 export const capabilityDetails = [
-  {
-    title: "Product strategy",
-    body: "We start with the shopper and the shelf: category gaps, price architecture and the story a product needs to tell to earn its place.",
-    points: ["Category & trend research", "Price-point planning", "Range architecture"],
-  },
+  // {
+  //   title: "Product strategy",
+  //   body: "We start with the shopper and the shelf: category gaps, price architecture and the story a product needs to tell to earn its place.",
+  //   points: ["Category & trend research", "Price-point planning", "Range architecture"],
+  // },
   {
     title: "Custom formulation & R&D",
-    body: "We develop distinctive, high-performance formulas through thoughtful research, innovation, and a deep understanding of evolving beauty and personal-care needs.",
+    body: " We Develop Distinctive, High-Performance Formulas Through Thoughtful Research & Innovation.",
     points: ["In-house chemists", "Fragrance development", "Stability & compatibility testing"],
   },
   {
     title: "Brand design & artwork",
-    body: "From naming and identity to finished artwork, we create brands with a clear point of view and packaging that stands out on shelf.",
+    body: "From concept to finished product, we create brands with a clear point of view and packaging that stands out on shelf.",
     points: ["Naming & identity", "Packaging artwork", "Regulatory copy"],
   },
   {
@@ -200,19 +200,19 @@ export const capabilityDetails = [
   },
   {
     title: "Manufacturing",
-    body: "With 30 years of manufacturing experience, we produce the finished product ourselves, keeping quality and timelines in our hands.",
+    body: "With decades of manufacturing experience, we produce the finished product ourselves, keeping quality, costs and timelines in our hands.",
     points: ["Batching & filling", "Scalable production runs", "Flexible minimums"],
   },
   {
     title: "Quality control",
-    body: "Every batch is checked against specification, from raw materials through finished goods, so products perform the same every time.",
+    body: "Quality is built into every stage of production, from incoming ingredients to finished products. Our checks help ensure each product meets industry standards for consistency and performance.",
     points: ["Raw material testing", "In-process checks", "Finished-goods release"],
   },
-  {
-    title: "Fulfillment & replenishment",
-    body: "We ship to retailers nationwide and keep shelves stocked with dependable replenishment programs.",
-    points: ["Retail-ready shipping", "Replenishment planning", "Nationwide distribution"],
-  },
+  // {
+  //   title: "Fulfillment & replenishment",
+  //   body: "We ship to retailers nationwide and keep shelves stocked with dependable replenishment programs.",
+  //   points: ["Retail-ready shipping", "Replenishment planning", "Nationwide distribution"],
+  // },
 ];
 
 /* ------------------------------------------------------------------ */

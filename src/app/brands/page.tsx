@@ -32,7 +32,7 @@ export default function BrandsPage() {
               Thoughtfully Made.
             </>
           }
-          intro="Explore our family of beauty and personal-care brands. Each has its own personality, ingredient story and product focus, creating distinct collections for different consumers and everyday routines."
+          intro="Each brand has its own personality, ingredient story and product focus, creating distinct collections for different consumers and everyday routines."
           // aside={<CircleBadge href="#brand-list" label="Meet the Brands" />}
         />
 

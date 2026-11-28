@@ -40,7 +40,7 @@ export default function ProductsPage() {
               Fresh Perspectives.
             </>
           }
-          intro="We develop across core beauty and personal-care categories, creating products that connect a clear consumer need with a distinctive brand experience."
+          intro="We bring premium formulas to everyday categories, with products designed to feel as good as they perform."
           aside={<CircleBadge href="#categories" label="Browse Categories" />}
         >
           <nav aria-label="Categories" className="mt-14">

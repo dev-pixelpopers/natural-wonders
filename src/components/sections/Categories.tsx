@@ -206,17 +206,16 @@ export function Categories() {
         </h2>
         <div ref={descriptionRef} className="flex max-w-[492px] flex-col gap-4 lg:text-right">
           <p className="text-body text-white">
-            We develop across core beauty and personal-care categories, creating products that connect
-            a clear consumer need with a distinctive brand experience.
+            We bring premium formulas to everyday categories, with products designed to feel as good as they perform.
           </p>
-          <div>
+          {/* <div>
             <Link
               href="/categories"
               className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-mint hover:underline"
             >
               View All Categories Catalog →
             </Link>
-          </div>
+          </div> */}
         </div>
       </div>
 

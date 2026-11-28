@@ -30,7 +30,7 @@ export default function CategoriesPage() {
               Everyday Essentials.
             </>
           }
-          intro="We develop across core beauty and personal-care categories, creating everyday essentials with standout formulas, distinctive fragrances, and accessible price points."
+          intro="We bring premium formulas to everyday categories, with products designed to feel as good as they perform."
           // aside={<CircleBadge href="#categories-catalog" label="Browse Catalog" />}
         >
           {/* <nav aria-label="Categories" className="mt-14">

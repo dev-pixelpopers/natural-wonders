@@ -90,10 +90,7 @@ export default function Hero() {
 
       <div className="relative mx-auto mt-[10px] flex flex-col items-center gap-10 px-4 pb-24 xl:block xl:pb-[96px]">
         <p className="hero-desc mx-auto max-w-[945px] text-center text-lead text-cream opacity-0">
-          Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing
-          products from concept to shelf. We combine thoughtful formulas, carefully chosen
-          ingredients and distinctive packaging with an integrated approach designed for speed to
-          market.
+          Natural Wunderz is a Southern California beauty and personal care company with a family of brands sold at retailers nationwide. As a brand builder and manufacturer, we bring thoughtful formulas, carefully chosen ingredients and distinctive packaging to market.
         </p>
         {/* <ExploreBrandsBadge className="hero-button xl:absolute xl:top-[8px] xl:right-[100px] translate-y-[120%] opacity-0" /> */}
       </div>

@@ -383,11 +383,11 @@ export const portfolioFilters = [
 
 /** "Why brands" fan, left to right. Offsets are from the centre card, in Figma px. */
 export const pillars = [
-  { label: "Thoughtful Products. Accessible Prices.", icon: img("icon-accessible-prices.png"), x: -647, y: 173, rotate: -29.21, labelWidth: 228, size: 25 },
-  { label: "Formula & Fragrance Expertise", icon: img("icon-formula.png"), x: -330, y: 41, rotate: -15, labelWidth: 228, size: 25 },
+  { label: "Quality at the Right Price.", icon: img("icon-accessible-prices.png"), x: -647, y: 173, rotate: -29.21, labelWidth: 228, size: 25 },
+  { label: "Formulation & Packaging", icon: img("icon-formula.png"), x: -330, y: 41, rotate: -15, labelWidth: 228, size: 25 },
   { label: "Manufacturers Behind the Brands", icon: img("icon-manufacturing.png"), x: 0, y: 0, rotate: 0, labelWidth: 235, size: 30 },
-  { label: "Brands With a Clear Point of View", icon: img("icon-clear-pov.png"), x: 330, y: 41, rotate: 15, labelWidth: 184, size: 25 },
-  { label: "Fastest to Market", icon: img("icon-fastest-market.png"), x: 648, y: 177, rotate: 30, labelWidth: 141, size: 25 },
+  { label: "Built for the Shelf", icon: img("icon-clear-pov.png"), x: 330, y: 41, rotate: 15, labelWidth: 184, size: 25 },
+  { label: "Speed to Market", icon: img("icon-fastest-market.png"), x: 648, y: 177, rotate: 30, labelWidth: 141, size: 25 },
 ];
 
 /** Retailer logos: white silhouettes, sizes and vertical offsets from Figma. */
@@ -406,13 +406,13 @@ export const retailers = [
 ];
 
 export const capabilities = [
-  "Product strategy",
+  // "Product strategy",
   "Custom formulation & R&D",
   "Brand design & artwork",
   "Packaging & sourcing",
   "Manufacturing",
   "Quality control",
-  "Fulfillment & replenishment",
+  // "Fulfillment & replenishment",
 ];
 
 export type Testimonial = {

@@ -191,22 +191,21 @@ export function Categories() {
     <section id="categories" ref={sectionRef} className="relative z-10 py-[clamp(60px,7vw,120px)]">
       {/* Section Header */}
       <div className="flex flex-col gap-6 px-4 sm:px-[94px] lg:flex-row lg:items-start lg:justify-between lg:pr-[100px]">
-        <h2 ref={headingRef} className="max-w-[1117px] font-valturin text-display text-white uppercase">
-          Everyday Categories. Fresh Perspectives.
+        <h2 ref={headingRef} className="max-w-[700px] font-valturin text-display text-white uppercase">
+          What We Make
         </h2>
-        <div ref={descriptionRef} className="flex max-w-[492px] flex-col gap-4 lg:text-right">
+        <div ref={descriptionRef} className="flex max-w-[350px] flex-col gap-4 lg:text-right">
           <p className="text-body text-white">
-            We develop across core beauty and personal-care categories, creating products that connect
-            a clear consumer need with a distinctive brand experience.
+            We bring premium formulas to everyday categories, with products designed to feel as good as they perform.
           </p>
-          <div>
+          {/* <div>
             <Link
               href="/categories"
               className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-mint hover:underline"
             >
               View All Categories Catalog →
             </Link>
-          </div>
+          </div> */}
         </div>
       </div>
 

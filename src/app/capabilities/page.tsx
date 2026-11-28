@@ -13,7 +13,7 @@ import { privateLabelSteps, stats } from "@/data/pages";
 export const metadata: Metadata = {
   title: "Capabilities",
   description:
-    "Product strategy, custom formulation, brand design, sourcing, manufacturing, quality control and fulfillment: the integrated capabilities behind Natural Wunderz.",
+    "custom formulation, brand design, sourcing, manufacturing, quality control and fulfillment: the integrated capabilities behind Natural Wunderz.",
 };
 
 export default function CapabilitiesPage() {

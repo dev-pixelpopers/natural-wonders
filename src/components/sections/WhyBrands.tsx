@@ -162,15 +162,13 @@ export function WhyBrands() {
           data-why-heading
           className="mx-auto max-w-[1426px] text-center font-valturin text-display text-white uppercase leading-[1]"
         >
-          Thoughtful Products, From Formula to Shelf.
+          Why Work With Us?
         </h2>
         <p
           data-why-intro
           className="mx-auto mt-[50px] max-w-[1049px] text-center text-body text-white lg:mt-[min(50px,3.5vh)]"
         >
-          Natural Wunderz develops and manufactures beauty and personal-care products with a clear
-          sense of who they are for and what makes them different. We bring the formula, the brand and
-          the finished product together, creating collections with purpose and a direct path to market.
+          We build products around what shoppers need. With decades of manufacturing experience, we bring formulation, packaging and production together to get well-made products onto shelves faster and at price points that work.
         </p>
 
         {/* Fan of pillars on large screens, a simple grid below */}
@@ -205,9 +203,7 @@ export function WhyBrands() {
           data-why-outro
           className="mx-auto mt-16 max-w-[479px] text-center text-[18px] leading-[1.35] text-white lg:mt-[min(126px,9vh)]"
         >
-          With 30 years of manufacturing experience, we make the products behind our brands. From
-          developing the formula to producing the finished product, our direct involvement keeps the
-          original vision connected to its execution.
+    
         </p>
       </div>
     </section>

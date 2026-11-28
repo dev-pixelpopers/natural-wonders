@@ -202,9 +202,7 @@ export function Brands() {
             THOUGHTFULLY MADE.
           </h2>
           <p ref={descriptionRef} className="mt-6 ml-auto max-w-[680px] text-right text-lead sm:mt-[28px]">
-            Explore our family of beauty and personal-care brands. Each has its own personality,
-            ingredient story and product focus, creating distinct collections for different consumers
-            and everyday routines.
+            Each brand has its own personality, ingredient story and product focus, creating distinct collections for different consumers and everyday routines.
           </p>
         </div>
 

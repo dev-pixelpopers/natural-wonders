@@ -137,11 +137,7 @@ export function Reach() {
           data-reach-copy
           className="mx-auto mt-[54px] max-w-[1647px] px-4 text-center font-valturin text-statement text-white capitalize"
         >
-          Natural Wunderz is a Southern California beauty company offering
-          hair, body, and skin products. With integrated development,
-          branding, sourcing, manufacturing, and fulfillment, we scale
-          proven products and launch new concepts quickly with quality,
-          value, and shelf appeal.
+          Natural Wunderz has an established presence in stores across the United States. Today, our products are sold in stores nationwide, and that footprint continues to expand with both existing and new partners. 
         </p>
       </div>
 
