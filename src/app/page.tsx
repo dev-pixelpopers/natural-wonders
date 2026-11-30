@@ -11,6 +11,9 @@ import Hero from "@/components/sections/Hero";
 import { Reach } from "@/components/sections/Reach";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WhyBrands } from "@/components/sections/WhyBrands";
+// First draft copied from another project, kept for reference; uncomment to switch back.
+// import InstagramSection from "@/components/sections/Instagram-Section";
+import { Instagram } from "@/components/sections/Instagram";
 
 export default function Home() {
   return (
@@ -25,6 +28,8 @@ export default function Home() {
         <Reach />
         <Capabilities />
         <Testimonials />
+        {/* <InstagramSection /> */}
+        <Instagram />
         <Contact />
       </main>
       <SiteFooter />

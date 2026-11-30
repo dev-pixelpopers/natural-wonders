@@ -47,7 +47,7 @@ export function SiteFooter({ overlap = true }: SiteFooterProps) {
         <ul className="text-[18px] leading-[41px] tracking-[-0.02em] capitalize">
           {socials.map((s) => (
             <li key={s.label}>
-              <a href={s.href} className="flex items-center gap-[12px] transition-colors hover:text-mint">
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-[12px] transition-colors hover:text-mint">
                 <Image src={s.icon} alt="" width={16} height={16} className="size-[16px] brightness-0 invert" />
                 {s.label}
               </a>

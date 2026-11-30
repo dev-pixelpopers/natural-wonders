@@ -259,7 +259,7 @@ export function CapabilityExplorer() {
                       className="absolute top-[18px] left-0 hidden h-[2px] w-[31%] bg-linear-to-r from-forest to-white lg:block"
                     />
 
-                    <p className="ml-auto max-w-[70%] text-right text-body-lg text-white capitalize">
+                    <p className="ml-auto max-w-[70%] text-right text-body-lg text-white">
                       {item.body}
                     </p>
                     <ul className="mt-10 flex flex-wrap gap-3 lg:justify-end">

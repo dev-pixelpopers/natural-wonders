@@ -37,7 +37,7 @@ function CategoryCard({ category, index }: { category: Category; index: number }
       {/* Sand content card with refined offset, padding, and bold typography */}
       <div className="ml-[125px] flex h-[460px] w-[calc(100%-125px)] flex-col justify-between rounded-[26px] bg-sand pt-6 pr-5 pb-6 pl-[90px] text-forest shadow-[0_4px_30px_rgba(0,0,0,0.18)] sm:ml-[145px] sm:h-[500px] sm:w-[calc(100%-145px)] sm:rounded-[30px] sm:pt-8 sm:pr-6 sm:pb-8 sm:pl-[98px] lg:ml-[165px] lg:h-[40vh] lg:w-[calc(100%-165px)] lg:rounded-[34px] lg:pt-9 lg:pr-7 lg:pb-9 lg:pl-[108px]">
         <div  className="flex flex-col justify-center h-full">
-          <div className="flex items-center justify-between">
+          {/* <div className="flex items-center justify-between">
             <span className="font-gotham text-[11px] font-semibold tracking-[0.14em] text-sage uppercase sm:text-[12px]">
               Category {String(index + 1).padStart(2, "0")}
             </span>
@@ -47,7 +47,7 @@ function CategoryCard({ category, index }: { category: Category; index: number }
             >
               ↗
             </span>
-          </div>
+          </div> */}
 
           <h3 className="mt-2.5 font-valturin text-[28px] leading-[0.92] tracking-[-0.02em] uppercase text-forest sm:mt-3 sm:text-[34px] lg:text-[38px]">
             {category.title}

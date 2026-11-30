@@ -166,7 +166,7 @@ export function SiteHeader() {
               <ul className="flex gap-6 text-[16px] capitalize">
                 {socials.map((s) => (
                   <li key={s.label}>
-                    <a href={s.href} className="flex items-center gap-2 hover:text-mint">
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-mint">
                       <Image src={s.icon} alt="" width={16} height={16} className="size-4 brightness-0 invert" />
                       {s.label}
                     </a>

@@ -67,7 +67,7 @@ export function Capabilities() {
         setVirtualIndex((prev) => prev + 1);
         setAnimating(false);
       }, 250);
-    }, 1500);
+    }, 4000);
 
     return () => {
       clearTimeout(timer);
@@ -259,7 +259,7 @@ export function Capabilities() {
                       className="absolute top-[18px] left-0 hidden h-[2px] w-[31%] bg-linear-to-r from-forest to-white lg:block"
                     />
 
-                    <p className="ml-auto max-w-[70%] text-right text-body-lg text-white capitalize">
+                    <p className="ml-auto max-w-[70%] text-right text-body-lg text-white">
                       {item.body}
                     </p>
                   </div>
