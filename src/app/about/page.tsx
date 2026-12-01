@@ -88,11 +88,11 @@ export default function AboutPage() {
           <ul className="mx-auto grid max-w-[1650px] grid-cols-2 gap-y-14 border-y border-white/15 py-14 lg:grid-cols-4 lg:py-20">
             {stats.map((s, i) => (
               <li key={s.label} className={`flex flex-col items-center px-4 text-center ${i > 0 ? "lg:border-l lg:border-white/15" : ""}`}>
-                <p className="font-valturin text-[clamp(4rem,6vw,7.5rem)] leading-[0.9] tracking-[-0.02em] text-cream">
+                <p className="font-valturin text-[3rem] leading-[0.9] min-[420px]:text-[clamp(4rem,6vw,7.5rem)] tracking-[-0.02em] text-cream">
                   {s.value}
                   <span className="ml-1 align-top text-[0.32em] text-mint">{s.suffix}</span>
                 </p>
-                <p className="mt-4 max-w-[220px] text-[16px] leading-[1.35] tracking-[0.04em] text-sage-light uppercase">{s.label}</p>
+                <p className="mt-4 max-w-[220px] text-[16px] leading-[1.35] tracking-[0.04em] text-sage-pale uppercase">{s.label}</p>
               </li>
             ))}
           </ul>
@@ -128,7 +128,7 @@ export default function AboutPage() {
             <ul className="mt-16 grid gap-px overflow-hidden rounded-[33px] bg-forest/15 sm:grid-cols-2 lg:mt-24">
               {values.map((v, i) => (
                 <li key={v.title} className="flex flex-col gap-5 bg-sand p-8 text-forest sm:p-12">
-                  <span className="text-[14px] tracking-[0.12em] text-sage">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-[14px] tracking-[0.12em] text-sage-ink">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="font-valturin text-[clamp(2rem,2.8vw,3.25rem)] leading-[0.9] uppercase">{v.title}</h3>
                   <p className="max-w-[420px] text-[18px] leading-[1.45]">{v.body}</p>
                 </li>

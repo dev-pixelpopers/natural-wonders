@@ -60,7 +60,7 @@ export default function BrandsPage() {
                     <p className="mt-6 text-body text-white/90">{detail.intro}</p>
                     <ul className="mt-8 flex flex-wrap gap-3">
                       {detail.categories.map((c) => (
-                        <li key={c} className="rounded-[10px] bg-sage-light px-4 py-3 text-[15px] leading-[0.9] tracking-[-0.02em] text-white uppercase">
+                        <li key={c} className="rounded-[10px] bg-sage-light px-4 py-3 text-[15px] leading-[0.9] tracking-[-0.02em] text-night uppercase">
                           {c}
                         </li>
                       ))}

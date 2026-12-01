@@ -24,7 +24,9 @@ export async function generateMetadata({ params }: PageProps<"/brands/[slug]">):
   const { slug } = await params;
   const brand = brands.find((b) => b.slug === slug);
   if (!brand) return {};
-  return { title: brand.name, description: brand.description };
+  // return { title: brand.name, description: brand.description };
+  // "Natural Wunderz | Natural Wunderz" for the house brand, so every brand page says what it is:
+  return { title: `${brand.name} – Our Brands`, description: brand.description };
 }
 
 export default async function BrandPage({ params }: PageProps<"/brands/[slug]">) {
@@ -93,7 +95,7 @@ export default async function BrandPage({ params }: PageProps<"/brands/[slug]">)
                     {detail.categories.map((c) => (
                       <li
                         key={c}
-                        className="rounded-[10px] bg-sage-light px-4 py-2.5 text-[14px] leading-none tracking-[-0.01em] text-white uppercase font-medium shadow-sm transition-transform hover:scale-105"
+                        className="rounded-[10px] bg-sage-light px-4 py-2.5 text-[14px] leading-none tracking-[-0.01em] text-night uppercase font-medium shadow-sm transition-transform hover:scale-105"
                       >
                         {c}
                       </li>
@@ -195,7 +197,7 @@ export default async function BrandPage({ params }: PageProps<"/brands/[slug]">)
                 </Link>
                 <h3 className="font-valturin text-[36px] leading-[0.9] tracking-[-0.02em] uppercase">{b.name}</h3>
                 <PillLink href={`/brands/${b.slug}`} tone="light">
-                  Explore Now
+                  Explore Now<span className="sr-only"> {b.name}</span>
                 </PillLink>
               </li>
             ))}

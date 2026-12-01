@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!category) return {};
 
   return {
-    title: `${category.title} | Natural Wunderz`,
+    // title: `${category.title} | Natural Wunderz`, (the layout template adds the site name, so it showed twice)
+    title: category.title,
     description: category.description,
   };
 }

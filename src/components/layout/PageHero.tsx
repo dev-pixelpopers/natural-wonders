@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+// Header now rendered once in the root layout (outside <main>):
+// import { SiteHeader } from "@/components/layout/SiteHeader";
 import { img } from "@/lib/design";
 
 type Crumb = { label: string; href?: string };
@@ -21,7 +22,9 @@ export function PageHero({ title, intro, crumbs, aside, children }: PageHeroProp
 
   return (
     <section className="relative isolate">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-x-clip">
+      {/* Starts one header-height above the section so the glows sit where they did when the header was inside it */}
+      {/* <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-x-clip"> */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(-1*var(--site-header-h))] bottom-0 -z-10 overflow-x-clip">
         <Image
           src={img("hero-glow-right.svg")}
           alt=""
@@ -46,11 +49,11 @@ export function PageHero({ title, intro, crumbs, aside, children }: PageHeroProp
         />
       </div>
 
-      <SiteHeader />
+      {/* <SiteHeader /> */}
 
       <div className="mx-auto max-w-[1726px] px-4 pt-10 pb-20 sm:px-[94px] sm:pt-[60px] xl:pb-[120px]">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center justify-center gap-3 text-[14px] tracking-[0.08em] text-sage-light uppercase">
+          <ol className="flex flex-wrap items-center justify-center gap-3 text-[14px] tracking-[0.08em] text-sage-pale uppercase">
             {trail.map((crumb, i) => (
               <li key={crumb.label} className="flex items-center gap-3">
                 {i > 0 && <span aria-hidden className="size-[5px] rounded-full bg-mint/70" />}

@@ -382,12 +382,19 @@ export const portfolioFilters = [
 ];
 
 /** "Why brands" fan, left to right. Offsets are from the centre card, in Figma px. */
+/* Pillar icons: SVGs replace the earlier PNGs (kept commented above each line). The PNGs had empty padding,
+   so `iconScale` shrinks each SVG inside the same 113x110 box to match the old icon's visible size. */
 export const pillars = [
-  { label: "Quality at the Right Price.", icon: img("icon-accessible-prices.png"), x: -647, y: 173, rotate: -29.21, labelWidth: 228, size: 25 },
-  { label: "Formulation & Packaging", icon: img("icon-formula.png"), x: -330, y: 41, rotate: -15, labelWidth: 228, size: 25 },
-  { label: "Manufacturers Behind the Brands", icon: img("icon-manufacturing.png"), x: 0, y: 0, rotate: 0, labelWidth: 235, size: 30 },
-  { label: "Built for the Shelf", icon: img("icon-clear-pov.png"), x: 330, y: 41, rotate: 15, labelWidth: 184, size: 25 },
-  { label: "Speed to Market", icon: img("icon-fastest-market.png"), x: 648, y: 177, rotate: 30, labelWidth: 141, size: 25 },
+  // { label: "Quality at the Right Price.", icon: img("icon-accessible-prices.png"), x: -647, y: 173, rotate: -29.21, labelWidth: 228, size: 25 },
+  { label: "Quality at the Right Price.", icon: img("1st-flower.svg"), iconScale: 0.68, x: -647, y: 173, rotate: -29.21, labelWidth: 228, size: 25 },
+  // { label: "Formulation & Packaging", icon: img("icon-formula.png"), x: -330, y: 41, rotate: -15, labelWidth: 228, size: 25 },
+  { label: "Formulation & Packaging", icon: img("2nd-bottle.svg"), iconScale: 0.8, x: -330, y: 41, rotate: -15, labelWidth: 228, size: 25 },
+  // { label: "Manufacturers Behind the Brands", icon: img("icon-manufacturing.png"), x: 0, y: 0, rotate: 0, labelWidth: 235, size: 30 },
+  { label: "Manufacturers Behind the Brands", icon: img("3rd-structure.svg"), iconScale: 0.76, x: 0, y: 0, rotate: 0, labelWidth: 235, size: 30 },
+  // { label: "Built for the Shelf", icon: img("icon-clear-pov.png"), x: 330, y: 41, rotate: 15, labelWidth: 184, size: 25 },
+  { label: "Built for the Shelf", icon: img("4th-people.svg"), iconScale: 0.81, x: 330, y: 41, rotate: 15, labelWidth: 184, size: 25 },
+  // { label: "Speed to Market", icon: img("icon-fastest-market.png"), x: 648, y: 177, rotate: 30, labelWidth: 141, size: 25 },
+  { label: "Speed to Market", icon: img("5th-shield.svg"), iconScale: 0.77, x: 648, y: 177, rotate: 30, labelWidth: 141, size: 25 },
 ];
 
 /** Retailer logos: white silhouettes, sizes and vertical offsets from Figma. */

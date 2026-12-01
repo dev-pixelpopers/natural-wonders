@@ -27,6 +27,7 @@ export function PillLink({ href, children, tone = "dark", className = "", style,
       className={`inline-flex items-center justify-center gap-[10px] rounded-[30px] border px-[25px] py-[15px] text-[15px] leading-[1.21] whitespace-nowrap transition-[gap,background-color] duration-300 hover:gap-[16px] ${toneClass} ${className}`}
     >
       {children}
+      {external && <span className="sr-only"> (opens in a new tab)</span>}
       <Image src={img(arrow)} alt="" width={25.5} height={7.36} className="h-[7.36px] w-[25.5px]" />
     </Link>
   );

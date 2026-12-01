@@ -39,12 +39,12 @@ function CategoryCard({ category, index }: { category: Category; index: number }
       <div className="ml-[125px] flex h-[460px] w-[calc(100%-125px)] flex-col justify-between rounded-[26px] bg-sand pt-6 pr-5 pb-6 pl-[90px] text-forest shadow-[0_4px_30px_rgba(0,0,0,0.18)] sm:ml-[145px] sm:h-[500px] sm:w-[calc(100%-145px)] sm:rounded-[30px] sm:pt-8 sm:pr-6 sm:pb-8 sm:pl-[98px] lg:ml-[165px] lg:h-[540px] lg:w-[calc(100%-165px)] lg:rounded-[34px] lg:pt-9 lg:pr-7 lg:pb-9 lg:pl-[108px]">
         <div  className="flex flex-col justify-center h-full">
           <div className="flex items-center justify-between">
-            <span className="font-gotham text-[11px] font-semibold tracking-[0.14em] text-sage uppercase sm:text-[12px]">
+            <span className="font-gotham text-[11px] font-semibold tracking-[0.14em] text-sage-ink uppercase sm:text-[12px]">
               Category {String(index + 1).padStart(2, "0")}
             </span>
             <span
               aria-hidden
-              className="hidden size-7 items-center justify-center rounded-full bg-forest/5 text-[13px] text-forest/40 transition-colors group-hover:bg-forest group-hover:text-cream sm:flex"
+              className="hidden size-7 items-center justify-center rounded-full bg-forest/5 text-[13px] text-forest/85 transition-colors group-hover:bg-forest group-hover:text-cream sm:flex"
             >
               ↗
             </span>
@@ -61,7 +61,7 @@ function CategoryCard({ category, index }: { category: Category; index: number }
 
         <div className="mt-auto border-t border-forest/10 pt-4">
           <div
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.02em] text-forest underline decoration-forest/30 transition-colors hover:text-sage hover:decoration-sage sm:text-[14px]"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.02em] text-forest underline decoration-forest/30 transition-colors hover:text-sage-ink hover:decoration-sage-ink sm:text-[14px]"
           >
             Explore Category
             <span aria-hidden>→</span>

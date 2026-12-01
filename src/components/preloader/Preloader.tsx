@@ -206,7 +206,12 @@ export default function Preloader({ onReveal, onComplete, maxWait = 8000, classN
             0.35,
           )
           .add(() => onRevealRef.current?.(), 0.8)
-          .to(root.current, { yPercent: -100, duration: 1, ease: "power4.inOut" }, 0.8)
+          // "Reduce motion": fade the cover out instead of sliding it away
+          .to(
+            root.current,
+            reduceMotion ? { autoAlpha: 0, duration: 0.4 } : { yPercent: -100, duration: 1, ease: "power4.inOut" },
+            0.8,
+          )
           .add(() => onCompleteRef.current?.());
       };
 
@@ -285,6 +290,7 @@ export default function Preloader({ onReveal, onComplete, maxWait = 8000, classN
   return (
     <div
       ref={root}
+      aria-busy="true"
       className={`fixed inset-0 z-[100] flex flex-col overflow-hidden bg-moss text-cream select-none ${className}`}
     >
       {/* Half-ring glow (Ellipse 28), anchored to the bottom edge */}
@@ -363,7 +369,7 @@ export default function Preloader({ onReveal, onComplete, maxWait = 8000, classN
           className="h-[clamp(0.25rem,0.5208vw,0.625rem)] w-full"
           style={{ transform: "scaleX(0)" }}
         >
-          <div data-fill className="size-full origin-left bg-silver" style={{ transform: "scaleX(0)" }} />
+          <div data-fill className="size-full origin-left bg-silver forced-colors:bg-[CanvasText]" style={{ transform: "scaleX(0)" }} />
         </div>
       </div>
     </div>

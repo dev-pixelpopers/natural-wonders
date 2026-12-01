@@ -43,7 +43,7 @@ export function ExploreByCategory({ contained = true, className = "pt-10" }: Exp
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-gotham text-[12px] font-medium tracking-[0.14em] text-sage uppercase">
+                  <span className="font-gotham text-[12px] font-medium tracking-[0.14em] text-sage-ink uppercase">
                     Category {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span className="rounded-full bg-forest/10 px-2.5 py-0.5 font-gotham text-[11px] font-semibold text-forest">
@@ -61,10 +61,10 @@ export function ExploreByCategory({ contained = true, className = "pt-10" }: Exp
               </div>
 
               <div className="mt-8 flex items-center justify-between border-t border-forest/10 pt-4">
-                <span className="text-[14px] font-semibold text-forest group-hover:text-sage">
+                <span className="text-[14px] font-semibold text-forest group-hover:text-sage-ink">
                   Browse Category Page →
                 </span>
-                <span className="text-[12px] text-forest/40 uppercase">
+                <span className="text-[12px] text-forest/85 uppercase">
                   Explore
                 </span>
               </div>

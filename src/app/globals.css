@@ -51,6 +51,10 @@
   --color-sage: #799884;
   --color-sage-light: #9db2ab;
   --color-sage-line: #9aafa8;
+  /* Accessible text variants (WCAG AA 4.5:1). sage (#799884) is only 2.6–3.2:1 on sand, cream,
+     paper and white, and sage-light is 4.07:1 on forest, so text uses these instead. */
+  --color-sage-ink: #4f6958; /* text on sand / cream / paper / white, or white text on it */
+  --color-sage-pale: #b2c4be; /* text on forest / night */
   --color-mint: #c2ffd6;
   --color-night: #18201a;
   --color-paper: #f3f3f3;
@@ -63,8 +67,10 @@
   /* 178px hero title */
   --text-hero: clamp(3.25rem, 9.27vw, 11.125rem);
   --text-hero--line-height: 1;
-  /* 102px section headings */
-  --text-display: clamp(2.5rem, 5.3125vw, 6.375rem);
+  /* 102px section headings. Min 41px (was 40) so max <= 2.5 x min: text then reaches 200% under
+     browser zoom on every screen size (WCAG 1.4.4). */
+  /* --text-display: clamp(2.5rem, 5.3125vw, 6.375rem); */
+  --text-display: clamp(2.5625rem, 5.3125vw, 6.375rem);
   --text-display--line-height: 0.9;
   --text-display--letter-spacing: -0.02em;
   /* 70–71px sub-headings */
@@ -91,10 +97,87 @@
   --text-loader--line-height: 1;
 }
 
+:root {
+  /* Site header height: 24px top padding + the Menu button (mobile) or the 95px logo (from sm). Measured in the browser. */
+  --site-header-h: 84px;
+}
+@media (min-width: 40rem) {
+  :root {
+    --site-header-h: 119px;
+  }
+}
+
 body {
   background: var(--color-forest);
   color: white;
   font-family: var(--font-gotham);
+}
+
+/* ---- Accessibility -------------------------------------------------------------- */
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11). Mint on dark, forest on light. */
+:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.bg-cream :focus-visible,
+.bg-sand :focus-visible,
+.bg-paper :focus-visible,
+.bg-white :focus-visible,
+dialog :focus-visible {
+  outline-color: var(--color-forest);
+}
+/* Programmatic focus targets (skip-link target, dialogs) don't need a ring */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 14px 24px;
+  border-radius: 30px;
+  background: var(--color-cream);
+  color: var(--color-forest);
+  font-size: 16px;
+  transform: translateY(-200%);
+  transition: transform 0.2s;
+}
+.skip-link:focus {
+  transform: none;
+  outline-color: var(--color-forest);
+}
+
+/* Long words in big headings wrap instead of being cut off on narrow screens and at 400% zoom
+   (WCAG 1.4.10). Only acts when a single word is wider than its box. */
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+/* Windows High Contrast / forced colours: backgrounds are removed, so give buttons an edge */
+@media (forced-colors: active) {
+  button:not([class*="border"]) {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Respect "reduce motion": CSS transitions/animations become instant (GSAP tweens check the
+   same media query in each component). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @utility no-scrollbar {

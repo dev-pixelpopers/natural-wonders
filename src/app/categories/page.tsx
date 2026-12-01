@@ -10,7 +10,8 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { categories } from "@/data/content";
 
 export const metadata: Metadata = {
-  title: "Product Categories | Natural Wunderz",
+  // title: "Product Categories | Natural Wunderz", (the layout template adds the site name, so it showed twice)
+  title: "Product Categories",
   description:
     "Hair care, body care, skin care, men's care, pet care and baby care: everyday personal care categories developed with fresh perspectives by Natural Wunderz.",
 };
@@ -39,7 +40,7 @@ export default function CategoriesPage() {
                 <li key={c.slug}>
                   <Link
                     href={`/categories/${c.slug}`}
-                    className="block rounded-[10px] bg-sage-light p-[20px] text-[18px] leading-[0.9] tracking-[-0.02em] text-white uppercase transition-colors hover:bg-sage"
+                    className="block rounded-[10px] bg-sage-light p-[20px] text-[18px] leading-[0.9] tracking-[-0.02em] text-night uppercase transition-colors hover:bg-sage"
                   >
                     {c.title}
                   </Link>

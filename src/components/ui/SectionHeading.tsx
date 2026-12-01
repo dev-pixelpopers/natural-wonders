@@ -24,7 +24,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const scale = size === "display" ? "text-display" : "text-title";
   const color = tone === "light" ? "text-white" : "text-forest";
-  const eyebrowColor = tone === "light" ? "text-mint" : "text-sage";
+  const eyebrowColor = tone === "light" ? "text-mint" : "text-sage-ink";
 
   const Eyebrow = eyebrow ? (
     <p className={`mb-5 flex items-center gap-3 text-[14px] tracking-[0.12em] uppercase ${eyebrowColor} ${layout === "center" ? "justify-center" : ""}`}>

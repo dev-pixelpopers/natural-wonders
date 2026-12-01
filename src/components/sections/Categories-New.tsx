@@ -17,10 +17,13 @@ function CategoryCard({ category, index }: { category: Category; index: number }
       
     <article
       data-category-card
-      className="group relative h-[460px] w-[86vw] max-w-[360px] shrink-0 snap-start select-none transition-transform duration-300 hover:-translate-y-1.5 sm:h-[500px] sm:w-[calc((100%-32px)/2)] sm:max-w-none lg:h-auto lg:w-full"
+      // Widths were for the old horizontal slider (86vw / half width), which overflow the grid cells:
+      // className="group relative h-[460px] w-[86vw] max-w-[360px] shrink-0 snap-start select-none transition-transform duration-300 hover:-translate-y-1.5 sm:h-[500px] sm:w-[calc((100%-32px)/2)] sm:max-w-none lg:h-auto lg:w-full"
+      className="group relative h-[460px] w-full max-w-[360px] shrink-0 snap-start select-none transition-transform duration-300 hover:-translate-y-1.5 sm:h-[500px] sm:max-w-[560px] lg:h-auto xl:max-w-none"
     >
-      {/* Overlapping photo frame matching the iconic original design, generously scaled for 3 cards in a row */}
-      <div className="absolute top-[35px] left-0 z-10 h-[370px] w-[205px] overflow-hidden rounded-[32px] border-[8px] border-forest shadow-2xl sm:top-[40px] sm:h-[410px] sm:w-[230px] sm:rounded-[36px] sm:border-[10px] lg:top-[45px] lg:h-[40vh] lg:w-[260px] lg:rounded-[42px] lg:border-[12px]">
+      {/* Overlapping photo frame matching the iconic original design, generously scaled for 3 cards in a row.
+          Under 360px (small phones, 400% zoom) the photo narrows so the text column stays readable. */}
+      <div className="absolute top-[35px] left-0 z-10 h-[370px] w-[205px] max-[359.98px]:w-[160px] overflow-hidden rounded-[32px] border-[8px] border-forest shadow-2xl sm:top-[40px] sm:h-[410px] sm:w-[230px] sm:rounded-[36px] sm:border-[10px] lg:top-[45px] lg:h-[40vh] lg:w-[260px] lg:rounded-[42px] lg:border-[12px]">
         <div className="absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[26px] lg:rounded-[30px]">
           <Image
             src={category.image}
@@ -35,15 +38,15 @@ function CategoryCard({ category, index }: { category: Category; index: number }
       </div>
 
       {/* Sand content card with refined offset, padding, and bold typography */}
-      <div className="ml-[125px] flex h-[460px] w-[calc(100%-125px)] flex-col justify-between rounded-[26px] bg-sand pt-6 pr-5 pb-6 pl-[90px] text-forest shadow-[0_4px_30px_rgba(0,0,0,0.18)] sm:ml-[145px] sm:h-[500px] sm:w-[calc(100%-145px)] sm:rounded-[30px] sm:pt-8 sm:pr-6 sm:pb-8 sm:pl-[98px] lg:ml-[165px] lg:h-[40vh] lg:w-[calc(100%-165px)] lg:rounded-[34px] lg:pt-9 lg:pr-7 lg:pb-9 lg:pl-[108px]">
+      <div className="ml-[125px] flex h-[460px] w-[calc(100%-125px)] flex-col justify-between rounded-[26px] bg-sand pt-6 pr-5 pb-6 pl-[90px] max-[359.98px]:ml-[100px] max-[359.98px]:w-[calc(100%-100px)] max-[359.98px]:pl-[70px] text-forest shadow-[0_4px_30px_rgba(0,0,0,0.18)] sm:ml-[145px] sm:h-[500px] sm:w-[calc(100%-145px)] sm:rounded-[30px] sm:pt-8 sm:pr-6 sm:pb-8 sm:pl-[98px] lg:ml-[165px] lg:h-[40vh] lg:w-[calc(100%-165px)] lg:rounded-[34px] lg:pt-9 lg:pr-7 lg:pb-9 lg:pl-[108px]">
         <div  className="flex flex-col justify-center h-full">
           {/* <div className="flex items-center justify-between">
-            <span className="font-gotham text-[11px] font-semibold tracking-[0.14em] text-sage uppercase sm:text-[12px]">
+            <span className="font-gotham text-[11px] font-semibold tracking-[0.14em] text-sage-ink uppercase sm:text-[12px]">
               Category {String(index + 1).padStart(2, "0")}
             </span>
             <span
               aria-hidden
-              className="hidden size-7 items-center justify-center rounded-full bg-forest/5 text-[13px] text-forest/40 transition-colors group-hover:bg-forest group-hover:text-cream sm:flex"
+              className="hidden size-7 items-center justify-center rounded-full bg-forest/5 text-[13px] text-forest/85 transition-colors group-hover:bg-forest group-hover:text-cream sm:flex"
             >
               ↗
             </span>
@@ -214,7 +217,9 @@ export function Categories() {
         <div
           ref={sliderRef}
           id="category-slider"
-          className="grid grid-cols-3 px-4 py-8 sm:scroll-pl-[94px] gap-x-16 gap-y-32 sm:px-[94px]"
+          // Was always 3 columns, which overlapped the cards and hid their text below ~1800px wide:
+          // className="grid grid-cols-3 px-4 py-8 sm:scroll-pl-[94px] gap-x-16 gap-y-32 sm:px-[94px]"
+          className="grid grid-cols-1 gap-x-16 gap-y-12 px-4 py-8 sm:scroll-pl-[94px] sm:px-[94px] xl:grid-cols-2 xl:gap-y-32 3xl:grid-cols-3"
         >
           {categories.map((category, index) => (
             <CategoryCard key={category.title} category={category} index={index} />

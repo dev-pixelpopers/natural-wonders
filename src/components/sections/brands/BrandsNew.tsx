@@ -66,16 +66,17 @@ function BrandTile({
       {/* Default state: title + button, bottom right over a soft fade */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-forest via-forest/60 to-transparent transition-opacity duration-500 group-hover:opacity-0 group-data-[active=true]:opacity-0"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-forest via-forest/60 to-transparent transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0 group-data-[active=true]:opacity-0"
       />
-      <div className="absolute inset-x-0 bg-[linear-gradient(to_bottom,transparent_0%,rgba(64,75,67,1)_100%)] bottom-0 flex flex-col items-start gap-4 p-[clamp(18px,1.6vw,28px)] transition-[opacity,translate] duration-500 group-hover:pointer-events-none group-hover:translate-y-3 group-hover:opacity-0 group-data-[active=true]:pointer-events-none group-data-[active=true]:opacity-0">
-        <h3 className="font-valturin text-[clamp(30px,2.6vw,46px)] leading-[0.88] tracking-[-0.02em] text-cream uppercase">
+      <div className="absolute inset-x-0 bg-[linear-gradient(to_bottom,transparent_0%,rgba(64,75,67,1)_100%)] bottom-0 flex flex-col items-start gap-4 p-[clamp(18px,1.6vw,28px)] transition-[opacity,translate] duration-500 group-hover:pointer-events-none group-hover:translate-y-3 group-hover:opacity-0 group-focus-visible:opacity-0 group-data-[active=true]:pointer-events-none group-data-[active=true]:opacity-0">
+        {/* Same title as the overlay's heading below; hidden from assistive tech to avoid reading it twice */}
+        <p aria-hidden className="font-valturin text-[clamp(30px,2.6vw,46px)] leading-[0.88] tracking-[-0.02em] text-cream uppercase">
           {brand.titleLines.map((line) => (
             <span key={line} className="block">
               {line}
             </span>
           ))}
-        </h3>
+        </p>
       </div>
 
       {/* Hover / tap state: frosted glass overlay with the full brand story */}

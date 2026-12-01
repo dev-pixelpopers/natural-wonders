@@ -31,18 +31,28 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Lock page scroll and listen for Escape while the menu is open
   useEffect(() => {
     if (!open) return;
+    const menuButton = menuButtonRef.current;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
+    // Everything behind the menu can't be tabbed into or read out while it is open (keeps focus in the menu)
+    const behind = [...document.body.children].filter(
+      (el) => el.id !== "site-menu" && !el.hasAttribute("inert"),
+    ) as HTMLElement[];
+    behind.forEach((el) => (el.inert = true));
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
+      behind.forEach((el) => (el.inert = false));
       document.body.style.overflow = overflow;
       window.removeEventListener("keydown", onKey);
+      // Return focus to the Menu button when the menu closes
+      menuButton?.focus();
     };
   }, [open]);
 
@@ -50,7 +60,8 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="relative z-10 flex items-start justify-between px-4 pt-6 sm:px-[56px]">
+      {/* Fixed height (--site-header-h in globals.css) so hero glows can reach up behind it */}
+      <header className="relative z-10 flex h-(--site-header-h) items-start justify-between px-4 pt-6 sm:px-[56px]">
         <Link href="/" aria-label="Natural Wunderz home">
           <Image
             src={img("logo.png")}
@@ -62,6 +73,7 @@ export function SiteHeader() {
           />
         </Link>
         <button
+          ref={menuButtonRef}
           type="button"
           aria-expanded={open}
           aria-controls="site-menu"
@@ -72,6 +84,8 @@ export function SiteHeader() {
           Menu
         </button>
       </header>
+      {/* Target of the layout's "Skip to main content" link: page content starts here */}
+      <span id="main-content" tabIndex={-1} className="sr-only" />
 
       {mounted && createPortal(
       <div
@@ -80,8 +94,10 @@ export function SiteHeader() {
         aria-modal="true"
         aria-label="Site menu"
         inert={!open}
-        className={`fixed inset-0 z-50 overflow-y-auto bg-night text-cream transition-[opacity,visibility] duration-500 ${
-          open ? "visible opacity-100" : "invisible opacity-0"
+        // Opening: visible straight away (only opacity fades) so the Close button can take focus at once.
+        // Closing: fade, then hide. Was: transition-[opacity,visibility] duration-500 in both directions.
+        className={`fixed inset-0 z-50 overflow-y-auto bg-night text-cream duration-500 ${
+          open ? "visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]"
         }`}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -138,7 +154,7 @@ export function SiteHeader() {
                           active ? "text-mint" : "hover:text-mint"
                         }`}
                       >
-                        <span className="w-8 font-gotham text-[14px] tracking-normal text-sage-light">
+                        <span className="w-8 font-gotham text-[14px] tracking-normal text-sage-pale">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="transition-transform duration-300 group-hover:translate-x-3">{link.label}</span>
@@ -169,6 +185,7 @@ export function SiteHeader() {
                     <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-mint">
                       <Image src={s.icon} alt="" width={16} height={16} className="size-4 brightness-0 invert" />
                       {s.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>
                 ))}

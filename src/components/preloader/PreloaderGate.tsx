@@ -26,7 +26,10 @@ export default function PreloaderGate({ children }: { children: ReactNode }) {
 
   return (
     <PreloaderContext value={revealed}>
-      {children}
+      {/* While the cover is up, the page behind it can't be tabbed into or read out (display: contents keeps layout unchanged) */}
+      <div inert={!revealed} className="contents">
+        {children}
+      </div>
       {!complete && <Preloader onReveal={handleReveal} onComplete={handleComplete} />}
     </PreloaderContext>
   );

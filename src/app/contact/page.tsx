@@ -89,11 +89,12 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           </ul>
 
           <div className="mx-auto mt-16 flex max-w-[1400px] flex-wrap items-center justify-center gap-x-10 gap-y-4 text-[18px] text-cream">
-            <span className="text-sage-light">Follow along</span>
+            <span className="text-sage-pale">Follow along</span>
             {socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 capitalize hover:text-mint">
                 <Image src={s.icon} alt="" width={18} height={18} className="size-[18px] brightness-0 invert" />
                 {s.label}
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
             <Link href="/resources#faq" className="underline underline-offset-4 hover:text-mint">

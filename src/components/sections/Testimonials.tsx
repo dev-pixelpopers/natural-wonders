@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { testimonials, type Testimonial } from "@/data/content";
 import { img } from "@/lib/design";
@@ -33,7 +33,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
           <figcaption className="flex h-full flex-col rounded-[27px] bg-white p-[clamp(24px,2.6vw,40px)] text-forest shadow-xl">
             <span
               aria-hidden
-              className="block h-[0.5em] font-valturin text-[clamp(72px,6vw,104px)] leading-[0.9] text-sage select-none"
+              className="block h-[0.5em] font-valturin text-[clamp(72px,6vw,104px)] leading-[0.9] text-sage-ink select-none"
             >
               &ldquo;
             </span>
@@ -53,13 +53,13 @@ function TestimonialCard({ t }: { t: Testimonial }) {
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-[20px] font-semibold leading-tight">{t.author}</span>
                     {t.badge && (
-                      <span className="rounded-full bg-forest/5 px-1.5 py-0.5 text-[14px] font-medium text-forest/70">
+                      <span className="rounded-full bg-forest/5 px-1.5 py-0.5 text-[14px] font-medium text-forest/85">
                         {t.badge}
                       </span>
                     )}
                   </div>
                 )}
-                <span className="mt-1 text-[13px] font-light leading-tight text-forest/60">
+                <span className="mt-1 text-[13px] font-light leading-tight text-forest/85">
                   {t.source || "Walmart Verified Buyer"}
                   {t.date ? ` • ${t.date}` : ""}
                 </span>
@@ -95,6 +95,13 @@ const MAX_VISIBLE = 2;
 /** Slide duration (ms) for one card step. */
 const SLIDE_MS = 700;
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia(REDUCED_MOTION);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+
 export function Testimonials() {
   const total = testimonials.length;
   // Track = all reviews + the first few again, so the strip can run past the end and loop back.
@@ -103,6 +110,14 @@ export function Testimonials() {
   const [index, setIndex] = useState(0); // first visible card
   const [animate, setAnimate] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
+  // Visitor's own play/pause choice (WCAG 2.2.2); until they choose, autoplay is off for "reduce motion".
+  const [stopped, setStopped] = useState<boolean | null>(null);
+  const reduceMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  );
+  const autoplayOff = stopped ?? reduceMotion;
 
   const next = () => {
     setAnimate(true);
@@ -145,11 +160,11 @@ export function Testimonials() {
 
   // Autoplay: one card per tick
   useEffect(() => {
-    if (isPaused || total <= 1) return;
+    if (isPaused || autoplayOff || total <= 1) return;
     const id = setInterval(next, AUTOPLAY_DELAY);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPaused, total, index]);
+  }, [isPaused, autoplayOff, total, index]);
 
   const active = index % total;
 
@@ -193,8 +208,14 @@ export function Testimonials() {
 
       {/* Slider viewport: 1 card visible on small screens, 2 from lg (--v). The padding
           keeps the tilted cards' corners from being clipped. */}
-      <div className="mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]">
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Customer reviews"
+        className="mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
+      >
         <ul
+          aria-live={autoplayOff ? "polite" : "off"}
           className="flex items-stretch motion-reduce:transition-none"
           style={{
             transform: `translateX(calc(${-index} * 100% / var(--v)))`,
@@ -205,6 +226,8 @@ export function Testimonials() {
             <li
               key={i}
               aria-hidden={i >= total || undefined}
+              aria-roledescription="slide"
+              aria-label={i < total ? `Review ${i + 1} of ${total}` : undefined}
               className="flex shrink-0 grow-0 basis-[calc(100%/var(--v))] justify-center px-4 lg:px-[30px]"
             >
               <TestimonialCard t={t} />
@@ -226,7 +249,18 @@ export function Testimonials() {
           </span>
         </button>
 
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={() => setStopped(!autoplayOff)}
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white"
+          aria-label={autoplayOff ? "Play automatic review rotation" : "Pause automatic review rotation"}
+        >
+          <span aria-hidden className="text-[11px] leading-none">
+            {autoplayOff ? "▶" : "❚❚"}
+          </span>
+        </button>
+
+        <div className="flex flex-wrap items-center justify-center">
           {testimonials.map((_, i) => (
             <button
               key={i}
@@ -234,12 +268,18 @@ export function Testimonials() {
               onClick={() => goTo(i)}
               aria-label={`Go to review ${i + 1}`}
               aria-current={active === i ? "true" : undefined}
-              className={`cursor-pointer rounded-full transition-all duration-300 ${
-                active === i
-                  ? "h-2.5 w-7 bg-mint shadow-[0_0_8px_rgba(194,255,214,0.6)]"
-                  : "h-2.5 w-2.5 bg-[#C2FFD6]/40 hover:bg-[#C2FFD6]/70"
-              }`}
-            />
+              className="group flex h-6 min-w-6 cursor-pointer items-center justify-center"
+            >
+              {/* 24px hit area (WCAG 2.5.8) around the visual dot */}
+              <span
+                aria-hidden
+                className={`block rounded-full transition-all duration-300 ${
+                  active === i
+                    ? "h-2.5 w-7 bg-mint shadow-[0_0_8px_rgba(194,255,214,0.6)] forced-colors:bg-[Highlight]"
+                    : "h-2.5 w-2.5 bg-[#C2FFD6]/40 group-hover:bg-[#C2FFD6]/70 forced-colors:bg-[CanvasText]"
+                }`}
+              />
+            </button>
           ))}
         </div>
 

@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { PillLink } from "@/components/ui/PillLink";
 import { retailers } from "@/data/content";
 import { img } from "@/lib/design";
@@ -33,6 +33,10 @@ const LOGO_SLOT_HEIGHT = 80;
 /** Company statement, store count, US map and retailer logos under one arched backdrop. */
 export function Reach() {
   const sectionRef = useRef<HTMLElement>(null);
+  // Logo marquee runs forever, so it needs a pause control (WCAG 2.2.2)
+  const marqueeTween = useRef<gsap.core.Tween | null>(null);
+  const [marqueePaused, setMarqueePaused] = useState(false);
+  const [hasMarquee, setHasMarquee] = useState(false);
 
   useGSAP(
     () => {
@@ -92,14 +96,17 @@ export function Reach() {
           );
 
         // 3. Endless right-to-left logo marquee
-        gsap.to(q("[data-reach-marquee]"), {
+        marqueeTween.current = gsap.to(q("[data-reach-marquee]"), {
           xPercent: -50,
           duration: MARQUEE_DURATION,
           ease: "none",
           repeat: -1,
         });
+        setHasMarquee(true);
 
         return () => {
+          marqueeTween.current = null;
+          setHasMarquee(false);
           stores.textContent = formatStores(STORES_TO);
         };
       });
@@ -185,7 +192,9 @@ export function Reach() {
           className="flex w-max items-center will-change-transform"
         >
           {TRACK.map((r, i) => {
-            const isCopy = i >= HALF.length;
+            // const isCopy = i >= HALF.length;
+            // HALF already lists every retailer twice, so only the first set is read out
+            const isCopy = i >= retailers.length;
 
             return (
               <li
@@ -235,6 +244,27 @@ export function Reach() {
           className="pointer-events-none absolute top-[-117px] right-[-177px] size-[418px] max-w-none"
         />
       </div>
+
+      {/* Pause / play for the moving logos (only shown while they move; "reduce motion" keeps them still) */}
+      {hasMarquee && (
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              const tween = marqueeTween.current;
+              if (!tween) return;
+              tween.paused(!tween.paused());
+              setMarqueePaused(tween.paused());
+            }}
+            className="flex h-9 cursor-pointer items-center gap-2 rounded-full border border-white/25 px-4 text-[13px] text-white/80 transition-all hover:border-white/60 hover:text-white"
+          >
+            <span aria-hidden className="text-[10px] leading-none">
+              {marqueePaused ? "▶" : "❚❚"}
+            </span>
+            {marqueePaused ? "Play retailer logos" : "Pause retailer logos"}
+          </button>
+        </div>
+      )}
 
       {/* CTA */}
       <div className="mt-[75px] flex justify-center">

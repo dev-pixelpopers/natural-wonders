@@ -89,6 +89,11 @@ export const privacy: LegalSection[] = [
     body: [
       "We use reasonable safeguards to protect your information. No method of transmission over the internet is completely secure, so we cannot guarantee absolute security.",
     ],
+  },  {
+    heading: "Cookies",
+    body: [
+      "We use a strictly necessary cookie to remember your cookie choices. Analytics or marketing cookies are only used if you opt in. See our Cookie Policy for details, and use “Cookie Settings” at the bottom of any page to change your choices.",
+    ],
   },
 ];
 
@@ -115,6 +120,85 @@ export const returns: LegalSection[] = [
     heading: "Allergic reactions",
     body: [
       "Always patch test new products. If you experience irritation, stop using the product immediately and consult a healthcare professional, then let us know so we can follow up.",
+    ],
+  },
+];
+
+/*
+ * Cookie Policy and Accessibility Statement: PLACEHOLDER copy. Both must be reviewed by the
+ * client's counsel before launch, and the cookie list must be updated whenever a tracking
+ * tool is added (see src/components/consent/ConsentScripts.tsx).
+ */
+export const COOKIES_UPDATED = "December 1, 2026";
+
+export const cookies: LegalSection[] = [
+  {
+    heading: "What cookies are",
+    body: [
+      "Cookies are small text files a website stores in your browser. Similar technologies, such as pixels and local storage, work in a similar way. In this policy we call them all “cookies”.",
+    ],
+  },
+  {
+    heading: "How we group them",
+    body: [
+      "Strictly necessary: required for the site to work and to remember your cookie choice. These are always on.",
+      "Analytics: help us understand how the site is used so we can improve it. Off unless you opt in.",
+      "Marketing: used by advertising partners to show relevant ads and measure campaigns. Off unless you opt in.",
+    ],
+  },
+  {
+    heading: "Cookies we use today",
+    body: [
+      "nw_consent (strictly necessary, first party, 12 months): stores your cookie choices, the version of this policy you agreed to and when you chose.",
+      "We do not currently use any analytics or marketing cookies. If we add them, they will be listed here and will only be set after you opt in.",
+    ],
+  },
+  {
+    heading: "Third-party content",
+    body: [
+      "Our Instagram feed shows images hosted by Instagram (Meta). Loading those images connects your browser to Instagram’s servers, which can see your IP address and browser details, but no Instagram cookies are set through our site. Links to social profiles open those sites, which have their own cookie policies.",
+    ],
+  },
+  {
+    heading: "Your choices",
+    body: [
+      "You can accept or reject non-essential cookies when you first visit, and change your mind at any time using “Cookie Settings” at the bottom of every page. You can also block or delete cookies in your browser settings.",
+      "We honor the Global Privacy Control (GPC) browser signal as a request to opt out of the sale or sharing of personal information, as required by California and other US state privacy laws.",
+    ],
+  },
+  {
+    heading: "Changes to this policy",
+    body: [
+      "We will update this page when the cookies we use change. If the change is significant, we will ask for your consent again.",
+    ],
+  },
+];
+
+export const accessibility: LegalSection[] = [
+  {
+    heading: "Our commitment",
+    body: [
+      "Natural Wunderz wants everyone to be able to use our website, including people who rely on assistive technology. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA.",
+    ],
+  },
+  {
+    heading: "What we have done",
+    body: [
+      "The site supports keyboard navigation with visible focus, includes a “Skip to main content” link, uses headings and landmarks to describe page structure, provides text alternatives for meaningful images, labels every form field and announces form errors.",
+      "Animations respect your device’s “reduce motion” setting, and rotating reviews can be paused.",
+    ],
+  },
+  {
+    heading: "Known limitations",
+    body: [
+      "Some content comes from third parties, such as our Instagram feed and retailer pages we link to, and we cannot fully control its accessibility. Instagram posts may not include descriptive text for images or captions for videos.",
+      "We are continuing to review color contrast and other details across the site.",
+    ],
+  },
+  {
+    heading: "Feedback and help",
+    body: [
+      "If you have difficulty using any part of this site, or need information in another format, please contact us. We aim to respond within five business days.",
     ],
   },
 ];

@@ -28,7 +28,7 @@ const pose = (i: number) => ({
   "--r": `${pillars[i].rotate}deg`,
 });
 
-function PillarCard({ label, icon, size, labelWidth, withLeaves }: (typeof pillars)[number] & { withLeaves: boolean }) {
+function PillarCard({ label, icon, iconScale, size, labelWidth, rotate, withLeaves }: (typeof pillars)[number] & { withLeaves: boolean }) {
   return (
     <div className="relative isolate aspect-[276/294] w-full">
       {/* Mint corner accents peeking out from behind the card */}
@@ -36,10 +36,29 @@ function PillarCard({ label, icon, size, labelWidth, withLeaves }: (typeof pilla
         <span key={pos} aria-hidden className={`absolute -z-10 bg-mint ${pos}`} style={{ width: u(60), height: u(60) }} />
       ))}
       <div className="flex h-full flex-col items-center bg-sage" style={{ paddingTop: u(39), paddingBottom: u(16) }}>
-        <Image src={icon} alt="" width={113} height={110} className="object-fill" style={{ width: u(113), height: u(110) }} />
+        {/* <Image src={icon} alt="" width={113} height={110} className="object-fill" style={{ width: u(113), height: u(110) }} /> */}
+        {/* Same 113x110 box as the old PNGs, so the label below doesn't move. Inside it the SVG is scaled
+            (iconScale) to the old icon's visible size; object-contain keeps its own proportions, and
+            brightness-0 invert turns the dark #64726B artwork white, as the PNG icons were. */}
+        <span className="flex shrink-0 items-center justify-center" style={{ width: u(113), height: u(110) }}>
+          <Image
+            src={icon}
+            alt=""
+            width={113}
+            height={110}
+            className="object-contain brightness-0 invert"
+            style={{ width: u(113 * iconScale), height: u(110 * iconScale) }}
+          />
+        </span>
         <div className="flex flex-1 items-center">
+          {/* Text on the tilted desktop cards looks softer than the upright centre card: rotated text can't be
+              snapped to the pixel grid on standard (1x) screens. A hairline stroke in the text colour gives the
+              thin Valturin strokes back their weight (it doesn't make them sharper). Desktop only: below lg the
+              cards aren't rotated. Ruled out: will-change, text-rendering, rounding to whole pixels. */}
           <p
-            className="text-center font-valturin leading-[0.9] tracking-[-0.02em] text-white uppercase"
+            className={`text-center font-valturin leading-[0.9] tracking-[-0.02em] text-white uppercase ${
+              rotate ? "lg:[-webkit-text-stroke:0.35px_currentColor]" : ""
+            }`}
             style={{ fontSize: u(size), width: u(labelWidth) }}
           >
             {label}

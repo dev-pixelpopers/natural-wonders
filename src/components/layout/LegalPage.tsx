@@ -31,16 +31,32 @@ export function LegalPage({ title, href, updated, intro, sections }: LegalPagePr
                       href={l.href}
                       aria-current={l.href === href ? "page" : undefined}
                       className={`block rounded-[10px] px-5 py-4 text-[18px] leading-[0.9] tracking-[-0.02em] text-white uppercase transition-colors ${
-                        l.href === href ? "bg-sage" : "bg-sage-light/40 hover:bg-sage-light/70"
+                        l.href === href ? "bg-sage-ink" : "bg-sage-light/40 hover:bg-sage-light/70"
                       }`}
                     >
                       {l.label}
                     </Link>
+                    {/* The current page's sections open directly under its tab (desktop) */}
+                    {l.href === href && (
+                      <ol
+                        aria-label={`${title} sections`}
+                        className="mt-3 mb-2 hidden flex-col gap-3 border-l border-sage-line/40 pl-5 text-[15px] text-sage-pale lg:flex"
+                      >
+                        {sections.map((s, i) => (
+                          <li key={s.heading}>
+                            <a href={`#section-${i + 1}`} className="hover:text-cream">
+                              {i + 1}. {s.heading}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
                   </li>
                 ))}
               </ul>
             </nav>
-            <ol className="mt-10 hidden flex-col gap-3 text-[15px] text-sage-light lg:flex">
+            {/* Was a separate list below all the tabs; now nested under the active tab above.
+            <ol className="mt-10 hidden flex-col gap-3 text-[15px] text-sage-pale lg:flex">
               {sections.map((s, i) => (
                 <li key={s.heading}>
                   <a href={`#section-${i + 1}`} className="hover:text-cream">
@@ -49,10 +65,11 @@ export function LegalPage({ title, href, updated, intro, sections }: LegalPagePr
                 </li>
               ))}
             </ol>
+            */}
           </aside>
 
           <article className="rounded-[33px] bg-sand px-6 py-12 text-forest sm:px-14 lg:py-16">
-            <p className="text-[14px] tracking-[0.1em] text-sage uppercase">Last updated {updated}</p>
+            <p className="text-[14px] tracking-[0.1em] text-sage-ink uppercase">Last updated {updated}</p>
             <div className="mt-10 flex flex-col gap-12">
               {sections.map((s, i) => (
                 <section key={s.heading} id={`section-${i + 1}`} className="scroll-mt-10">
@@ -69,11 +86,11 @@ export function LegalPage({ title, href, updated, intro, sections }: LegalPagePr
             </div>
             <p className="mt-14 border-t border-forest/15 pt-8 text-[17px] leading-[1.6]">
               Questions about this page? Contact us at{" "}
-              <a href={`mailto:${contact.email}`} className="underline hover:text-sage">
+              <a href={`mailto:${contact.email}`} className="underline hover:text-sage-ink">
                 {contact.email}
               </a>{" "}
               or{" "}
-              <a href={`tel:${contact.phone}`} className="underline hover:text-sage">
+              <a href={`tel:${contact.phone}`} className="underline hover:text-sage-ink">
                 {contact.phone}
               </a>
               .

@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PillLink } from "@/components/ui/PillLink";
+
+export const metadata: Metadata = { title: "Page Not Found" };
 
 export default function NotFound() {
   return (

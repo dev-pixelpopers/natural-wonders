@@ -49,7 +49,7 @@ export default function ProductsPage() {
                 <li key={c.slug}>
                   <a
                     href={`#${c.slug}`}
-                    className="block rounded-[10px] bg-sage-light p-[20px] text-[18px] leading-[0.9] tracking-[-0.02em] text-white uppercase transition-colors hover:bg-sage"
+                    className="block rounded-[10px] bg-sage-light p-[20px] text-[18px] leading-[0.9] tracking-[-0.02em] text-night uppercase transition-colors hover:bg-sage"
                   >
                     {c.title}
                   </a>
@@ -81,7 +81,7 @@ export default function ProductsPage() {
                         flip ? "lg:-mr-[120px] lg:pr-[180px] lg:pl-16" : "lg:-ml-[120px] lg:pr-16 lg:pl-[180px]"
                       }`}
                     >
-                      <p className="text-[14px] tracking-[0.12em] text-sage uppercase">
+                      <p className="text-[14px] tracking-[0.12em] text-sage-ink uppercase">
                         Category {String(i + 1).padStart(2, "0")}
                       </p>
                       <h2 className="-mt-4 font-valturin text-[clamp(2.75rem,4.2vw,5rem)] leading-[0.9] tracking-[-0.02em] uppercase">{c.title}</h2>
@@ -103,7 +103,7 @@ export default function ProductsPage() {
                             {carriedBy.map((b, j) => (
                               <span key={b.slug}>
                                 {j > 0 && (j === carriedBy.length - 1 ? " & " : ", ")}
-                                <Link href={`/brands/${b.slug}`} className="underline hover:text-sage">
+                                <Link href={`/brands/${b.slug}`} className="underline hover:text-sage-ink">
                                   {b.name}
                                 </Link>
                               </span>

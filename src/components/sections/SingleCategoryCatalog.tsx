@@ -30,7 +30,7 @@ function ProductCard({ product }: { product: CategoryProduct }) {
           >
             {product.brand}
           </Link>
-          <span className="font-gotham text-[12px] text-forest/60">
+          <span className="font-gotham text-[12px] text-forest/85">
             {product.size}
           </span>
         </div>
@@ -53,7 +53,7 @@ function ProductCard({ product }: { product: CategoryProduct }) {
 
         {/* Category & Scent note */}
         <div className="flex items-center gap-2">
-          <span className="font-gotham text-[11px] font-medium tracking-[0.1em] text-sage uppercase">
+          <span className="font-gotham text-[11px] font-medium tracking-[0.1em] text-sage-ink uppercase">
             {product.subCategory}
           </span>
         </div>
@@ -64,7 +64,7 @@ function ProductCard({ product }: { product: CategoryProduct }) {
         </h3>
 
         {/* Scent note */}
-        <p className="mt-2 text-[14px] leading-snug text-forest/75">
+        <p className="mt-2 text-[14px] leading-snug text-forest/85">
           <span className="font-medium text-forest">Scent:</span> {product.scent}
         </p>
 
@@ -73,7 +73,7 @@ function ProductCard({ product }: { product: CategoryProduct }) {
           {product.highlights.map((h) => (
             <li
               key={h}
-              className="rounded-[6px] bg-white/70 px-2 py-0.5 font-gotham text-[10.5px] font-medium text-forest/70"
+              className="rounded-[6px] bg-white/70 px-2 py-0.5 font-gotham text-[10.5px] font-medium text-forest/85"
             >
               {h}
             </li>
@@ -85,7 +85,7 @@ function ProductCard({ product }: { product: CategoryProduct }) {
       <div className="mt-6 flex items-center justify-between border-t border-forest/10 pt-4">
         <Link
           href={`/brands/${product.brandSlug}`}
-          className="text-[13px] font-medium text-forest/80 underline decoration-forest/30 transition-colors hover:text-sage hover:decoration-sage"
+          className="text-[13px] font-medium text-forest/80 underline decoration-forest/30 transition-colors hover:text-sage-ink hover:decoration-sage-ink"
         >
           View Brand
         </Link>
@@ -155,13 +155,13 @@ export function SingleCategoryCatalog({
           <div className="overflow-hidden rounded-[36px] border border-white/20 bg-sand p-8 text-forest shadow-[0_8px_40px_rgba(0,0,0,0.18)] sm:p-12 lg:p-16">
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <div>
-                <span className="font-gotham text-[12px] font-semibold tracking-[0.16em] text-sage uppercase">
+                <span className="font-gotham text-[12px] font-semibold tracking-[0.16em] text-sage-ink uppercase">
                   Category Spotlight • {spotlight.brand}
                 </span>
                 <h2 className="mt-3 font-valturin text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[0.92] tracking-[-0.02em] uppercase">
                   {spotlight.title}
                 </h2>
-                <p className="mt-2 text-[18px] font-medium text-sage">
+                <p className="mt-2 text-[18px] font-medium text-sage-ink">
                   {spotlight.subtitle}
                 </p>
                 <p className="mt-4 max-w-[540px] text-[16px] leading-[1.5] text-forest/85">
@@ -218,6 +218,7 @@ export function SingleCategoryCatalog({
                 <button
                   type="button"
                   onClick={() => setActiveSubCategory("all")}
+                  aria-pressed={activeSubCategory === "all"}
                   className={`cursor-pointer rounded-[10px] px-4 py-2 font-gotham text-[12.5px] font-medium tracking-[0.02em] uppercase transition-all ${
                     activeSubCategory === "all"
                       ? "bg-mint text-forest shadow-[0_4px_16px_rgba(194,255,214,0.35)]"
@@ -234,6 +235,7 @@ export function SingleCategoryCatalog({
                       key={sub}
                       type="button"
                       onClick={() => setActiveSubCategory(sub)}
+                      aria-pressed={active}
                       className={`cursor-pointer rounded-[10px] px-4 py-2 font-gotham text-[12.5px] font-medium tracking-[0.02em] uppercase transition-all ${
                         active
                           ? "bg-mint text-forest shadow-[0_4px_16px_rgba(194,255,214,0.35)]"
@@ -256,7 +258,7 @@ export function SingleCategoryCatalog({
           >
             {/* Brand pills */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-2 font-gotham text-[12px] tracking-[0.08em] text-sage-light uppercase">
+              <span className="mr-2 font-gotham text-[12px] tracking-[0.08em] text-sage-pale uppercase">
                 Brand:
               </span>
               {brandFilterTabs.map((brand) => {
@@ -271,6 +273,7 @@ export function SingleCategoryCatalog({
                     key={brand.id}
                     type="button"
                     onClick={() => setActiveBrand(brand.id)}
+                    aria-pressed={active}
                     className={`cursor-pointer rounded-full px-3.5 py-1 text-[12px] font-medium transition-colors ${
                       active
                         ? "bg-white text-forest"
@@ -286,17 +289,19 @@ export function SingleCategoryCatalog({
             {/* Search Input */}
             <div className="relative min-w-[260px] sm:min-w-[320px]">
               <input
-                type="text"
+                type="search"
+                aria-label="Search products"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search scent, formula, ingredient..."
-                className="w-full rounded-full border border-white/20 bg-forest/80 px-4 py-2 text-[14px] text-cream placeholder:text-cream/40 focus:border-mint focus:outline-none focus:ring-1 focus:ring-mint"
+                className="w-full rounded-full border border-white/20 bg-forest/80 px-4 py-2 text-[14px] text-cream placeholder:text-cream/75 focus:border-mint focus:outline-none focus:ring-1 focus:ring-mint"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 text-xs text-cream/50 hover:text-cream"
+                  aria-label="Clear search"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-xs text-cream/80 hover:text-cream"
                 >
                   ✕
                 </button>
@@ -307,7 +312,8 @@ export function SingleCategoryCatalog({
 
         {/* Results summary bar */}
         <div className="mt-10 flex items-center justify-between px-2 text-cream">
-          <p className="font-gotham text-[14px] text-cream/80">
+          {/* Announced to screen readers as filters and search change the list */}
+          <p role="status" className="font-gotham text-[14px] text-cream/80">
             Showing <strong className="text-mint">{filteredProducts.length}</strong> of{" "}
             {products.length} products in <strong className="text-white">{categoryTitle}</strong>
             {activeBrand !== "all" && (
@@ -342,7 +348,7 @@ export function SingleCategoryCatalog({
           // Category with no products yet (e.g. new placeholder categories)
           <div className="mt-12 rounded-[28px] border border-white/10 bg-forest-light/40 py-20 text-center text-cream">
             <p className="font-valturin text-[28px] uppercase">{categoryTitle} products coming soon</p>
-            <p className="mt-2 text-[15px] text-cream/70">
+            <p className="mt-2 text-[15px] text-cream/80">
               We&rsquo;re developing this range now. Get in touch to hear about it first.
             </p>
             <a
@@ -355,7 +361,7 @@ export function SingleCategoryCatalog({
         ) : (
           <div className="mt-12 rounded-[28px] border border-white/10 bg-forest-light/40 py-20 text-center text-cream">
             <p className="font-valturin text-[28px] uppercase">No matching products found</p>
-            <p className="mt-2 text-[15px] text-cream/70">
+            <p className="mt-2 text-[15px] text-cream/80">
               Try adjusting your format selection, brand filter, or search query.
             </p>
             <button
@@ -395,12 +401,12 @@ export function SingleCategoryCatalog({
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-gotham text-[11px] font-medium tracking-[0.14em] text-sage uppercase">
+                    <span className="font-gotham text-[11px] font-medium tracking-[0.14em] text-sage-ink uppercase">
                       Category {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span
                       aria-hidden
-                      className="flex size-6 items-center justify-center rounded-full bg-forest/5 text-[12px] text-forest/40 transition-colors duration-300 group-hover:bg-forest group-hover:text-cream"
+                      className="flex size-6 items-center justify-center rounded-full bg-forest/5 text-[12px] text-forest/85 transition-colors duration-300 group-hover:bg-forest group-hover:text-cream"
                     >
                       ↗
                     </span>
@@ -410,13 +416,13 @@ export function SingleCategoryCatalog({
                     {cat.title}
                   </h3>
 
-                  <p className="mt-2 line-clamp-3 text-[13.5px] leading-[1.35] text-forest/75">
+                  <p className="mt-2 line-clamp-3 text-[13.5px] leading-[1.35] text-forest/85">
                     {cat.description}
                   </p>
                 </div>
 
                 <div className="mt-6 border-t border-forest/10 pt-3">
-                  <span className="text-[13px] font-semibold text-forest group-hover:text-sage">
+                  <span className="text-[13px] font-semibold text-forest group-hover:text-sage-ink">
                     View Category →
                   </span>
                 </div>

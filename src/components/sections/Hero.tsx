@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+// Header now rendered once in the root layout (outside <main>):
+// import { SiteHeader } from "@/components/layout/SiteHeader";
 import { usePreloaderComplete } from "@/components/preloader/PreloaderGate";
 import { img } from "@/lib/design";
 import { useRef } from "react";
@@ -44,17 +45,25 @@ export default function Hero() {
   useGSAP(
     () => {
       if (!revealed) return;
+      // "Reduce motion": show the title and intro straight away instead of wiping them in
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const duration = reduceMotion ? 0 : 1;
       const tl = gsap.timeline();
-      tl.to("h1", { clipPath: "inset(0% 0% 0% 0%)", duration: 1 });
-      tl.to(".hero-desc", { opacity: 1, duration: 1 });
+      // tl.to("h1", { clipPath: "inset(0% 0% 0% 0%)", duration: 1 });
+      // tl.to(".hero-desc", { opacity: 1, duration: 1 });
+      tl.to("h1", { clipPath: "inset(0% 0% 0% 0%)", duration });
+      tl.to(".hero-desc", { opacity: 1, duration });
       // tl.to(".hero-button", { y: 0, opacity: 1, duration: 1 });
     },
     { scope: HeroRef, dependencies: [revealed] },
   );
   return (
-    <section ref={HeroRef} className="relative isolate">
+    // flow-root: stops the title's top margin collapsing through the section now the header isn't inside it
+    <section ref={HeroRef} className="relative isolate flow-root">
       {/* Decorative light glows and leaf watermark */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      {/* Starts one header-height above the section so the glows sit where they did when the header was inside it */}
+      {/* <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"> */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(-1*var(--site-header-h))] bottom-0 -z-10">
         <Image
           src={img("hero-glow-right.svg")}
           alt=""
@@ -79,7 +88,7 @@ export default function Hero() {
         />
       </div>
 
-      <SiteHeader />
+      {/* <SiteHeader /> */}
 
       <h1 className="mx-auto mt-10 max-w-[1726px] px-4 text-center font-valturin text-hero text-cream uppercase"
         style={{

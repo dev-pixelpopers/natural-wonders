@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/consent/CookieConsent";
 import { contact, socials } from "@/data/content";
 import { footerNav, legalNav } from "@/data/navigation";
 import { img } from "@/lib/design";
@@ -33,7 +34,7 @@ export function SiteFooter({ overlap = true }: SiteFooterProps) {
           </nav>
         ))}
 
-        <address className="mt-[10px] flex flex-col gap-[20px] text-[20px] leading-[20px] tracking-[-0.03em] not-italic">
+        <address className="col-span-2 mt-[10px] flex flex-col xl:col-span-1 gap-[20px] text-[20px] leading-[20px] tracking-[-0.03em] not-italic">
           <a href={`tel:${contact.phone}`} className="flex items-center gap-[22px]">
             <Image src={img("icon-phone.png")} alt="" width={32} height={32} className="size-[32px] brightness-0 invert" />
             {contact.phone}
@@ -50,6 +51,7 @@ export function SiteFooter({ overlap = true }: SiteFooterProps) {
               <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-[12px] transition-colors hover:text-mint">
                 <Image src={s.icon} alt="" width={16} height={16} className="size-[16px] brightness-0 invert" />
                 {s.label}
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           ))}
@@ -58,7 +60,7 @@ export function SiteFooter({ overlap = true }: SiteFooterProps) {
 
       <div className="mt-16 flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between xl:mt-[129px]">
         <p className="text-[18px] leading-[35px] sm:ml-[6px]">© 2026 Natural Wunderz. All Rights Reserved.</p>
-        <ul className="flex gap-[37px] text-[20px] leading-[33px] tracking-[0.02em] capitalize">
+        <ul aria-label="Legal" className="flex flex-wrap gap-x-[37px] gap-y-2 text-[20px] leading-[33px] tracking-[0.02em] capitalize">
           {legalNav.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="transition-colors hover:text-mint">
@@ -66,6 +68,10 @@ export function SiteFooter({ overlap = true }: SiteFooterProps) {
               </Link>
             </li>
           ))}
+          <li>
+            {/* Reopens the cookie preferences dialog */}
+            <CookieSettingsButton className="cursor-pointer capitalize transition-colors hover:text-mint" />
+          </li>
         </ul>
       </div>
     </footer>
