@@ -21,13 +21,14 @@ export const footerNav: NavLink[][] = [
     { label: "Our Brands", href: "/brands" },
     { label: "Categories", href: "/categories" },
     { label: "Products", href: "/products" },
-    { label: "Capabilities", href: "/capabilities" },
   ],
   [
     // { label: "Contract Manufacturing", href: "/Contract Manufacturing" },
     { label: "Contract Manufacturing", href: "/contract-manufacturing" },
     { label: "Resources", href: "/resources" },
+    { label: "Capabilities", href: "/capabilities" },
     { label: "Contact", href: "/contact" },
+    
   ],
 ];
 

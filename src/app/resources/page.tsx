@@ -69,11 +69,7 @@ export default function ResourcesPage() {
             <div>
               <SectionHeading layout="left" eyebrow="FAQ" title="Questions, Answered." />
               <p className="mt-8 max-w-[440px] text-body text-white/85">
-                Can’t find what you’re looking for? Call us on{" "}
-                <a href={`tel:${contact.phone}`} className="underline hover:text-mint">
-                  {contact.phone}
-                </a>{" "}
-                or email{" "}
+                Can’t find what you’re looking for? Email us at{" "}
                 <a href={`mailto:${contact.email}`} className="underline hover:text-mint">
                   {contact.email}
                 </a>

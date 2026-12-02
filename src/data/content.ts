@@ -721,12 +721,11 @@ export const testimonials: Testimonial[] = [
 export const socials = [
   { label: "Instagram", icon: img("icon-instagram.png"), href: "https://www.instagram.com/naturalwunderz/" },
   { label: "Facebook", icon: img("icon-facebook.png"), href: "#" },
-  { label: "Tiktok", icon: img("icon-tiktok.png"), href: "#" },
+  // { label: "Tiktok", icon: img("icon-tiktok.png"), href: "#" },
 ];
 
 export const contact = {
-  phone: "630-305-3254",
-  email: "info@naturalwunderz.com",
+  email: "support@naturalwunderz.com",
 };
 
 /** "Area of interest" options on the contact form; `value` is what the API receives. */

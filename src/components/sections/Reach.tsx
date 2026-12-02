@@ -9,6 +9,7 @@ import { useRef, useState } from "react";
 import { PillLink } from "@/components/ui/PillLink";
 import { retailers } from "@/data/content";
 import { img } from "@/lib/design";
+import { MotionToggle } from "@/components/ui/MotionToggle";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -186,7 +187,31 @@ export function Reach() {
       */}
 
       {/* Retailer Logo Marquee */}
-      <div className="relative mt-[80px] overflow-x-clip">
+      <div
+        className="relative mt-[80px] overflow-x-clip"
+        // Logos keep moving on click and hover (client request); only the hidden keyboard button pauses them
+        // // Tapping or clicking the logos stops them for good
+        // onPointerDown={() => {
+        //   if (!marqueeTween.current) return;
+        //   marqueeTween.current.pause();
+        //   setMarqueePaused(true);
+        // }}
+      >
+        {/* Pause / play for the moving logos: hidden until reached with Tab (WCAG 2.2.2).
+            Only rendered while they move; "reduce motion" keeps them still. */}
+        {hasMarquee && (
+          <MotionToggle
+            paused={marqueePaused}
+            onToggle={() => {
+              const tween = marqueeTween.current;
+              if (!tween) return;
+              tween.paused(!tween.paused());
+              setMarqueePaused(tween.paused());
+            }}
+            label="retailer logos"
+          />
+        )}
+
         <ul
           data-reach-marquee
           className="flex w-max items-center will-change-transform"
@@ -245,8 +270,9 @@ export function Reach() {
         />
       </div>
 
+      {/* Visible pause button replaced by the hidden MotionToggle above the logos (kept the design clean) */}
       {/* Pause / play for the moving logos (only shown while they move; "reduce motion" keeps them still) */}
-      {hasMarquee && (
+      {/* {hasMarquee && (
         <div className="mt-6 flex justify-center">
           <button
             type="button"
@@ -264,7 +290,7 @@ export function Reach() {
             {marqueePaused ? "Play retailer logos" : "Pause retailer logos"}
           </button>
         </div>
-      )}
+      )} */}
 
       {/* CTA */}
       <div className="mt-[75px] flex justify-center">

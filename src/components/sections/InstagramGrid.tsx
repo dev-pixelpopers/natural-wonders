@@ -124,9 +124,9 @@ export function InstagramGrid({ posts }: { posts: InstagramPost[] }) {
       {/* Same markup as SectionHeading's "split" layout, with refs for the animation */}
       <div className="flex flex-col gap-6 text-white lg:flex-row lg:items-end lg:justify-between lg:gap-16">
         <div ref={headingRef} className="max-w-[1117px]">
-          <p className="mb-5 flex items-center gap-3 text-[14px] tracking-[0.12em] text-mint uppercase">
+          {/* <p className="mb-5 flex items-center gap-3 text-[14px] tracking-[0.12em] text-mint uppercase">
             <span aria-hidden className="h-px w-8 bg-current" />@{instagramProfile.handle}
-          </p>
+          </p> */}
           <h2 className="font-valturin text-display uppercase">Follow Us On Instagram</h2>
         </div>
         <p ref={descriptionRef} className="max-w-[492px] text-body lg:text-right">

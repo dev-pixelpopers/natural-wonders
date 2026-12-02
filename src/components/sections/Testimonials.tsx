@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { testimonials, type Testimonial } from "@/data/content";
 import { img } from "@/lib/design";
+import { MotionToggle } from "@/components/ui/MotionToggle";
 
 const CORNERS = [
   "-top-[3px] -left-[3px]",
@@ -13,7 +14,8 @@ const CORNERS = [
   "-bottom-[3px] -right-[3px]",
 ];
 
-const AUTOPLAY_DELAY = 3000;
+// const AUTOPLAY_DELAY = 3000;
+const AUTOPLAY_DELAY = 6000;
 
 /** Text-only review card: the review itself is the focus, no product imagery. */
 function TestimonialCard({ t }: { t: Testimonial }) {
@@ -208,12 +210,21 @@ export function Testimonials() {
 
       {/* Slider viewport: 1 card visible on small screens, 2 from lg (--v). The padding
           keeps the tilted cards' corners from being clipped. */}
+      {/* Tapping, clicking or swiping the reviews or their arrows/dots stops autoplay for good */}
+      <div onPointerDown={() => setStopped(true)}>
       <div
         role="region"
         aria-roledescription="carousel"
         aria-label="Customer reviews"
-        className="mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
+        // className="mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
+        className="relative mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
       >
+        {/* Pause / play: hidden until reached with Tab, always found by screen readers (WCAG 2.2.2) */}
+        <MotionToggle
+          paused={autoplayOff}
+          onToggle={() => setStopped(!autoplayOff)}
+          label="automatic review rotation"
+        />
         <ul
           aria-live={autoplayOff ? "polite" : "off"}
           className="flex items-stretch motion-reduce:transition-none"
@@ -249,7 +260,8 @@ export function Testimonials() {
           </span>
         </button>
 
-        <button
+        {/* Visible pause button replaced by the hidden MotionToggle in the slider (kept the design clean) */}
+        {/* <button
           type="button"
           onClick={() => setStopped(!autoplayOff)}
           className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white"
@@ -258,7 +270,7 @@ export function Testimonials() {
           <span aria-hidden className="text-[11px] leading-none">
             {autoplayOff ? "▶" : "❚❚"}
           </span>
-        </button>
+        </button> */}
 
         <div className="flex flex-wrap items-center justify-center">
           {testimonials.map((_, i) => (
@@ -293,6 +305,7 @@ export function Testimonials() {
             →
           </span>
         </button>
+      </div>
       </div>
     </section>
   );

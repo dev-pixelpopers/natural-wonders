@@ -88,11 +88,13 @@ export function LegalPage({ title, href, updated, intro, sections }: LegalPagePr
               Questions about this page? Contact us at{" "}
               <a href={`mailto:${contact.email}`} className="underline hover:text-sage-ink">
                 {contact.email}
-              </a>{" "}
+              </a>
+              {/* Phone number removed from the site */}
+              {/* {" "}
               or{" "}
               <a href={`tel:${contact.phone}`} className="underline hover:text-sage-ink">
                 {contact.phone}
-              </a>
+              </a> */}
               .
             </p>
           </article>

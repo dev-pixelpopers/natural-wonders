@@ -170,10 +170,11 @@ export function SiteHeader() {
                 Let’s talk about what’s next.
               </p>
               <address className="flex flex-col gap-4 text-[18px] not-italic">
-                <a href={`tel:${contact.phone}`} className="flex items-center gap-4 hover:text-mint">
+                {/* Phone number removed from the site */}
+                {/* <a href={`tel:${contact.phone}`} className="flex items-center gap-4 hover:text-mint">
                   <Image src={img("icon-phone.png")} alt="" width={24} height={24} className="size-6 brightness-0 invert" />
                   {contact.phone}
-                </a>
+                </a> */}
                 <a href={`mailto:${contact.email}`} className="flex items-center gap-4 hover:text-mint">
                   <Image src={img("icon-mail.png")} alt="" width={24} height={24} className="size-6 brightness-0 invert" />
                   {contact.email}

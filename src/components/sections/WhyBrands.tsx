@@ -56,9 +56,7 @@ function PillarCard({ label, icon, iconScale, size, labelWidth, rotate, withLeav
               thin Valturin strokes back their weight (it doesn't make them sharper). Desktop only: below lg the
               cards aren't rotated. Ruled out: will-change, text-rendering, rounding to whole pixels. */}
           <p
-            className={`text-center font-valturin leading-[0.9] tracking-[-0.02em] text-white uppercase ${
-              rotate ? "lg:[-webkit-text-stroke:0.35px_currentColor]" : ""
-            }`}
+            className={`text-center font-valturin leading-[0.9] tracking-[-0.02em] text-white uppercase `}
             style={{ fontSize: u(size), width: u(labelWidth) }}
           >
             {label}
@@ -187,7 +185,7 @@ export function WhyBrands() {
           data-why-intro
           className="mx-auto mt-[50px] max-w-[1049px] text-center text-body text-white lg:mt-[min(50px,3.5vh)]"
         >
-          We build products around what shoppers need. With decades of manufacturing experience, we bring formulation, packaging and production together to get well-made products onto shelves faster and at price points that work.
+          With decades of manufacturing experience, we bring formulation, packaging and production together to get well-made products onto shelves faster and at price points that work.
         </p>
 
         {/* Fan of pillars on large screens, a simple grid below */}

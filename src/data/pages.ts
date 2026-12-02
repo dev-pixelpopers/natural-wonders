@@ -185,7 +185,7 @@ export const capabilityDetails = [
   // },
   {
     title: "Custom formulation & R&D",
-    body: " We Develop Distinctive, High-Performance Formulas Through Thoughtful Research & Innovation.",
+    body: " We develop distinctive, high-performance formulas through thoughtful research & innovation.",
     points: ["In-house chemists", "Fragrance development", "Stability & compatibility testing"],
   },
   {

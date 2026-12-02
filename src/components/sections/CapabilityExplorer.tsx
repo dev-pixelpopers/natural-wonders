@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { capabilityDetails } from "@/data/pages";
 import { img } from "@/lib/design";
+import { MotionToggle, useReducedMotion } from "@/components/ui/MotionToggle";
 
 const photos = [
   "category-hair-care.jpg",
@@ -23,6 +24,11 @@ export function CapabilityExplorer() {
   // Start in the middle set
   const [virtualIndex, setVirtualIndex] = useState(totalSlides + 1);
   const [isPaused, setIsPaused] = useState(false);
+  // Autoplay stops for good once the visitor taps, clicks or swipes the slider, or uses the
+  // keyboard pause button. Until they choose, it is off for "reduce motion" (WCAG 2.2.2).
+  const [stopped, setStopped] = useState<boolean | null>(null);
+  const reduceMotion = useReducedMotion();
+  const autoplayOff = stopped ?? reduceMotion;
   const [animating, setAnimating] = useState(false);
 
   const activeIndex = virtualIndex % totalSlides;
@@ -58,7 +64,8 @@ export function CapabilityExplorer() {
 
   // Autoplay
   useEffect(() => {
-    if (isPaused) return;
+    // if (isPaused) return;
+    if (isPaused || autoplayOff) return;
 
     const timer = setTimeout(() => {
       setAnimating(true);
@@ -67,7 +74,8 @@ export function CapabilityExplorer() {
         setVirtualIndex((prev) => prev + 1);
         setAnimating(false);
       }, 250);
-    }, 1500);
+    // }, 1500);
+    }, 6000);
 
     return () => {
       clearTimeout(timer);
@@ -76,7 +84,8 @@ export function CapabilityExplorer() {
         clearTimeout(animationTimeout.current);
       }
     };
-  }, [isPaused, virtualIndex]);
+  // }, [isPaused, virtualIndex]);
+  }, [isPaused, autoplayOff, virtualIndex]);
 
   // Dynamic side padding
   useEffect(() => {
@@ -190,10 +199,23 @@ export function CapabilityExplorer() {
         onMouseLeave={() => setIsPaused(false)}
       > */}
        <div
-        className="mx-auto mt-[77px] grid max-w-[1920px] grid-cols-1 gap-y-16 px-4 lg:grid-cols-[minmax(0,650px)_minmax(0,1fr)] lg:gap-x-[93px] lg:pr-[149px] lg:pl-[185px]"
+        className="relative mx-auto mt-[77px] grid max-w-[1920px] grid-cols-1 gap-y-16 px-4 lg:grid-cols-[minmax(0,650px)_minmax(0,1fr)] lg:gap-x-[93px] lg:pr-[149px] lg:pl-[185px]"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
+        onPointerDown={() => setStopped(true)}
+        onFocusCapture={() => setIsPaused(true)}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsPaused(false);
+          }
+        }}
       >
+        <MotionToggle
+          paused={autoplayOff}
+          onToggle={() => setStopped(!autoplayOff)}
+          label="capability slider"
+        />
+
         {/* Image */}
         <div className="relative flex">
           <div

@@ -22,13 +22,6 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
   const channels = [
     {
-      label: "Call Us",
-      value: contact.phone,
-      href: `tel:${contact.phone}`,
-      icon: img("icon-call.png"),
-      note: "Mon – Fri, 9am – 5pm PT",
-    },
-    {
       label: "Email Us",
       value: contact.email,
       href: `mailto:${contact.email}`,
@@ -36,10 +29,11 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
       note: "We reply within one business day",
     },
     {
-      label: "Visit",
+      label: "Location",
       value: "Southern California",
       href: undefined,
-      icon: img("icon-manufacturing.png"),
+      // icon: img("icon-manufacturing.png"),
+      icon: img("icon-pin.svg"),
       note: "Meetings by appointment",
     },
   ];
@@ -60,7 +54,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         />
 
         <section className="px-4 sm:px-[94px]">
-          <ul className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-3 md:gap-8">
+          <ul className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-2 md:gap-8">
             {channels.map((c, i) => {
               const inner = (
                 <div className="flex h-full flex-col items-center gap-4 px-6 py-12 text-center text-white">
@@ -73,7 +67,9 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                 </div>
               );
               return (
-                <li key={c.label} style={{ rotate: `${(i - 1) * 2}deg` }}>
+                // <li key={c.label} style={{ rotate: `${(i - 1) * 2}deg` }}>
+                // Tilt spreads evenly around the middle, so two cards lean -1° / +1° (three would be -2° / 0° / +2°)
+                <li key={c.label} style={{ rotate: `${(i - (channels.length - 1) / 2) * 2}deg` }}>
                   <CornerCard className="h-full">
                     {c.href ? (
                       <a href={c.href} className="block h-full transition-opacity hover:opacity-85">
