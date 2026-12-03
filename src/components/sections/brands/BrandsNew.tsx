@@ -46,12 +46,23 @@ function BrandTile({
       aria-label={`Explore ${brand.titleLines.join(" ")}`}
       data-brand-tile
       data-active={active}
+      // Was:
+      // onClick={(e) => {
+      //   // Tap toggles the overlay on touch screens; links inside still navigate
+      //   if ((e.target as HTMLElement).closest("a")) return;
+      //   onToggle();
+      // }}
+      // (the tile itself is the <a>, so closest("a") always matched: a tap navigated straight away and the story never showed)
+      // Touch / no-hover screens: first tap opens the glass overlay, a tap on the open card goes to the brand page.
       onClick={(e) => {
-        // Tap toggles the overlay on touch screens; links inside still navigate
-        if ((e.target as HTMLElement).closest("a")) return;
+        if (active || window.matchMedia("(hover: hover)").matches) return;
+        e.preventDefault();
         onToggle();
       }}
-      className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[24px] border-[3px] border-white bg-cream shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] transition-[rotate,translate,box-shadow] duration-500 ease-out hover:z-10 hover:[rotate:0deg] hover:[translate:0_-10px] data-[active=true]:z-10 data-[active=true]:[rotate:0deg]"
+      // @container: the hover overlay below is sized in cqw (card width), so it fits the card at every size.
+      // Was: aspect-[1/1] xl:aspect-[3/4]. Square cards narrower than ~420px can't fit the brand story, so phones and
+      // small tablets keep 3:4; square from 960px (two ~440px cards per row) until the four-in-a-row layout at xl.
+      className="@container group relative aspect-[3/4] min-[960px]:aspect-square xl:aspect-[3/4] cursor-pointer overflow-hidden rounded-[24px] border-[3px] border-white bg-cream shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] transition-[rotate,translate,box-shadow] duration-500 ease-out hover:z-10 hover:[rotate:0deg] hover:[translate:0_-10px] data-[active=true]:z-10 data-[active=true]:[rotate:0deg]"
       style={{ rotate: `${TILTS[index % TILTS.length]}deg` }}
     >
       <Image
@@ -80,16 +91,21 @@ function BrandTile({
       </div>
 
       {/* Hover / tap state: frosted glass overlay with the full brand story */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-start justify-end gap-5 rounded-[18px] border border-white/50 bg-white/45 p-[clamp(18px,1.6vw,28px)] text-left text-forest opacity-0 backdrop-blur-lg transition-[opacity,translate] duration-500 ease-out [translate:0_16px] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:[translate:0_0] group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-focus-within:[translate:0_0] group-data-[active=true]:pointer-events-auto group-data-[active=true]:opacity-100 group-data-[active=true]:[translate:0_0]">
-        <h3 className="font-valturin text-[clamp(28px,2.3vw,40px)] leading-[0.88] tracking-[-0.02em] uppercase">
+      {/* Overlay sizes were vw-based (gap 1.0417vw, padding 1.6vw, title 2.3vw, text 0.95vw, button 15px): the text overflowed the card below ~1600px.
+          Now in cqw of the card's 338px content width at 1920, so every value equals the original there and shrinks with the card. */}
+      {/* Was: <div className="pointer-events-none absolute inset-0 flex flex-col items-start justify-end gap-[clamp(14px,1.0417vw,20px)] rounded-[18px] border border-white/50 bg-white/45 p-[clamp(18px,1.6vw,28px)] text-left ..."> */}
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-start justify-end gap-[clamp(10px,5.9172cqw,20px)] rounded-[18px] border border-white/50 bg-white/45 p-[clamp(14px,8.2841cqw,28px)] text-left text-forest opacity-0 backdrop-blur-lg transition-[opacity,translate] duration-500 ease-out [translate:0_16px] group-hover:pointer-events-auto group-hover:opacity-100 group-hover:[translate:0_0] group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-focus-within:[translate:0_0] group-data-[active=true]:pointer-events-auto group-data-[active=true]:opacity-100 group-data-[active=true]:[translate:0_0]">
+        {/* Was: text-[clamp(28px,2.3vw,40px)] */}
+        <h3 className="font-valturin text-[clamp(22px,11.8344cqw,40px)] leading-[0.88] tracking-[-0.02em] uppercase">
           {brand.titleLines.map((line) => (
             <span key={line} className="block">
               {line}
             </span>
           ))}
         </h3>
-        <p className="text-[clamp(14px,0.95vw,16px)] leading-[1.45]">{brand.description}</p>
-        <span className={`inline-flex items-center justify-center gap-[10px] rounded-[30px] border hover:border-forest px-[25px] py-[15px] text-[15px] leading-[1.21] whitespace-nowrap transition-[gap,background-color] duration-300 hover:bg-forest hover:text-white`}>Explore Now</span>
+        {/* Was: text-[clamp(14px,0.95vw,16px)] */}
+        <p className="text-[clamp(12px,4.7338cqw,16px)] leading-[1.45]">{brand.description}</p>
+        <span className={`inline-flex items-center justify-center gap-[10px] rounded-[30px] border hover:border-forest px-[clamp(14px,7.3965cqw,25px)] py-[clamp(9px,4.4379cqw,15px)] text-[clamp(12px,4.4379cqw,15px)] leading-[1.21] whitespace-nowrap transition-[gap,background-color] duration-300 hover:bg-forest hover:text-white`}>Explore Now</span>
       </div>
     </Link>
   );
@@ -138,11 +154,12 @@ export function BrandsNew() {
   );
 
   return (
-    <section ref={sectionRef} id="brands" className="relative isolate px-4 pb-[clamp(80px,7vw,140px)] sm:px-[40px] md:px-[60px] lg:px-[80px]">
-      {/* Cream stadium behind the heading; the card row overlaps its lower edge */}
+    // Side padding was px-4 sm:px-[40px] md:px-[60px] lg:px-[80px]; now fluid, 80px at 1920
+    <section ref={sectionRef} id="brands" className="relative isolate px-[clamp(16px,4.1667vw,80px)] pb-[clamp(80px,7vw,140px)]">
+      {/* Cream stadium behind the heading; the card row overlaps its lower edge (was inset-x-[80px]) */}
       <div
         aria-hidden
-        className="absolute inset-x-[80px] top-0 -z-20 hidden rounded-[450px] bg-cream lg:block"
+        className="absolute inset-x-[clamp(16px,4.1667vw,80px)] top-0 -z-20 hidden rounded-[450px] bg-cream xl:block"
         style={{ bottom: "clamp(240px, 22vw, 420px)" }}
       />
       <Image
@@ -151,21 +168,22 @@ export function BrandsNew() {
         aria-hidden
         width={823}
         height={425}
-        className="pointer-events-none absolute top-[clamp(260px,22vw,460px)] left-0 -z-10 hidden h-auto w-[25%] max-w-none lg:block"
+        className="pointer-events-none absolute top-[clamp(260px,22vw,460px)] left-0 -z-10 hidden h-auto w-[25%] max-w-none xl:block"
       />
 
-      <div className="relative mx-auto max-w-[1300px] px-6 pt-[clamp(48px,5vw,96px)] pb-12 text-forest lg:px-0 lg:pb-0">
-        {/* Below lg the cards stack, so the cream shape only wraps the heading block */}
-        <div aria-hidden className="absolute inset-0 -z-20 rounded-[40px] bg-cream lg:hidden" />
+      <div className="relative mx-auto max-w-[1300px] px-6 pt-[clamp(48px,5vw,96px)] pb-12 text-forest xl:px-0 xl:pb-0">
+        {/* Was lg (stadium, leaves and this shape switched at 1024); now xl, with the four-column row. Below xl the cards stack, so the cream shape only wraps the heading block */}
+        <div aria-hidden className="absolute inset-0 -z-20 rounded-[40px] bg-cream xl:hidden" />
         <h2 ref={headingRef} className="font-valturin text-display uppercase text-center">
           DISTINCTIVE BRANDS, THOUGHTFULLY MADE.
         </h2>
-        <p ref={descriptionRef} className="mt-6 mx-auto max-w-[820px] text-center text-lead sm:mt-[28px]">
+        <p ref={descriptionRef} className="mt-[clamp(20px,1.4584vw,28px)] mx-auto max-w-[820px] text-center text-lead">
           Each brand has its own personality, ingredient story and product focus, creating distinct collections for different consumers and everyday routines.
         </p>
       </div>
 
-      <div className="mx-auto mt-[clamp(48px,5vw,96px)] grid max-w-[1500px] grid-cols-1 gap-x-[clamp(16px,2vw,36px)] gap-y-10 px-2 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Was: max-w-[1500px] ... lg:grid-cols-4. Width cap stays fixed (a vw cap shrank the cards); four columns now start at xl */}
+      <div className="mx-auto mt-[clamp(48px,5vw,96px)] grid max-w-[1500px] grid-cols-1 gap-x-[clamp(16px,2vw,36px)] gap-y-[clamp(24px,2.0834vw,40px)] px-2 sm:grid-cols-2 xl:grid-cols-4">
         {brands.map((brand, i) => (
           <BrandTile
             key={brand.slug}

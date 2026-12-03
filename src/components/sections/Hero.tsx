@@ -59,7 +59,9 @@ export default function Hero() {
   );
   return (
     // flow-root: stops the title's top margin collapsing through the section now the header isn't inside it
-    <section ref={HeroRef} className="relative isolate flow-root">
+    // Below 1920 the section is a centred flex column; at 1920 and up it stays flow-root (block), as designed.
+    // Was: className="relative isolate flow-root min-h-[100vh] max-h-[1000px] flex flex-col items-center justify-center"
+    <section ref={HeroRef} className="relative isolate flow-root min-h-[100vh] max-h-[1000px] max-[1919px]:flex max-[1919px]:flex-col max-[1919px]:items-center max-[1919px]:justify-center">
       {/* Decorative light glows and leaf watermark */}
       {/* Starts one header-height above the section so the glows sit where they did when the header was inside it */}
       {/* <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"> */}
@@ -70,34 +72,37 @@ export default function Hero() {
           width={1808}
           height={1680}
           priority
-          className="absolute top-[-550px] right-[-478px] h-[1680px] w-[1808px] max-w-none"
+          // Was: "absolute top-[-550px] right-[-478px] h-[1680px] w-[1808px] max-w-none"
+          className="absolute top-[clamp(-550px,-28.6459vw,-275px)] right-[clamp(-478px,-24.8959vw,-239px)] h-[clamp(840px,87.5vw,1680px)] w-[clamp(904px,94.1667vw,1808px)] max-w-none"
         />
         <Image
           src={img("hero-glow-left.svg")}
           alt=""
           width={1698}
           height={1325}
-          className="absolute top-[330px] left-[-664px] h-[1325px] w-[1698px] max-w-none"
+          // Was: "absolute top-[330px] left-[-664px] h-[1325px] w-[1698px] max-w-none"
+          className="absolute top-[clamp(165px,17.1875vw,330px)] left-[clamp(-664px,-34.5834vw,-332px)] h-[clamp(662.5px,69.0105vw,1325px)] w-[clamp(849px,88.4375vw,1698px)] max-w-none"
         />
         <Image
           src={img("hero-leaves.svg")}
           alt=""
           width={1578}
           height={813}
-          className="absolute top-[380px] left-1/2 h-[813px] w-[1578px] max-w-none -translate-x-1/2"
+          // Was: "absolute top-[380px] left-1/2 h-[813px] w-[1578px] max-w-none -translate-x-1/2"
+          className="absolute top-[clamp(190px,19.7917vw,380px)] left-1/2 h-[clamp(406.5px,42.3438vw,813px)] w-[clamp(789px,82.1875vw,1578px)] max-w-none -translate-x-1/2"
         />
       </div>
 
       {/* <SiteHeader /> */}
 
-      <h1 className="mx-auto mt-10 max-w-[1726px] px-4 text-center font-valturin text-hero text-cream uppercase"
+      <h1 className="mx-auto mt-[clamp(24px,2.0834vw,40px)] max-w-[1726px] px-4 text-center font-valturin text-hero text-cream uppercase"
         style={{
           clipPath: "inset(0% 0% 100% 0%)"
         }}>
         Powering the Next Generation of Beauty.
       </h1>
 
-      <div className="relative mx-auto mt-[10px] flex flex-col items-center gap-10 px-4 pb-24 xl:block xl:pb-[96px]">
+      <div className="relative mx-auto mt-[10px] flex flex-col items-center gap-[clamp(24px,2.0834vw,40px)] px-4 pb-[clamp(48px,5vw,96px)] xl:block">
         <p className="hero-desc mx-auto max-w-[945px] text-center text-lead text-cream opacity-0">
           Natural Wunderz is a Southern California beauty and personal care company with a family of brands sold at retailers nationwide. As a brand builder and manufacturer, we bring thoughtful formulas, carefully chosen ingredients and distinctive packaging to market.
         </p>

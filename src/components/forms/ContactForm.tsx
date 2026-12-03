@@ -7,7 +7,7 @@ import { validateContact, type FieldErrors } from "@/lib/contact";
 import { img } from "@/lib/design";
 
 const fieldClass =
-  "block w-full border-b-2 bg-transparent pb-[14px] text-[20px] leading-[20px] tracking-[-0.03em] text-forest placeholder:text-forest focus:border-forest";
+  "block w-full border-b-2 bg-transparent pb-[14px] text-[clamp(16px,1.0417vw,20px)] leading-none tracking-[-0.03em] text-forest placeholder:text-forest focus:border-forest";
 
 /* Visible field labels (WCAG 3.3.2): the placeholders used to be the only visible labels and vanished on typing. */
 const labelClass = "mb-[10px] block text-[13px] leading-[1.3] font-medium tracking-[0.08em] text-forest/85 uppercase";
@@ -69,7 +69,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
     <form
       noValidate
       onSubmit={onSubmit}
-      className="relative rounded-[8px] border border-white bg-paper px-6 pt-[49px] pb-[46px] text-forest sm:pr-[51px] sm:pl-[53px]"
+      className="relative rounded-[8px] border border-white bg-paper px-6 pt-[clamp(32px,2.5521vw,49px)] pb-[clamp(32px,2.3959vw,46px)] text-forest sm:pr-[clamp(24px,2.6563vw,51px)] sm:pl-[clamp(24px,2.7605vw,53px)]"
     >
       <h3 className="text-[clamp(32px,3.44vw,66px)] leading-[1.15] tracking-[-1.12px] sm:whitespace-nowrap">
         <span className="block font-medium">Have a Question</span>
@@ -77,9 +77,9 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
       </h3>
 
       {status.state === "sent" ? (
-        <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="mt-[49px] flex min-h-[380px] flex-col items-start justify-center gap-6">
-          <span className="flex size-[64px] items-center justify-center rounded-full bg-sage text-[30px] text-white" aria-hidden>✓</span>
-          <p className="max-w-[460px] text-[24px] leading-[1.3] tracking-[-0.02em]">
+        <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="mt-[clamp(32px,2.5521vw,49px)] flex min-h-[clamp(300px,19.7917vw,380px)] flex-col items-start justify-center gap-[clamp(16px,1.25vw,24px)]">
+          <span className="flex size-[clamp(48px,3.3334vw,64px)] items-center justify-center rounded-full bg-sage text-[clamp(22px,1.5625vw,30px)] text-white" aria-hidden>✓</span>
+          <p className="max-w-[460px] text-[clamp(18px,1.25vw,24px)] leading-[1.3] tracking-[-0.02em]">
             Thank you! Your message is on its way. Our team will get back to you shortly.
           </p>
           <button
@@ -100,8 +100,8 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
             </label>
           </div>
 
-          <p className="mt-[24px] text-[15px] text-forest/85">All fields are required.</p>
-          <div className="mt-[33px] flex flex-col gap-[49px]">
+          <p className="mt-[clamp(16px,1.25vw,24px)] text-[15px] text-forest/85">All fields are required.</p>
+          <div className="mt-[clamp(20px,1.7188vw,33px)] flex flex-col gap-[clamp(28px,2.5521vw,49px)]">
             <label className="block">
               {/* <span className="sr-only">Name</span> */}
               <span className={labelClass}>Name</span>
@@ -173,7 +173,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
                 required
                 aria-invalid={!!errors.message}
                 aria-describedby={describedBy("message")}
-                className={`${fieldClass} ${border("message")} h-[110px] resize-none`}
+                className={`${fieldClass} ${border("message")} h-[clamp(88px,5.7292vw,110px)] resize-none`}
               />
               <FieldError id="message-error" message={errors.message} />
             </label>
@@ -188,7 +188,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
           <button
             type="submit"
             disabled={status.state === "sending"}
-            className="mt-[37px] h-[51px] min-w-[146px] rounded-[6px] bg-sage-ink px-6 font-[Helvetica,Arial,sans-serif] text-[20px] leading-[20px] text-white capitalize transition-colors hover:bg-forest disabled:cursor-wait disabled:opacity-70"
+            className="mt-[clamp(24px,1.9271vw,37px)] h-[clamp(44px,2.6563vw,51px)] min-w-[clamp(120px,7.6042vw,146px)] rounded-[6px] bg-sage-ink px-6 font-[Helvetica,Arial,sans-serif] text-[clamp(16px,1.0417vw,20px)] leading-none text-white capitalize transition-colors hover:bg-forest disabled:cursor-wait disabled:opacity-70"
           >
             {status.state === "sending" ? "sending…" : "submit"}
           </button>

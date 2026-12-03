@@ -20,6 +20,9 @@ const CORNERS = ["-top-[2px] -left-[2px]", "-top-[2px] -right-[2px]", "-bottom-[
 /** Outer cards sit behind inner ones; the centre card is on top. */
 const STACKING = ["z-10", "z-20", "z-30", "z-20", "z-10"];
 const CENTER = 2;
+/** Label size/width of the side cards: below lg there's no fan, so the centre card uses these too. */
+const BASE_SIZE = 25;
+const BASE_LABEL_WIDTH = 228;
 
 /** CSS-variable pose of a fan position (what the `lg:` translate/rotate utilities read). */
 const pose = (i: number) => ({
@@ -28,7 +31,8 @@ const pose = (i: number) => ({
   "--r": `${pillars[i].rotate}deg`,
 });
 
-function PillarCard({ label, icon, iconScale, size, labelWidth, rotate, withLeaves }: (typeof pillars)[number] & { withLeaves: boolean }) {
+// Was: function PillarCard({ label, icon, iconScale, size, labelWidth, rotate, withLeaves }: (typeof pillars)[number] & { withLeaves: boolean }) {
+function PillarCard({ label, icon, iconScale, size, labelWidth, withLeaves }: (typeof pillars)[number] & { withLeaves: boolean }) {
   return (
     <div className="relative isolate aspect-[276/294] w-full">
       {/* Mint corner accents peeking out from behind the card */}
@@ -55,9 +59,18 @@ function PillarCard({ label, icon, iconScale, size, labelWidth, rotate, withLeav
               snapped to the pixel grid on standard (1x) screens. A hairline stroke in the text colour gives the
               thin Valturin strokes back their weight (it doesn't make them sharper). Desktop only: below lg the
               cards aren't rotated. Ruled out: will-change, text-rendering, rounding to whole pixels. */}
+          {/* Was: className="... uppercase " style={{ fontSize: u(size), width: u(labelWidth) }}
+              Below lg (grid, no centre-of-fan card) every label uses the side-card size; the fan's sizes apply from lg. */}
           <p
-            className={`text-center font-valturin leading-[0.9] tracking-[-0.02em] text-white uppercase `}
-            style={{ fontSize: u(size), width: u(labelWidth) }}
+            className="w-(--lw) text-center font-valturin text-(length:--fs) leading-[0.9] tracking-[-0.02em] text-white uppercase lg:w-(--lw-lg) lg:text-(length:--fs-lg)"
+            style={
+              {
+                "--fs": u(Math.min(size, BASE_SIZE)),
+                "--lw": u(Math.min(labelWidth, BASE_LABEL_WIDTH)),
+                "--fs-lg": u(size),
+                "--lw-lg": u(labelWidth),
+              } as CSSProperties
+            }
           >
             {label}
           </p>
@@ -70,7 +83,8 @@ function PillarCard({ label, icon, iconScale, size, labelWidth, rotate, withLeav
           aria-hidden
           width={91}
           height={47}
-          className="absolute left-1/2 -translate-x-1/2 rotate-[7.64deg]"
+          // Was: className="absolute left-1/2 -translate-x-1/2 rotate-[7.64deg]" (the leaf marks the fan's centre card, so desktop only)
+          className="absolute left-1/2 hidden -translate-x-1/2 rotate-[7.64deg] lg:block"
           style={{ top: u(253), width: u(91), height: u(47) }}
         />
       )}
@@ -174,22 +188,23 @@ export function WhyBrands() {
   return (
     // Tall scroll track on desktop; its extra height is the distance the sequence is scrubbed over
     <section ref={trackRef} className="relative isolate lg:h-[350vh]">
-      <div className="px-4 pt-[125px] pb-[152px] lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-hidden lg:py-[min(6vh,80px)]">
+      <div className="px-4 pt-[clamp(64px,6.5105vw,125px)] pb-[clamp(80px,7.9167vw,152px)] lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-hidden lg:py-[min(6vh,80px)]">
         <h2
           data-why-heading
           className="mx-auto max-w-[1426px] text-center font-valturin text-display text-white uppercase leading-[1]"
         >
           Why Work With Us?
         </h2>
+        {/* max-sm:w-full: at 55% the intro was a narrow column on phones */}
         <p
           data-why-intro
-          className="mx-auto mt-[50px] max-w-[1049px] text-center text-body text-white lg:mt-[min(50px,3.5vh)]"
+          className="mx-auto mt-[clamp(28px,2.6042vw,50px)] max-w-[1049px] w-[55%] max-sm:w-full text-center text-body text-white lg:mt-[min(50px,3.5vh)]"
         >
           With decades of manufacturing experience, we bring formulation, packaging and production together to get well-made products onto shelves faster and at price points that work.
         </p>
 
         {/* Fan of pillars on large screens, a simple grid below */}
-        <div className="@container relative mx-auto mt-[79px] w-full max-w-[1920px] lg:mt-[min(79px,5vh)]">
+        <div className="@container relative mx-auto mt-[clamp(40px,4.1146vw,79px)] w-full max-w-[1920px] lg:mt-[min(79px,5vh)]">
           {/* Arc the fan sits on, positioned against the 1920px frame */}
           <Image
             data-why-arc
@@ -202,12 +217,15 @@ export function WhyBrands() {
             style={{ top: f(150), left: `calc(50% + ${f(12)})`, width: f(2378), height: f(1189) }}
           />
 
-          <ul className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-1 lg:justify-items-center lg:gap-0">
+          {/* Was: <ul className="grid grid-cols-2 gap-[clamp(20px,1.6667vw,32px)] sm:grid-cols-3 lg:grid-cols-1 lg:justify-items-center lg:gap-0">
+              Below lg: flex-wrap instead of grid, so a row that isn't full (3 + 2, or 2 + 2 + 1) sits in the centre. */}
+          <ul className="flex flex-wrap justify-center gap-(--gap) [--gap:clamp(20px,1.6667vw,32px)] lg:grid lg:grid-cols-1 lg:justify-items-center lg:gap-0">
             {pillars.map((pillar, i) => (
               <li
                 key={pillar.label}
                 data-pillar
-                className={`@container relative ${STACKING[i]} lg:w-(--w) lg:translate-x-(--x) lg:translate-y-(--y) lg:rotate-(--r) lg:[grid-area:1/1]`}
+                // Below lg: two per row, three from sm (same widths the grid columns had)
+                className={`@container relative ${STACKING[i]} w-[calc((100%-var(--gap))/2)] sm:w-[calc((100%-2*var(--gap))/3)] lg:w-(--w) lg:translate-x-(--x) lg:translate-y-(--y) lg:rotate-(--r) lg:[grid-area:1/1]`}
                 style={{ "--w": f(276), ...pose(i) } as CSSProperties}
               >
                 <PillarCard {...pillar} withLeaves={i === CENTER} />
@@ -218,7 +236,7 @@ export function WhyBrands() {
 
         <p
           data-why-outro
-          className="mx-auto mt-16 max-w-[479px] text-center text-[18px] leading-[1.35] text-white lg:mt-[min(126px,9vh)]"
+          className="mx-auto mt-[clamp(40px,3.3334vw,64px)] max-w-[479px] text-center text-[clamp(16px,0.9375vw,18px)] leading-[1.35] text-white lg:mt-[min(126px,9vh)]"
         >
     
         </p>

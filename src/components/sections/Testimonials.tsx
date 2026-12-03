@@ -16,6 +16,8 @@ const CORNERS = [
 
 // const AUTOPLAY_DELAY = 3000;
 const AUTOPLAY_DELAY = 6000;
+/** Dots shown at once on phones (below sm). */
+const DOT_WINDOW = 5;
 
 /** Text-only review card: the review itself is the focus, no product imagery. */
 function TestimonialCard({ t }: { t: Testimonial }) {
@@ -53,7 +55,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
               <div className="flex flex-col text-left">
                 {t.author && (
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[20px] font-semibold leading-tight">{t.author}</span>
+                    <span className="text-[clamp(16px,1.0417vw,20px)] font-semibold leading-tight">{t.author}</span>
                     {t.badge && (
                       <span className="rounded-full bg-forest/5 px-1.5 py-0.5 text-[14px] font-medium text-forest/85">
                         {t.badge}
@@ -169,13 +171,17 @@ export function Testimonials() {
   }, [isPaused, autoplayOff, total, index]);
 
   const active = index % total;
+  // First dot of the phone dot window, kept so the active dot sits in the middle where possible
+  const dotWindowStart = Math.min(Math.max(active - Math.floor(DOT_WINDOW / 2), 0), Math.max(total - DOT_WINDOW, 0));
 
   return (
     <section
-      className="relative isolate px-4 pt-[251px]"
+      className="relative isolate px-4 pt-[clamp(120px,13.073vw,251px)]"
       id="testimonials"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      // Was: onMouseEnter={() => setIsPaused(true)} / onMouseLeave={() => setIsPaused(false)}
+      // Mouse only: on touch, a tap fires mouseenter with no mouseleave, which left autoplay paused for good
+      onPointerEnter={(e) => e.pointerType === "mouse" && setIsPaused(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
@@ -192,7 +198,8 @@ export function Testimonials() {
           alt=""
           width={1923}
           height={1774}
-          className="absolute top-[-662px] right-[-751px] h-[1774px] w-[1923px] max-w-none"
+          // Was: "absolute top-[-662px] right-[-751px] h-[1774px] w-[1923px] max-w-none"
+          className="absolute top-[clamp(-662px,-34.4792vw,-331px)] right-[clamp(-751px,-39.1146vw,-375.5px)] h-[clamp(887px,92.3959vw,1774px)] w-[clamp(961.5px,100.156vw,1923px)] max-w-none"
         />
 
         <Image
@@ -200,11 +207,13 @@ export function Testimonials() {
           alt=""
           width={1795}
           height={1362}
-          className="absolute top-[361px] left-[-709px] h-[1362px] w-[1795px] max-w-none"
+          // Was: "absolute top-[361px] left-[-709px] h-[1362px] w-[1795px] max-w-none"
+          className="absolute top-[clamp(180.5px,18.8021vw,361px)] left-[clamp(-709px,-36.9271vw,-354.5px)] h-[clamp(681px,70.9375vw,1362px)] w-[clamp(897.5px,93.4896vw,1795px)] max-w-none"
         />
       </div>
 
-      <h2 className="mx-auto max-w-[1148px] text-center font-valturin text-display leading-[0.98] text-white uppercase">
+      {/* Was: lg:max-xl:max-w-[80%] (1024–1279 only). Now 80% wide everywhere below xl, on every page that uses this section */}
+      <h2 className="mx-auto max-w-[1148px] max-xl:max-w-[80%] text-center font-valturin text-display leading-[0.98] text-white uppercase">
         What People Are Saying About Our Products
       </h2>
 
@@ -217,7 +226,7 @@ export function Testimonials() {
         aria-roledescription="carousel"
         aria-label="Customer reviews"
         // className="mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
-        className="relative mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
+        className="relative mx-auto mt-[clamp(40px,3.6459vw,70px)] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
       >
         {/* Pause / play: hidden until reached with Tab, always found by screen readers (WCAG 2.2.2) */}
         <MotionToggle
@@ -239,7 +248,7 @@ export function Testimonials() {
               aria-hidden={i >= total || undefined}
               aria-roledescription="slide"
               aria-label={i < total ? `Review ${i + 1} of ${total}` : undefined}
-              className="flex shrink-0 grow-0 basis-[calc(100%/var(--v))] justify-center px-4 lg:px-[30px]"
+              className="flex shrink-0 grow-0 basis-[calc(100%/var(--v))] justify-center px-4 lg:px-[clamp(16px,1.5625vw,30px)]"
             >
               <TestimonialCard t={t} />
             </li>
@@ -248,7 +257,7 @@ export function Testimonials() {
       </div>
 
       {/* Interactive Carousel Controls */}
-      <div className="mx-auto mt-[40px] flex items-center justify-center gap-5">
+      <div className="mx-auto mt-[clamp(24px,2.0834vw,40px)] flex items-center justify-center gap-[clamp(14px,1.0417vw,20px)]">
         <button
           type="button"
           onClick={previous}
@@ -272,6 +281,8 @@ export function Testimonials() {
           </span>
         </button> */}
 
+        {/* Phones: 16 dots (24px tap areas) plus the arrows don't fit one row, so only a 5-dot window that follows the
+            active review is shown below sm (max-sm:hidden on the rest); every dot shows from sm up. */}
         <div className="flex flex-wrap items-center justify-center">
           {testimonials.map((_, i) => (
             <button
@@ -280,7 +291,9 @@ export function Testimonials() {
               onClick={() => goTo(i)}
               aria-label={`Go to review ${i + 1}`}
               aria-current={active === i ? "true" : undefined}
-              className="group flex h-6 min-w-6 cursor-pointer items-center justify-center"
+              className={`group flex h-6 min-w-6 cursor-pointer items-center justify-center ${
+                i < dotWindowStart || i >= dotWindowStart + DOT_WINDOW ? "max-sm:hidden" : ""
+              }`}
             >
               {/* 24px hit area (WCAG 2.5.8) around the visual dot */}
               <span

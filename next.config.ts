@@ -5,6 +5,37 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // Performance / hygiene
+  poweredByHeader: false,
+  images: {
+    // AVIF first (smallest), WebP fallback; next/image picks what the browser supports
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days for optimised images
+  },
+  async headers() {
+    return [
+      {
+        // Font files never change under the same name
+        source: "/assets/fonts/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        // Images/SVGs can be replaced under the same name, so revalidate in the background
+        source: "/assets/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // Also covers non-HTML files (images, PDFs) that a meta tag can't; dropped once NEXT_PUBLIC_SITE_INDEXABLE=true
+          ...(process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true" ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
+        ],
+      },
+    ];
+  },
   // Old category URLs from before the client's category rename.
   async redirects() {
     return [

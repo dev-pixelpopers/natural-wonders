@@ -719,6 +719,11 @@ export const testimonials: Testimonial[] = [
 ];
 
 export const socials = [
+  {
+    label: "support@naturalwunderz.com",
+    icon: img("icon-mail.png"),
+    href: "mailto:support@naturalwunderz.com"
+  },
   { label: "Instagram", icon: img("icon-instagram.png"), href: "https://www.instagram.com/naturalwunderz/" },
   { label: "Facebook", icon: img("icon-facebook.png"), href: "#" },
   // { label: "Tiktok", icon: img("icon-tiktok.png"), href: "#" },

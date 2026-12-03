@@ -27,9 +27,13 @@ const TRACK = [...HALF, ...HALF];
 
 const MARQUEE_DURATION = 40;
 
-const LOGO_HEIGHT = 52;
-const LOGO_SLOT_WIDTH = 220;
-const LOGO_SLOT_HEIGHT = 80;
+// Fixed px sizes, now fluid (same value at 1920, smaller on narrower screens):
+// const LOGO_HEIGHT = 52;
+// const LOGO_SLOT_WIDTH = 220;
+// const LOGO_SLOT_HEIGHT = 80;
+const LOGO_HEIGHT = "clamp(38px, 2.7084vw, 52px)";
+const LOGO_SLOT_WIDTH = "clamp(160px, 11.4584vw, 220px)";
+const LOGO_SLOT_HEIGHT = "clamp(58px, 4.1667vw, 80px)";
 
 /** Company statement, store count, US map and retailer logos under one arched backdrop. */
 export function Reach() {
@@ -126,7 +130,8 @@ export function Reach() {
         aria-hidden
         width={3568}
         height={3568}
-        className="pointer-events-none absolute top-0 left-1/2 -z-10 size-[3568px] max-w-none -translate-x-1/2"
+        // Was: "pointer-events-none absolute top-0 left-1/2 -z-10 size-[3568px] max-w-none -translate-x-1/2"
+        className="pointer-events-none absolute top-0 left-1/2 -z-10 size-[clamp(1784px,185.833vw,3568px)] max-w-none -translate-x-1/2"
       />
 
       {/* Company Statement */}
@@ -138,12 +143,12 @@ export function Reach() {
           aria-hidden
           width={515}
           height={266}
-          className="mx-auto mt-[126px] h-auto w-[min(515px,60vw)] rotate-[7.64deg]"
+          className="mx-auto mt-[clamp(64px,6.5625vw,126px)] h-auto w-[min(515px,60vw)] rotate-[7.64deg]"
         />
 
         <p
           data-reach-copy
-          className="mx-auto mt-[54px] max-w-[1647px] px-4 text-center font-valturin text-statement text-white capitalize"
+          className="mx-auto mt-[clamp(28px,2.8125vw,54px)] max-w-[1647px] px-4 text-center font-valturin text-statement text-white capitalize"
         >
           Natural Wunderz has an established presence in stores across the United States. Today, our products are sold in stores nationwide, and that footprint continues to expand with both existing and new partners. 
         </p>
@@ -152,7 +157,7 @@ export function Reach() {
       {/* Store Counter */}
       <div
         data-reach-figure
-        className="relative mt-[clamp(48px,9.2vw,177px)] flex h-[0.8644em] items-center justify-center font-valturin text-mega text-white"
+        className="relative mt-[clamp(48px,9.2188vw,177px)] flex h-[0.8644em] items-center justify-center font-valturin text-mega text-white"
       >
         <p className="leading-[1.48]">
           <span className="sr-only">
@@ -188,7 +193,7 @@ export function Reach() {
 
       {/* Retailer Logo Marquee */}
       <div
-        className="relative mt-[80px] overflow-x-clip"
+        className="relative mt-[clamp(40px,4.1667vw,80px)] overflow-x-clip"
         // Logos keep moving on click and hover (client request); only the hidden keyboard button pauses them
         // // Tapping or clicking the logos stops them for good
         // onPointerDown={() => {
@@ -225,7 +230,7 @@ export function Reach() {
               <li
                 key={`${r.name}-${i}`}
                 aria-hidden={isCopy || undefined}
-                className="flex shrink-0 items-center justify-center px-8"
+                className="flex shrink-0 items-center justify-center px-[clamp(20px,1.6667vw,32px)]"
                 style={{
                   width: LOGO_SLOT_WIDTH,
                   height: LOGO_SLOT_HEIGHT,
@@ -256,7 +261,7 @@ export function Reach() {
           aria-hidden
           width={418}
           height={418}
-          className="pointer-events-none absolute top-[-117px] left-[-178px] size-[418px] max-w-none"
+          className="pointer-events-none absolute top-[clamp(-117px,-6.0938vw,-85px)] left-[clamp(-178px,-9.2709vw,-130px)] size-[clamp(304px,21.7709vw,418px)] max-w-none"
         />
 
         {/* Right Fade */}
@@ -266,7 +271,7 @@ export function Reach() {
           aria-hidden
           width={418}
           height={418}
-          className="pointer-events-none absolute top-[-117px] right-[-177px] size-[418px] max-w-none"
+          className="pointer-events-none absolute top-[clamp(-117px,-6.0938vw,-85px)] right-[clamp(-177px,-9.2188vw,-129px)] size-[clamp(304px,21.7709vw,418px)] max-w-none"
         />
       </div>
 
@@ -293,7 +298,7 @@ export function Reach() {
       )} */}
 
       {/* CTA */}
-      <div className="mt-[75px] flex justify-center">
+      <div className="mt-[clamp(40px,3.9063vw,75px)] flex justify-center">
         <PillLink href="#contact" tone="light">
           Discuss Your Requirement
         </PillLink>

@@ -23,7 +23,7 @@ function CategoryCard({ category, index }: { category: Category; index: number }
     >
       {/* Overlapping photo frame matching the iconic original design, generously scaled for 3 cards in a row.
           Under 360px (small phones, 400% zoom) the photo narrows so the text column stays readable. */}
-      <div className="absolute top-[35px] left-0 z-10 h-[370px] w-[205px] max-[359.98px]:w-[160px] overflow-hidden rounded-[32px] border-[8px] border-forest shadow-2xl sm:top-[40px] sm:h-[410px] sm:w-[230px] sm:rounded-[36px] sm:border-[10px] lg:top-[45px] lg:h-[40vh] lg:w-[260px] lg:rounded-[42px] lg:border-[12px]">
+      <div className="absolute top-[35px] left-0 z-10 h-[370px] w-[205px] max-[359.98px]:w-[160px] overflow-hidden rounded-[32px] border-[8px] border-forest shadow-2xl sm:top-[40px] sm:h-[410px] sm:w-[230px] sm:rounded-[36px] sm:border-[10px] lg:top-[clamp(40px,2.3438vw,45px)] lg:h-[40vh] lg:w-[clamp(230px,13.5417vw,260px)] lg:rounded-[42px] lg:border-[12px]">
         <div className="absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[26px] lg:rounded-[30px]">
           <Image
             src={category.image}
@@ -38,7 +38,7 @@ function CategoryCard({ category, index }: { category: Category; index: number }
       </div>
 
       {/* Sand content card with refined offset, padding, and bold typography */}
-      <div className="ml-[125px] flex h-[460px] w-[calc(100%-125px)] flex-col justify-between rounded-[26px] bg-sand pt-6 pr-5 pb-6 pl-[90px] max-[359.98px]:ml-[100px] max-[359.98px]:w-[calc(100%-100px)] max-[359.98px]:pl-[70px] text-forest shadow-[0_4px_30px_rgba(0,0,0,0.18)] sm:ml-[145px] sm:h-[500px] sm:w-[calc(100%-145px)] sm:rounded-[30px] sm:pt-8 sm:pr-6 sm:pb-8 sm:pl-[98px] lg:ml-[165px] lg:h-[40vh] lg:w-[calc(100%-165px)] lg:rounded-[34px] lg:pt-9 lg:pr-7 lg:pb-9 lg:pl-[108px]">
+      <div className="ml-[125px] flex h-[460px] w-[calc(100%-125px)] flex-col justify-between rounded-[26px] bg-sand pt-6 pr-5 pb-6 pl-[90px] max-[359.98px]:ml-[100px] max-[359.98px]:w-[calc(100%-100px)] max-[359.98px]:pl-[70px] text-forest shadow-[0_4px_30px_rgba(0,0,0,0.18)] sm:ml-[145px] sm:h-[500px] sm:w-[calc(100%-145px)] sm:rounded-[30px] sm:pt-8 sm:pr-6 sm:pb-8 sm:pl-[98px] lg:ml-[clamp(145px,8.5938vw,165px)] lg:h-[40vh] lg:w-[calc(100%_-_clamp(145px,8.5938vw,165px))] lg:rounded-[34px] lg:pt-[clamp(32px,1.875vw,36px)] lg:pr-[clamp(24px,1.4584vw,28px)] lg:pb-[clamp(32px,1.875vw,36px)] lg:pl-[clamp(98px,5.625vw,108px)]">
         <div  className="flex flex-col justify-center h-full">
           {/* <div className="flex items-center justify-between">
             <span className="font-gotham text-[11px] font-semibold tracking-[0.14em] text-sage-ink uppercase sm:text-[12px]">
@@ -52,11 +52,11 @@ function CategoryCard({ category, index }: { category: Category; index: number }
             </span>
           </div> */}
 
-          <h3 className="mt-2.5 font-valturin text-[28px] leading-[0.92] tracking-[-0.02em] uppercase text-forest sm:mt-3 sm:text-[34px] lg:text-[38px]">
+          <h3 className="mt-2.5 font-valturin text-[28px] leading-[0.92] tracking-[-0.02em] uppercase text-forest sm:mt-3 sm:text-[34px] lg:text-[clamp(34px,1.9792vw,38px)]">
             {category.title}
           </h3>
 
-          <p className="mt-2.5 text-[13px] leading-[1.4] text-forest/85 line-clamp-4 sm:mt-3 sm:text-[14.5px] lg:text-[15.5px]">
+          <p className="mt-2.5 text-[13px] leading-[1.4] text-forest/85 line-clamp-4 sm:mt-3 sm:text-[14.5px] lg:text-[clamp(14.5px,0.8073vw,15.5px)]">
             {category.description}
           </p>
         </div>
@@ -191,14 +191,15 @@ export function Categories() {
   }
 
   return (
-    <section id="categories" ref={sectionRef} className="relative z-10 py-[clamp(60px,7vw,120px)]">
-      {/* Section Header */}
-      <div className="flex flex-col gap-6 px-4 sm:px-[94px] lg:flex-row lg:items-start lg:justify-between lg:pr-[100px]">
-        <h2 ref={headingRef} className="max-w-[700px] font-valturin text-display text-white uppercase">
+    // Was py-[clamp(60px,7vw,120px)]: same 60px -> 120px range as the page gutter
+    <section id="categories" ref={sectionRef} className="relative z-10 py-gutter-y">
+      {/* Section Header (side padding was px-4 sm:px-[94px] lg:pr-[100px]; now the shared page gutter) */}
+      <div className="flex flex-col gap-[clamp(16px,1.25vw,24px)] px-gutter-x items-center lg:flex-row lg:items-start lg:justify-between lg:pr-[clamp(16px,5.2084vw,100px)]">
+        <h2 ref={headingRef} className="max-w-[700px] font-valturin text-display text-white uppercase text-center lg:text-left">
           What We Make
         </h2>
         <div ref={descriptionRef} className="flex max-w-[350px] flex-col gap-4 lg:text-right">
-          <p className="text-body text-white">
+          <p className="text-body text-white text-center lg:text-right">
             We bring premium formulas to everyday categories, with products designed to feel as good as they perform.
           </p>
           {/* <div>
@@ -213,13 +214,14 @@ export function Categories() {
       </div>
 
       {/* Slider showcasing 3 generous cards per row */}
-      <div className="relative mt-12 sm:mt-16">
+      <div className="relative mt-[clamp(48px,3.3334vw,64px)]">
         <div
           ref={sliderRef}
           id="category-slider"
           // Was always 3 columns, which overlapped the cards and hid their text below ~1800px wide:
           // className="grid grid-cols-3 px-4 py-8 sm:scroll-pl-[94px] gap-x-16 gap-y-32 sm:px-[94px]"
-          className="grid grid-cols-1 gap-x-16 gap-y-12 px-4 py-8 sm:scroll-pl-[94px] sm:px-[94px] xl:grid-cols-2 xl:gap-y-32 3xl:grid-cols-3"
+          // Was: grid-cols-1 gap-x-16 gap-y-12 px-4 py-8 sm:scroll-pl-[94px] sm:px-[94px] xl:grid-cols-2 xl:gap-y-32 3xl:grid-cols-3
+          className="grid grid-cols-1 gap-x-[clamp(32px,3.3334vw,64px)] gap-y-[clamp(48px,6.6667vw,128px)] scroll-pl-gutter-x px-gutter-x py-8 min-[850px]:grid-cols-2 3xl:grid-cols-3"
         >
           {categories.map((category, index) => (
             <CategoryCard key={category.title} category={category} index={index} />

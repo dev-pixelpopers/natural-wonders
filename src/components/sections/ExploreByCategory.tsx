@@ -17,7 +17,7 @@ type ExploreByCategoryProps = {
  * "Category Architecture / Explore By Category": a card per product category with its
  * product count, linking to that category's page. Originally part of CategoriesCatalog.
  */
-export function ExploreByCategory({ contained = true, className = "pt-10" }: ExploreByCategoryProps) {
+export function ExploreByCategory({ contained = true, className = "pt-[clamp(22px,2.0834vw,40px)]" }: ExploreByCategoryProps) {
   const block = (
     <div className={className}>
       <div className="text-center">
@@ -32,14 +32,14 @@ export function ExploreByCategory({ contained = true, className = "pt-10" }: Exp
         </p>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-[clamp(31px,2.9167vw,56px)] grid grid-cols-1 gap-[clamp(16px,1.25vw,24px)] md:grid-cols-2 lg:grid-cols-3">
         {categories.map((cat, idx) => {
           const count = categoryProducts.filter((p) => p.categorySlug === cat.slug).length;
           return (
             <Link
               key={cat.slug}
               href={`/categories/${cat.slug}`}
-              className="group flex flex-col justify-between rounded-[28px] border border-white/20 bg-sand p-7 text-forest shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:p-8"
+              className="group flex flex-col justify-between rounded-[28px] border border-white/20 bg-sand p-[clamp(28px,1.6667vw,32px)] text-forest shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -51,7 +51,7 @@ export function ExploreByCategory({ contained = true, className = "pt-10" }: Exp
                   </span>
                 </div>
 
-                <h3 className="mt-5 font-valturin text-[30px] leading-[0.92] text-forest uppercase sm:text-[34px]">
+                <h3 className="mt-[clamp(16px,1.0417vw,20px)] font-valturin text-[clamp(30px,1.7709vw,34px)] leading-[0.92] text-forest uppercase">
                   {cat.title}
                 </h3>
 
@@ -60,7 +60,7 @@ export function ExploreByCategory({ contained = true, className = "pt-10" }: Exp
                 </p>
               </div>
 
-              <div className="mt-8 flex items-center justify-between border-t border-forest/10 pt-4">
+              <div className="mt-[clamp(18px,1.6667vw,32px)] flex items-center justify-between border-t border-forest/10 pt-4">
                 <span className="text-[14px] font-semibold text-forest group-hover:text-sage-ink">
                   Browse Category Page →
                 </span>
@@ -78,7 +78,7 @@ export function ExploreByCategory({ contained = true, className = "pt-10" }: Exp
   if (!contained) return block;
 
   return (
-    <section className="px-4 sm:px-[56px] xl:px-[94px]">
+    <section className="px-gutter-x">
       <div className="mx-auto max-w-[1600px]">{block}</div>
     </section>
   );

@@ -12,12 +12,13 @@ import { categories } from "@/data/content";
 import { faqs, privateLabelBenefits, privateLabelSteps } from "@/data/pages";
 import { img } from "@/lib/design";
 import { Faq } from "@/components/sections/Faq";
+import { withSeo } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Contract Manufacturing",
   description:
     "Launch your own beauty and personal-care line with Natural Wunderz: formulation, packaging, manufacturing and fulfillment under one roof.",
-};
+}, "/contract-manufacturing");
 
 export default function PrivateLabelPage() {
   return (
@@ -37,15 +38,33 @@ export default function PrivateLabelPage() {
         />
 
         {/* Benefits */}
-        <section className="px-4 sm:px-[94px]">
+        <section className="px-gutter-x">
           <ul className="mx-auto grid max-w-[1500px] gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {privateLabelBenefits.map((b, i) => (
-              <li key={b.title} style={{ rotate: `${[-4, -1.5, 1.5, 4][i]}deg` }} className="lg:[&:nth-child(2)]:-translate-y-6 lg:[&:nth-child(3)]:-translate-y-6">
+              // Was: <li key={b.title} style={{ rotate: `${[-4, -1.5, 1.5, 4][i]}deg` }} className="lg:[&:nth-child(2)]:-translate-y-6 lg:[&:nth-child(3)]:-translate-y-6">
+              // Tilt moved into --tilt so a class can switch it off: flat at 1024 and below, tilted above.
+              <li
+                key={b.title}
+                className="rotate-(--tilt) max-[1025px]:rotate-none lg:[&:nth-child(2)]:-translate-y-6 lg:[&:nth-child(3)]:-translate-y-6"
+                style={{ "--tilt": `${[-4, -1.5, 1.5, 4][i]}deg` } as React.CSSProperties}
+              >
                 <CornerCard className="h-full" corner={56}>
-                  <div className="flex h-full flex-col items-center gap-5 px-6 pt-10 pb-10 text-center text-white">
-                    <Image src={b.icon} alt="" width={113} height={110} className="h-[96px] w-auto" />
-                    <h2 className="font-valturin text-[28px] leading-[0.92] uppercase">{b.title}</h2>
-                    <p className="text-[17px] leading-[1.45]">{b.body}</p>
+                  <div className="flex h-full flex-col items-center gap-[clamp(16px,1.0417vw,20px)] px-[clamp(16px,1.25vw,24px)] pt-[clamp(22px,2.0834vw,40px)] pb-[clamp(22px,2.0834vw,40px)] text-center text-white">
+                    {/* <Image src={b.icon} alt="" width={113} height={110} className="h-[clamp(67px,5vw,96px)] w-auto" /> */}
+                    {/* Same 113x110 box (and height) as the old PNGs, so the text below doesn't move; inside it the SVG is scaled
+                        to the old icon's visible size, and brightness-0 invert turns its dark artwork white, as in Why Work With Us. */}
+                    <span className="flex aspect-[113/110] h-[clamp(67px,5vw,96px)] shrink-0 items-center justify-center">
+                      <Image
+                        src={b.icon}
+                        alt=""
+                        width={113}
+                        height={110}
+                        className="object-contain brightness-0 invert"
+                        style={{ width: `${b.iconScale * 100}%`, height: `${b.iconScale * 100}%` }}
+                      />
+                    </span>
+                    <h2 className="font-valturin text-[clamp(20px,1.4584vw,28px)] leading-[0.92] uppercase">{b.title}</h2>
+                    <p className="text-[clamp(16px,0.8855vw,17px)] leading-[1.45]">{b.body}</p>
                   </div>
                 </CornerCard>
               </li>
@@ -54,13 +73,13 @@ export default function PrivateLabelPage() {
         </section>
 
         {/* Process */}
-        <section className="px-4 pt-[clamp(96px,10vw,180px)] sm:px-[94px]">
+        <section className="px-gutter-x pt-[clamp(96px,10vw,180px)]">
           <SectionHeading
             eyebrow="The Process"
             title="From Brief to Shelf in Five Steps."
             body="A clear, collaborative path with one team accountable from the first conversation to replenishment."
           />
-          <div className="mt-20">
+          <div className="mt-[clamp(44px,4.1667vw,80px)]">
             <ProcessSteps steps={privateLabelSteps} />
           </div>
         </section>
@@ -94,9 +113,9 @@ export default function PrivateLabelPage() {
 
         <Capabilities />
 
-        <section className="px-4 pt-[clamp(96px,10vw,180px)] sm:px-[94px]">
+        <section className="px-gutter-x pt-[clamp(96px,10vw,180px)]">
           <SectionHeading eyebrow="Good to Know" title="Manufacturing FAQ" />
-          <div className="mx-auto mt-16 max-w-[1100px]">
+          <div className="mx-auto mt-[clamp(35px,3.3334vw,64px)] max-w-[1100px]">
             <Faq items={faqs.slice(1, 6)} />
           </div>
         </section>

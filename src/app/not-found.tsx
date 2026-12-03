@@ -14,7 +14,7 @@ export default function NotFound() {
           title="Lost in the Garden."
           intro="The page you’re looking for has moved or no longer exists."
         >
-          <div className="mt-12 flex flex-wrap justify-center gap-4">
+          <div className="mt-[clamp(26px,2.5vw,48px)] flex flex-wrap justify-center gap-4">
             <PillLink href="/" tone="light">
               Back to Home
             </PillLink>

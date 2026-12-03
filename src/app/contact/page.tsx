@@ -7,11 +7,12 @@ import { Contact } from "@/components/sections/Contact";
 import { CornerCard } from "@/components/ui/CornerCard";
 import { contact, interestOptions, socials, type Interest } from "@/data/content";
 import { img } from "@/lib/design";
+import { withSeo } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Contact",
   description: "Get in touch with Natural Wunderz about carrying our brands, our products or Contract Manufacturing.",
-};
+}, "/contact");
 
 const isInterest = (v: unknown): v is Interest => interestOptions.some((o) => o.value === v);
 
@@ -53,12 +54,12 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           intro="Interested in carrying our brands, learning more about our products or exploring Contract Manufacturing? We’d love to hear from you."
         />
 
-        <section className="px-4 sm:px-[94px]">
+        <section className="px-gutter-x">
           <ul className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-2 md:gap-8">
             {channels.map((c, i) => {
               const inner = (
-                <div className="flex h-full flex-col items-center gap-4 px-6 py-12 text-center text-white">
-                  <span className="relative flex size-[72px] items-center justify-center rounded-full border border-white/60">
+                <div className="flex h-full flex-col items-center gap-4 px-[clamp(16px,1.25vw,24px)] py-[clamp(26px,2.5vw,48px)] text-center text-white">
+                  <span className="relative flex size-[clamp(50px,3.75vw,72px)] items-center justify-center rounded-full border border-white/60">
                     <Image src={c.icon} alt="" width={32} height={32} className="size-[32px] object-contain brightness-0 invert" />
                   </span>
                   <p className="text-[14px] tracking-[0.12em] text-mint uppercase">{c.label}</p>
@@ -84,7 +85,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             })}
           </ul>
 
-          <div className="mx-auto mt-16 flex max-w-[1400px] flex-wrap items-center justify-center gap-x-10 gap-y-4 text-[18px] text-cream">
+          <div className="mx-auto mt-[clamp(35px,3.3334vw,64px)] flex max-w-[1400px] flex-wrap items-center justify-center gap-x-[clamp(22px,2.0834vw,40px)] gap-y-4 text-[clamp(16px,0.9375vw,18px)] text-cream">
             <span className="text-sage-pale">Follow along</span>
             {socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 capitalize hover:text-mint">

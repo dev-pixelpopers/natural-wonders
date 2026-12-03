@@ -26,7 +26,7 @@ export function useConsent() {
 /* Pill buttons in the style of PillLink (outlined, 30px radius, 15px type). Accept and
    Reject share one style on purpose: rejecting must be as easy and prominent as accepting. */
 const pill =
-  "inline-flex min-h-[48px] items-center justify-center rounded-[30px] border px-[25px] py-[13px] text-[15px] leading-[1.21] whitespace-nowrap transition-colors duration-300";
+  "inline-flex min-h-[48px] items-center justify-center rounded-[30px] border px-[clamp(20px,1.3021vw,25px)] py-[13px] text-[15px] leading-[1.21] whitespace-nowrap transition-colors duration-300";
 const choiceDark = `${pill} border-cream bg-cream text-forest hover:border-mint hover:bg-mint`;
 const outlineDark = `${pill} border-sage-line text-cream hover:border-cream`;
 const choiceLight = `${pill} border-forest bg-forest text-cream hover:bg-night`;
@@ -60,9 +60,9 @@ export function CookieConsent() {
       {!decided && revealed && !dialogOpen && (
         <section
           aria-labelledby="cookie-banner-title"
-          className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-h-[calc(100dvh-24px)] max-w-[1180px] overflow-y-auto rounded-[24px] border border-white/15 bg-night px-6 py-6 text-cream shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] sm:inset-x-6 sm:bottom-6 sm:px-10 sm:py-8"
+          className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-h-[calc(100dvh-24px)] max-w-[1180px] overflow-y-auto rounded-[24px] border border-white/15 bg-night px-[clamp(24px,2.0834vw,40px)] py-[clamp(24px,1.6667vw,32px)] text-cream shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] sm:inset-x-6 sm:bottom-6"
         >
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div className="flex flex-col gap-[clamp(24px,2.5vw,48px)] lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-[640px]">
               <h2 id="cookie-banner-title" className="font-valturin text-[clamp(1.5rem,2vw,2.125rem)] leading-[0.95] uppercase">
                 Your privacy, your choice
@@ -162,15 +162,15 @@ function PreferencesDialog({
       }}
       className="m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[720px] overflow-y-auto rounded-[33px] bg-sand p-0 text-forest backdrop:bg-night/70 backdrop:backdrop-blur-sm"
     >
-      <div className="px-6 py-8 sm:px-12 sm:py-12">
-        <div className="flex items-start justify-between gap-6">
+      <div className="px-[clamp(24px,2.5vw,48px)] py-[clamp(32px,2.5vw,48px)]">
+        <div className="flex items-start justify-between gap-[clamp(16px,1.25vw,24px)]">
           <h2 id={titleId} className="font-valturin text-[clamp(2rem,3vw,3rem)] leading-[0.95] uppercase">
             Cookie preferences
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="-mt-1 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-full text-[28px] leading-none hover:bg-forest/10"
+            className="-mt-1 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-full text-[clamp(20px,1.4584vw,28px)] leading-none hover:bg-forest/10"
             aria-label="Close cookie preferences"
           >
             <span aria-hidden>×</span>
@@ -191,14 +191,14 @@ function PreferencesDialog({
           </p>
         )}
 
-        <ul className="mt-8 flex flex-col divide-y divide-forest/15 border-y border-forest/15">
+        <ul className="mt-[clamp(18px,1.6667vw,32px)] flex flex-col divide-y divide-forest/15 border-y border-forest/15">
           {CATEGORIES.map((cat) => {
             const id = `consent-${cat.id}`;
             const checked = cat.required ? true : choice[cat.id as OptionalCategory];
             return (
-              <li key={cat.id} className="flex items-start justify-between gap-6 py-5">
+              <li key={cat.id} className="flex items-start justify-between gap-[clamp(16px,1.25vw,24px)] py-[clamp(16px,1.0417vw,20px)]">
                 <div>
-                  <label htmlFor={id} className="text-[18px] font-medium">
+                  <label htmlFor={id} className="text-[clamp(16px,0.9375vw,18px)] font-medium">
                     {cat.label}
                   </label>
                   <p id={`${id}-desc`} className="mt-1 text-[15px] leading-[1.5] text-forest/85">
@@ -229,7 +229,7 @@ function PreferencesDialog({
           })}
         </ul>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div className="mt-[clamp(18px,1.6667vw,32px)] flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <button type="button" onClick={onRejectAll} className={choiceLight}>
             Reject non-essential
           </button>

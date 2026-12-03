@@ -61,7 +61,7 @@ export function SiteHeader() {
   return (
     <>
       {/* Fixed height (--site-header-h in globals.css) so hero glows can reach up behind it */}
-      <header className="relative z-10 flex h-(--site-header-h) items-start justify-between px-4 pt-6 sm:px-[56px]">
+      <header className="relative z-10 flex h-(--site-header-h) items-start justify-between px-[clamp(16px,2.9167vw,56px)] pt-(--header-pt)">
         <Link href="/" aria-label="Natural Wunderz home">
           <Image
             src={img("logo.png")}
@@ -69,7 +69,7 @@ export function SiteHeader() {
             width={164}
             height={95}
             priority
-            className="h-auto w-[110px] object-fill sm:h-[95px] sm:w-[164px]"
+            className="h-auto w-(--logo-w) object-fill sm:h-[calc(var(--logo-w)*95/164)]"
           />
         </Link>
         <button
@@ -78,7 +78,7 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen(true)}
-          className="mt-[41px] flex items-center gap-[14px] text-[14px] leading-[1.35] text-cream uppercase transition-opacity hover:opacity-70 sm:mr-[4px]"
+          className="mt-[clamp(22px,2.1355vw,41px)] flex items-center gap-[14px] text-[14px] leading-[1.35] text-cream uppercase transition-opacity hover:opacity-70 sm:mr-[4px]"
         >
           <MenuLines open={false} />
           Menu
@@ -106,18 +106,20 @@ export function SiteHeader() {
             alt=""
             width={1808}
             height={1680}
-            className="absolute top-[-550px] right-[-600px] h-[1680px] w-[1808px] max-w-none opacity-60"
+            // Was: "absolute top-[-550px] right-[-600px] h-[1680px] w-[1808px] max-w-none opacity-60"
+          className="absolute top-[clamp(-550px,-28.6459vw,-275px)] right-[clamp(-600px,-31.25vw,-300px)] h-[clamp(840px,87.5vw,1680px)] w-[clamp(904px,94.1667vw,1808px)] max-w-none opacity-60"
           />
           <Image
             src={img("hero-leaves.svg")}
             alt=""
             width={1578}
             height={813}
-            className="absolute bottom-[-200px] left-[-300px] h-[813px] w-[1578px] max-w-none opacity-40"
+            // Was: "absolute bottom-[-200px] left-[-300px] h-[813px] w-[1578px] max-w-none opacity-40"
+          className="absolute bottom-[clamp(-200px,-10.4167vw,-100px)] left-[clamp(-300px,-15.625vw,-150px)] h-[clamp(406.5px,42.3438vw,813px)] w-[clamp(789px,82.1875vw,1578px)] max-w-none opacity-40"
           />
         </div>
 
-        <div className="relative flex min-h-full flex-col px-4 pt-6 pb-12 sm:px-[56px]">
+        <div className="relative flex min-h-full flex-col px-[clamp(16px,2.9167vw,56px)] pt-(--header-pt) pb-[clamp(48px,3.3334vw,64px)]">
           <div className="flex items-start justify-between">
             <Link href="/" aria-label="Natural Wunderz home" onClick={() => setOpen(false)}>
               <Image
@@ -125,21 +127,21 @@ export function SiteHeader() {
                 alt="Natural Wunderz"
                 width={164}
                 height={95}
-                className="h-auto w-[110px] object-fill sm:h-[95px] sm:w-[164px]"
+                className="h-auto w-(--logo-w) object-fill sm:h-[calc(var(--logo-w)*95/164)]"
               />
             </Link>
             <button
               ref={closeRef}
               type="button"
               onClick={() => setOpen(false)}
-              className="mt-[41px] flex items-center gap-[14px] text-[14px] leading-[1.35] uppercase transition-opacity hover:opacity-70 sm:mr-[4px]"
+              className="mt-[clamp(22px,2.1355vw,41px)] flex items-center gap-[14px] text-[14px] leading-[1.35] uppercase transition-opacity hover:opacity-70 sm:mr-[4px]"
             >
               <MenuLines open />
               Close
             </button>
           </div>
 
-          <div className="mt-12 grid flex-1 gap-16 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-24 xl:px-[70px]">
+          <div className="mt-[clamp(48px,4.1667vw,80px)] grid flex-1 gap-[clamp(64px,5vw,96px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] xl:px-[clamp(40px,3.6459vw,70px)]">
             <nav aria-label="Main">
               <ol className="flex flex-col">
                 {mainNav.map((link, i) => {
@@ -150,7 +152,7 @@ export function SiteHeader() {
                         href={link.href}
                         onClick={() => setOpen(false)}
                         aria-current={active ? "page" : undefined}
-                        className={`group flex items-baseline gap-6 py-3 font-valturin text-[clamp(2rem,4.2vw,4.375rem)] leading-[1] uppercase transition-colors sm:py-4 ${
+                        className={`group flex items-baseline gap-[clamp(16px,1.25vw,24px)] py-3 font-valturin text-[clamp(2rem,4.2vw,4.375rem)] leading-[1] uppercase transition-colors sm:py-4 ${
                           active ? "text-mint" : "hover:text-mint"
                         }`}
                       >
@@ -165,11 +167,11 @@ export function SiteHeader() {
               </ol>
             </nav>
 
-            <div className="flex flex-col gap-10 lg:justify-end lg:pb-4">
+            <div className="flex flex-col gap-[clamp(24px,2.0834vw,40px)] lg:justify-end lg:pb-4">
               <p className="font-valturin text-[clamp(1.75rem,2.6vw,3rem)] leading-[1] uppercase">
                 Let’s talk about what’s next.
               </p>
-              <address className="flex flex-col gap-4 text-[18px] not-italic">
+              <address className="flex flex-col gap-4 text-[clamp(16px,0.9375vw,18px)] not-italic">
                 {/* Phone number removed from the site */}
                 {/* <a href={`tel:${contact.phone}`} className="flex items-center gap-4 hover:text-mint">
                   <Image src={img("icon-phone.png")} alt="" width={24} height={24} className="size-6 brightness-0 invert" />
@@ -180,7 +182,7 @@ export function SiteHeader() {
                   {contact.email}
                 </a>
               </address>
-              <ul className="flex gap-6 text-[16px] capitalize">
+              <ul className="flex gap-[clamp(16px,1.25vw,24px)] text-[16px] capitalize">
                 {socials.map((s) => (
                   <li key={s.label}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-mint">

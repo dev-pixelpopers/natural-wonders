@@ -27,7 +27,7 @@ function PostTile({ post }: { post: InstagramPost }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${label} (opens Instagram)`}
-      className="group relative block aspect-[4/5] overflow-hidden rounded-[10px] bg-stone"
+      className="group relative block aspect-[1/1] lg:aspect-[4/5] overflow-hidden rounded-[10px] bg-stone"
     >
       {isVideo && !still ? (
         <video
@@ -122,19 +122,19 @@ export function InstagramGrid({ posts }: { posts: InstagramPost[] }) {
   return (
     <div ref={rootRef}>
       {/* Same markup as SectionHeading's "split" layout, with refs for the animation */}
-      <div className="flex flex-col gap-6 text-white lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+      <div className="flex flex-col gap-[clamp(24px,3.3334vw,64px)] text-white items-center lg:flex-row lg:items-end lg:justify-between">
         <div ref={headingRef} className="max-w-[1117px]">
           {/* <p className="mb-5 flex items-center gap-3 text-[14px] tracking-[0.12em] text-mint uppercase">
             <span aria-hidden className="h-px w-8 bg-current" />@{instagramProfile.handle}
           </p> */}
-          <h2 className="font-valturin text-display uppercase">Follow Us On Instagram</h2>
+          <h2 className="font-valturin text-display uppercase text-center lg:text-left">Follow Us On Instagram</h2>
         </div>
-        <p ref={descriptionRef} className="max-w-[492px] text-body lg:text-right">
+        <p ref={descriptionRef} className="max-w-[492px] text-body text-center lg:text-right">
           Behind the formulas, the launches and the shelves they land on. Real products, real retail, every week.
         </p>
       </div>
 
-      <ul className="mt-[clamp(40px,3.65vw,70px)] grid grid-cols-2 gap-[clamp(8px,1.04vw,20px)] lg:grid-cols-5">
+      <ul className="mt-[clamp(40px,3.65vw,70px)] grid grid-cols-2 gap-[clamp(8px,1.0417vw,20px)] md:grid-cols-4 lg:grid-cols-5">
         {posts.map((post, i) => (
           // Two columns on small screens: show four posts so the grid stays even.
           <li key={post.id} data-insta-tile className={i >= 4 ? "hidden lg:block" : undefined}>

@@ -11,6 +11,7 @@ import {
   type CategorySlug,
 } from "@/data/categoryProducts";
 import { categories } from "@/data/content";
+import { withSeo } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -27,11 +28,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const category = categories.find((c) => c.slug === slug);
   if (!category) return {};
 
-  return {
-    // title: `${category.title} | Natural Wunderz`, (the layout template adds the site name, so it showed twice)
-    title: category.title,
-    description: category.description,
-  };
+  return withSeo(
+    {
+      // title: `${category.title} | Natural Wunderz`, (the layout template adds the site name, so it showed twice)
+      title: category.title,
+      description: category.description,
+      openGraph: { images: [{ url: category.image, alt: category.title }] },
+    },
+    `/categories/${slug}`,
+  );
 }
 
 export default async function SingleCategoryPage({ params }: PageProps) {
@@ -54,7 +59,7 @@ export default async function SingleCategoryPage({ params }: PageProps) {
         />
 
         {/* Single Category Catalog without category tabs, focused on products & formats */}
-        <div className="pt-10">
+        <div className="pt-[clamp(22px,2.0834vw,40px)]">
           <SingleCategoryCatalog
             categorySlug={category.slug as CategorySlug}
             categoryTitle={category.title}

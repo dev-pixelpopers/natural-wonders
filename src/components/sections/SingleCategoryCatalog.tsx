@@ -20,7 +20,7 @@ const brandFilterTabs = [
 
 function ProductCard({ product }: { product: CategoryProduct }) {
   return (
-    <article className="group relative flex flex-col justify-between rounded-[28px] border border-white/50 bg-sand p-6 text-forest shadow-[0_4px_25px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.18)] sm:p-7">
+    <article className="group relative flex flex-col justify-between rounded-[28px] border border-white/50 bg-sand p-[clamp(24px,1.4584vw,28px)] text-forest shadow-[0_4px_25px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.18)]">
       <div>
         {/* Top bar: Brand badge & Size */}
         <div className="flex items-center justify-between gap-2">
@@ -36,7 +36,7 @@ function ProductCard({ product }: { product: CategoryProduct }) {
         </div>
 
         {/* Product image container */}
-        <div className="relative mt-4 mb-5 flex h-[260px] w-full items-center justify-center overflow-hidden rounded-[20px] bg-cream/60 p-4 transition-colors group-hover:bg-cream">
+        <div className="relative mt-4 mb-[clamp(16px,1.0417vw,20px)] flex h-[clamp(182px,13.5417vw,260px)] w-full items-center justify-center overflow-hidden rounded-[20px] bg-cream/60 p-4 transition-colors group-hover:bg-cream">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(68,90,75,0.08)_0%,transparent_70%)]"
@@ -59,7 +59,7 @@ function ProductCard({ product }: { product: CategoryProduct }) {
         </div>
 
         {/* Product Title */}
-        <h3 className="mt-2 font-valturin text-[22px] leading-[1.05] tracking-[-0.01em] text-forest uppercase sm:text-[24px]">
+        <h3 className="mt-2 font-valturin text-[clamp(22px,1.25vw,24px)] leading-[1.05] tracking-[-0.01em] text-forest uppercase">
           {product.name}
         </h3>
 
@@ -82,7 +82,7 @@ function ProductCard({ product }: { product: CategoryProduct }) {
       </div>
 
       {/* Card bottom action */}
-      <div className="mt-6 flex items-center justify-between border-t border-forest/10 pt-4">
+      <div className="mt-[clamp(16px,1.25vw,24px)] flex items-center justify-between border-t border-forest/10 pt-4">
         <Link
           href={`/brands/${product.brandSlug}`}
           className="text-[13px] font-medium text-forest/80 underline decoration-forest/30 transition-colors hover:text-sage-ink hover:decoration-sage-ink"
@@ -148,12 +148,12 @@ export function SingleCategoryCatalog({
   const otherCategories = categories.filter((c) => c.slug !== categorySlug);
 
   return (
-    <section id="products" className="scroll-mt-16 px-4 sm:px-[56px] xl:px-[94px]">
+    <section id="products" className="scroll-mt-16 px-gutter-x">
       <div className="mx-auto max-w-[1600px]">
         {/* Category Spotlight Banner */}
         {spotlight && (
-          <div className="overflow-hidden rounded-[36px] border border-white/20 bg-sand p-8 text-forest shadow-[0_8px_40px_rgba(0,0,0,0.18)] sm:p-12 lg:p-16">
-            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="overflow-hidden rounded-[36px] border border-white/20 bg-sand p-[clamp(32px,3.3334vw,64px)] text-forest shadow-[0_8px_40px_rgba(0,0,0,0.18)]">
+            <div className="grid items-center gap-[clamp(40px,3.3334vw,64px)] lg:grid-cols-2">
               <div>
                 <span className="font-gotham text-[12px] font-semibold tracking-[0.16em] text-sage-ink uppercase">
                   Category Spotlight • {spotlight.brand}
@@ -161,7 +161,7 @@ export function SingleCategoryCatalog({
                 <h2 className="mt-3 font-valturin text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[0.92] tracking-[-0.02em] uppercase">
                   {spotlight.title}
                 </h2>
-                <p className="mt-2 text-[18px] font-medium text-sage-ink">
+                <p className="mt-2 text-[clamp(16px,0.9375vw,18px)] font-medium text-sage-ink">
                   {spotlight.subtitle}
                 </p>
                 <p className="mt-4 max-w-[540px] text-[16px] leading-[1.5] text-forest/85">
@@ -169,7 +169,7 @@ export function SingleCategoryCatalog({
                 </p>
 
                 {/* Key Benefits */}
-                <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="mt-[clamp(16px,1.25vw,24px)] grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {spotlight.keyBenefits.map((benefit) => (
                     <div key={benefit} className="flex items-center gap-2.5 text-[14.5px]">
                       <span aria-hidden className="size-2 rounded-full bg-sage" />
@@ -178,13 +178,13 @@ export function SingleCategoryCatalog({
                   ))}
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-[clamp(18px,1.6667vw,32px)] flex flex-wrap items-center gap-4">
                   <PillLink href={`/brands/${spotlight.brandSlug}`}>
                     Explore {spotlight.brand}
                   </PillLink>
                   <a
                     href="#contact"
-                    className="inline-flex items-center rounded-full border border-forest/25 px-6 py-3 font-gotham text-[13px] font-semibold tracking-[0.06em] text-forest uppercase transition-colors hover:border-forest hover:bg-forest hover:text-cream"
+                    className="inline-flex items-center rounded-full border border-forest/25 px-[clamp(16px,1.25vw,24px)] py-3 font-gotham text-[13px] font-semibold tracking-[0.06em] text-forest uppercase transition-colors hover:border-forest hover:bg-forest hover:text-cream"
                   >
                     Custom Formulation
                   </a>
@@ -207,7 +207,7 @@ export function SingleCategoryCatalog({
         )}
 
         {/* Filter Controls Bar (No category tabs - focused purely on formats, brands & search) */}
-        <div className="mt-12 rounded-[32px] border border-white/10 bg-forest-light/60 p-6 backdrop-blur-md sm:p-8">
+        <div className="mt-[clamp(26px,2.5vw,48px)] rounded-[32px] border border-white/10 bg-forest-light/60 p-[clamp(24px,1.6667vw,32px)] backdrop-blur-md">
           {/* Format Subcategories Pills (if more than 1 format available) */}
           {subCategories.length > 1 && (
             <div>
@@ -252,7 +252,7 @@ export function SingleCategoryCatalog({
 
           {/* Sub-bar: Brand filter + Search bar */}
           <div
-            className={`flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between ${
+            className={`flex flex-col gap-[clamp(16px,1.0417vw,20px)] lg:flex-row lg:items-center lg:justify-between ${
               subCategories.length > 1 ? "mt-6 border-t border-white/10 pt-6" : ""
             }`}
           >
@@ -311,7 +311,7 @@ export function SingleCategoryCatalog({
         </div>
 
         {/* Results summary bar */}
-        <div className="mt-10 flex items-center justify-between px-2 text-cream">
+        <div className="mt-[clamp(22px,2.0834vw,40px)] flex items-center justify-between px-2 text-cream">
           {/* Announced to screen readers as filters and search change the list */}
           <p role="status" className="font-gotham text-[14px] text-cream/80">
             Showing <strong className="text-mint">{filteredProducts.length}</strong> of{" "}
@@ -339,28 +339,28 @@ export function SingleCategoryCatalog({
 
         {/* Product Cards Grid */}
         {filteredProducts.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-[clamp(18px,1.6667vw,32px)] grid grid-cols-1 gap-[clamp(16px,1.25vw,24px)] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
         ) : products.length === 0 ? (
           // Category with no products yet (e.g. new placeholder categories)
-          <div className="mt-12 rounded-[28px] border border-white/10 bg-forest-light/40 py-20 text-center text-cream">
-            <p className="font-valturin text-[28px] uppercase">{categoryTitle} products coming soon</p>
+          <div className="mt-[clamp(26px,2.5vw,48px)] rounded-[28px] border border-white/10 bg-forest-light/40 py-[clamp(44px,4.1667vw,80px)] text-center text-cream">
+            <p className="font-valturin text-[clamp(20px,1.4584vw,28px)] uppercase">{categoryTitle} products coming soon</p>
             <p className="mt-2 text-[15px] text-cream/80">
               We&rsquo;re developing this range now. Get in touch to hear about it first.
             </p>
             <a
               href="#contact"
-              className="mt-6 inline-block rounded-full bg-mint px-6 py-2.5 font-gotham text-[13px] font-semibold text-forest uppercase"
+              className="mt-[clamp(16px,1.25vw,24px)] inline-block rounded-full bg-mint px-[clamp(16px,1.25vw,24px)] py-2.5 font-gotham text-[13px] font-semibold text-forest uppercase"
             >
               Get In Touch
             </a>
           </div>
         ) : (
-          <div className="mt-12 rounded-[28px] border border-white/10 bg-forest-light/40 py-20 text-center text-cream">
-            <p className="font-valturin text-[28px] uppercase">No matching products found</p>
+          <div className="mt-[clamp(26px,2.5vw,48px)] rounded-[28px] border border-white/10 bg-forest-light/40 py-[clamp(44px,4.1667vw,80px)] text-center text-cream">
+            <p className="font-valturin text-[clamp(20px,1.4584vw,28px)] uppercase">No matching products found</p>
             <p className="mt-2 text-[15px] text-cream/80">
               Try adjusting your format selection, brand filter, or search query.
             </p>
@@ -371,7 +371,7 @@ export function SingleCategoryCatalog({
                 setActiveSubCategory("all");
                 setSearchQuery("");
               }}
-              className="mt-6 inline-block rounded-full bg-mint px-6 py-2.5 font-gotham text-[13px] font-semibold text-forest uppercase"
+              className="mt-[clamp(16px,1.25vw,24px)] inline-block rounded-full bg-mint px-[clamp(16px,1.25vw,24px)] py-2.5 font-gotham text-[13px] font-semibold text-forest uppercase"
             >
               Show All {categoryTitle}
             </button>
@@ -379,7 +379,7 @@ export function SingleCategoryCatalog({
         )}
 
         {/* Other Categories Section */}
-        <div className="mt-24 border-t border-white/10 pt-20">
+        <div className="mt-[clamp(53px,5vw,96px)] border-t border-white/10 pt-[clamp(44px,4.1667vw,80px)]">
           <div className="text-center">
             <span className="font-gotham text-[13px] font-semibold tracking-[0.16em] text-mint uppercase">
               Explore More
@@ -392,12 +392,12 @@ export function SingleCategoryCatalog({
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="mt-[clamp(26px,2.5vw,48px)] grid grid-cols-1 gap-[clamp(16px,1.25vw,24px)] md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {otherCategories.map((cat, idx) => (
               <Link
                 key={cat.slug}
                 href={`/categories/${cat.slug}`}
-                className="group flex flex-col justify-between rounded-[24px] border border-white/20 bg-sand p-6 text-forest shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group flex flex-col justify-between rounded-[24px] border border-white/20 bg-sand p-[clamp(16px,1.25vw,24px)] text-forest shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -412,7 +412,7 @@ export function SingleCategoryCatalog({
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-valturin text-[24px] leading-[0.92] text-forest uppercase">
+                  <h3 className="mt-3 font-valturin text-[clamp(17px,1.25vw,24px)] leading-[0.92] text-forest uppercase">
                     {cat.title}
                   </h3>
 
@@ -421,7 +421,7 @@ export function SingleCategoryCatalog({
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-forest/10 pt-3">
+                <div className="mt-[clamp(16px,1.25vw,24px)] border-t border-forest/10 pt-3">
                   <span className="text-[13px] font-semibold text-forest group-hover:text-sage-ink">
                     View Category →
                   </span>
@@ -430,10 +430,10 @@ export function SingleCategoryCatalog({
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-[clamp(26px,2.5vw,48px)] text-center">
             <Link
               href="/categories"
-              className="inline-flex items-center gap-2 rounded-full border border-mint/40 bg-mint/10 px-6 py-3 font-gotham text-[13px] font-semibold text-mint uppercase transition-colors hover:bg-mint hover:text-forest"
+              className="inline-flex items-center gap-2 rounded-full border border-mint/40 bg-mint/10 px-[clamp(16px,1.25vw,24px)] py-3 font-gotham text-[13px] font-semibold text-mint uppercase transition-colors hover:bg-mint hover:text-forest"
             >
               ← Back to All Categories
             </Link>

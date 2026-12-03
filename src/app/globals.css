@@ -2,7 +2,8 @@
 
 @font-face {
   font-family: "Gotham";
-  src: url("/assets/fonts/Gotham-Book.otf") format("opentype");
+  /* Was: src: url("/assets/fonts/Gotham-Book.otf") format("opentype"); (WOFF2 is ~75% smaller; OTF kept as fallback) */
+  src: url("/assets/fonts/Gotham-Book.woff2") format("woff2"), url("/assets/fonts/Gotham-Book.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -10,7 +11,8 @@
 
 @font-face {
   font-family: "Gotham";
-  src: url("/assets/fonts/Gotham-Medium.otf") format("opentype");
+  /* Was: src: url("/assets/fonts/Gotham-Medium.otf") format("opentype"); (WOFF2 is ~75% smaller; OTF kept as fallback) */
+  src: url("/assets/fonts/Gotham-Medium.woff2") format("woff2"), url("/assets/fonts/Gotham-Medium.otf") format("opentype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -18,7 +20,8 @@
 
 @font-face {
   font-family: "Gotham";
-  src: url("/assets/fonts/Gotham-Bold.otf") format("opentype");
+  /* Was: src: url("/assets/fonts/Gotham-Bold.otf") format("opentype"); (WOFF2 is ~75% smaller; OTF kept as fallback) */
+  src: url("/assets/fonts/Gotham-Bold.woff2") format("woff2"), url("/assets/fonts/Gotham-Bold.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -95,16 +98,37 @@
   /* 40px preloader label / counter */
   --text-loader: clamp(1.25rem, 2.0833vw, 2.5rem);
   --text-loader--line-height: 1;
+
+  /* ---- Page gutters (same idea as October Glory's --space-section-x / -y) -----------------
+     The padding every outer-most section shares. Exposed as Tailwind spacing, so use
+     px-gutter-x / py-gutter-y / pt-gutter-y / scroll-pl-gutter-x / inset-x-gutter-x.
+     gutter-x: 94px at 1920 (exactly what the sections used), easing to 16px on phones.
+     Sections whose Figma padding differs (header 56, footer 125/133, brands 80, the 100px right
+     side of some sections, the 108px cream blocks) use their own clamp that ends on that value.
+     Inner elements that only had px-4 (16px) keep px-4: the gutter must never grow them.
+     gutter-y: 120px at 1920, easing to 60px. */
+  --spacing-gutter-x: clamp(1rem, 4.8958vw, 5.875rem);
+  --spacing-gutter-y: clamp(3.75rem, 6.25vw, 7.5rem);
 }
 
+/*
+ * Fluid sizing rule used across the home page (header, footer, preloader and sections):
+ *   a fixed Figma value of N px  ->  clamp(<min>, N / 19.2 vw, N px)
+ * so it is exactly N px on the 1920px frame and shrinks with the viewport down to <min>.
+ * Mins: text never under 16px (14px and smaller copy stays fixed), spacing roughly half to
+ * two thirds of the desktop value. Values under 16px (icon gaps, hairlines, small button
+ * padding) stay fixed on purpose: a pixel or two there is invisible and fixed keeps alignment.
+ */
 :root {
-  /* Site header height: 24px top padding + the Menu button (mobile) or the 95px logo (from sm). Measured in the browser. */
-  --site-header-h: 84px;
-}
-@media (min-width: 40rem) {
-  :root {
-    --site-header-h: 119px;
-  }
+  /* Header logo: 110px wide on phones, 164px (x 95px) at 1920 */
+  --logo-w: clamp(110px, 8.5417vw, 164px);
+  --header-pt: clamp(16px, 1.25vw, 24px);
+  /* Site header height = top padding + logo height (logo is 164 x 95). Was measured as 84px / 119px (from sm):
+  --site-header-h: 84px; @media (min-width: 40rem) { --site-header-h: 119px; } */
+  --site-header-h: calc(var(--header-pt) + var(--logo-w) * 95 / 164);
+
+  /* Home contact form overhangs into the footer by this much (xl); the footer's top padding adds it back */
+  --contact-overhang: clamp(80px, 8.5417vw, 164px);
 }
 
 body {

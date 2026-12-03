@@ -8,13 +8,14 @@ import { Contact } from "@/components/sections/Contact";
 import { ExploreByCategory } from "@/components/sections/ExploreByCategory";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { categories } from "@/data/content";
+import { withSeo } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   // title: "Product Categories | Natural Wunderz", (the layout template adds the site name, so it showed twice)
   title: "Product Categories",
   description:
     "Hair care, body care, skin care, men's care, pet care and baby care: everyday personal care categories developed with fresh perspectives by Natural Wunderz.",
-};
+}, "/categories");
 
 
 export default function CategoriesPage() {

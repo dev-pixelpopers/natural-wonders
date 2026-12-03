@@ -9,11 +9,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { contact } from "@/data/content";
 import { faqs, resources } from "@/data/pages";
 import { img } from "@/lib/design";
+import { withSeo } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Resources",
   description: "Guides, category insights and answers to common questions about working with Natural Wunderz.",
-};
+}, "/resources");
 
 export default function ResourcesPage() {
   return (
@@ -32,7 +33,7 @@ export default function ResourcesPage() {
         />
 
         {/* Resource cards */}
-        <section className="px-4 sm:px-[94px]">
+        <section className="px-gutter-x">
           <ul className="mx-auto grid max-w-[1650px] gap-10 md:grid-cols-3 md:gap-8">
             {resources.map((r) => (
               <li key={r.title}>
@@ -43,9 +44,9 @@ export default function ResourcesPage() {
                       {r.kind}
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col gap-4 px-7 pt-5 pb-8">
+                  <div className="flex flex-1 flex-col gap-4 px-[clamp(16px,1.4584vw,28px)] pt-[clamp(16px,1.0417vw,20px)] pb-[clamp(18px,1.6667vw,32px)]">
                     <h2 className="font-valturin text-[clamp(1.75rem,2.2vw,2.5rem)] leading-[0.95] uppercase">{r.title}</h2>
-                    <p className="text-[17px] leading-[1.45]">{r.body}</p>
+                    <p className="text-[clamp(16px,0.8855vw,17px)] leading-[1.45]">{r.body}</p>
                     <span className="mt-auto flex items-center gap-[10px] pt-4 text-[15px]">
                       {r.cta}
                       <Image
@@ -64,11 +65,11 @@ export default function ResourcesPage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="scroll-mt-10 px-4 pt-[clamp(96px,10vw,180px)] sm:px-[94px]">
-          <div className="mx-auto grid max-w-[1650px] gap-14 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-24">
+        <section id="faq" className="scroll-mt-10 px-gutter-x pt-[clamp(96px,10vw,180px)]">
+          <div className="mx-auto grid max-w-[1650px] gap-[clamp(56px,5vw,96px)] lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
             <div>
               <SectionHeading layout="left" eyebrow="FAQ" title="Questions, Answered." />
-              <p className="mt-8 max-w-[440px] text-body text-white/85">
+              <p className="mt-[clamp(18px,1.6667vw,32px)] max-w-[440px] text-body text-white/85">
                 Can’t find what you’re looking for? Email us at{" "}
                 <a href={`mailto:${contact.email}`} className="underline hover:text-mint">
                   {contact.email}
@@ -81,7 +82,7 @@ export default function ResourcesPage() {
                 aria-hidden
                 width={515}
                 height={266}
-                className="mt-14 hidden h-auto w-[320px] rotate-[7.64deg] lg:block"
+                className="mt-[clamp(31px,2.9167vw,56px)] hidden h-auto w-[clamp(224px,16.6667vw,320px)] rotate-[7.64deg] lg:block"
               />
             </div>
             <Faq items={faqs} />

@@ -6,6 +6,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { capabilityDetails } from "@/data/pages";
 import { img } from "@/lib/design";
 import { MotionToggle, useReducedMotion } from "@/components/ui/MotionToggle";
+import { SlideNav } from "@/components/ui/SlideNav";
 
 const photos = [
   "category-hair-care.jpg",
@@ -34,6 +35,8 @@ export function CapabilityExplorer() {
   const activeIndex = virtualIndex % totalSlides;
 
   const containerRef = useRef<HTMLDivElement>(null);
+  // Phones: horizontal swipe on the photo/text changes slide (start x of the current touch)
+  const touchX = useRef<number | null>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const animationTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,21 +70,45 @@ export function CapabilityExplorer() {
     // if (isPaused) return;
     if (isPaused || autoplayOff) return;
 
+    // Was (the cleanup cancelled animationTimeout even when it was changeSlide's timer, e.g. a tap that also stopped
+    // autoplay, leaving `animating` stuck true so the slider froze):
+    // const timer = setTimeout(() => {
+    //   setAnimating(true);
+
+    //   animationTimeout.current = setTimeout(() => {
+    //     setVirtualIndex((prev) => prev + 1);
+    //     setAnimating(false);
+    //   }, 250);
+    // // }, 1500);
+    // }, 6000);
+
+    // return () => {
+    //   clearTimeout(timer);
+
+    //   if (animationTimeout.current) {
+    //     clearTimeout(animationTimeout.current);
+    //   }
+    // };
+    // Now the cleanup only cancels this effect's own timers, and ends its own half-finished step cleanly.
+    let step: ReturnType<typeof setTimeout> | null = null;
     const timer = setTimeout(() => {
       setAnimating(true);
 
-      animationTimeout.current = setTimeout(() => {
+      step = setTimeout(() => {
+        step = null;
         setVirtualIndex((prev) => prev + 1);
         setAnimating(false);
       }, 250);
+      animationTimeout.current = step;
     // }, 1500);
     }, 6000);
 
     return () => {
       clearTimeout(timer);
 
-      if (animationTimeout.current) {
-        clearTimeout(animationTimeout.current);
+      if (step) {
+        clearTimeout(step);
+        setAnimating(false);
       }
     };
   // }, [isPaused, virtualIndex]);
@@ -188,7 +215,7 @@ export function CapabilityExplorer() {
   }, []);
 
   return (
-    <section className="relative overflow-x-clip pt-[163px]">
+    <section className="relative overflow-x-clip pt-[clamp(80px,8.4896vw,163px)]">
       <h2 id="capabilities-heading" className="mx-auto max-w-[1651px] px-4 text-center font-valturin text-display leading-[0.98] text-white uppercase">
         Capabilities Behind the Brands.
       </h2>
@@ -199,10 +226,25 @@ export function CapabilityExplorer() {
         onMouseLeave={() => setIsPaused(false)}
       > */}
        <div
-        className="relative mx-auto mt-[77px] grid max-w-[1920px] grid-cols-1 gap-y-16 px-4 lg:grid-cols-[minmax(0,650px)_minmax(0,1fr)] lg:gap-x-[93px] lg:pr-[149px] lg:pl-[185px]"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+        // Was: mt-[77px] gap-y-16 px-4 lg:gap-x-[93px] lg:pr-[149px] lg:pl-[185px]
+        // Was: lg:grid-cols-[minmax(0,650px)_minmax(0,1fr)]: a fixed 650px photo left the text ~146px wide at 1024.
+        // 650fr/843fr is exactly 650px + 843px at 1920 and keeps that proportion below it.
+        className="relative mx-auto mt-[clamp(40px,4.0105vw,77px)] grid max-w-[1920px] grid-cols-1 gap-y-[clamp(40px,3.3334vw,64px)] px-4 lg:grid-cols-[minmax(0,650fr)_minmax(0,843fr)] lg:gap-x-[clamp(40px,4.8438vw,93px)] lg:pr-[clamp(64px,7.7605vw,149px)] lg:pl-[clamp(64px,9.6355vw,185px)]"
+        // Was: onMouseEnter={() => setIsPaused(true)} / onMouseLeave={() => setIsPaused(false)}
+        // Mouse only: on touch, a tap fires mouseenter with no mouseleave, which left autoplay paused for good
+        onPointerEnter={(e) => e.pointerType === "mouse" && setIsPaused(true)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setIsPaused(false)}
         onPointerDown={() => setStopped(true)}
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) < 50 || window.matchMedia("(min-width: 640px)").matches) return;
+          changeSlide((activeIndex + (dx < 0 ? 1 : -1) + totalSlides) % totalSlides);
+        }}
         onFocusCapture={() => setIsPaused(true)}
         onBlurCapture={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
@@ -217,9 +259,16 @@ export function CapabilityExplorer() {
         />
 
         {/* Image */}
-        <div className="relative flex">
+        {/* Was: <div className="relative flex">, then max-w-[560px]. Below lg the photo is centred and capped at 420px wide
+            and 42vh tall (773:736), so it never fills a short laptop screen; the leaf is sized from this wrapper too.
+            80% (not 100%) leaves room on phones for the leaf that overhangs the photo's right edge. */}
+        <div className="relative mx-auto flex w-full max-w-[min(80%,420px,calc(42vh*773/736))] lg:max-w-none">
           <div
-            className="relative aspect-[773/736] overflow-hidden"
+            // Was: className="relative aspect-[773/736] overflow-hidden": with no width, below lg the photo was 0px wide (and so 0px tall)
+            // Was: className="relative aspect-[773/736] overflow-hidden max-lg:w-full h-auto max-[1024px]:h-[30vh]"
+            // (a fixed height overrode the 773:736 shape, stretching the masked photo into a strip; its height is now
+            // limited through the wrapper's width instead)
+            className="relative aspect-[773/736] overflow-hidden max-lg:w-full"
             style={{
               maskImage: `url(${img("capabilities-mask.svg")})`,
               maskSize: "100% 100%",
@@ -248,12 +297,13 @@ export function CapabilityExplorer() {
             aria-hidden
             width={500}
             height={259}
-            className="pointer-events-none absolute top-[90%] left-[88.75%] z-10 h-auto w-[64.7%] max-w-none -translate-1/2 rotate-[-11.57deg]"
+            // Below lg: smaller, tucked on the photo's bottom-right corner so it doesn't cover the title
+            className="pointer-events-none absolute top-[90%] left-[88.75%] z-10 h-auto w-[64.7%] max-w-none -translate-1/2 rotate-[-11.57deg] max-lg:top-[88%] max-lg:left-[94%] max-lg:w-[38%]"
           />
         </div>
 
         {/* Right Content */}
-        <div className="w-full max-w-[720px]">
+        <div className="w-full max-w-[720px] max-lg:mx-auto">
           {/* Every capability's text sits in the same grid cell, so this block always takes
               the height of the longest one and the section never grows or shrinks between slides. */}
           <div className="grid">
@@ -271,22 +321,23 @@ export function CapabilityExplorer() {
                         : "translate-y-0 opacity-100"
                   }`}
                 >
-                  <h3 className="max-w-[409px] font-valturin text-title text-white capitalize lg:ml-[70px]">
+                  <h3 className="max-w-[409px] font-valturin text-title text-white capitalize max-lg:mx-auto max-lg:text-center lg:ml-[clamp(32px,3.6459vw,70px)]">
                     {item.title}
                   </h3>
 
-                  <div className="relative mt-[60px]">
+                  <div className="relative mt-[clamp(32px,3.125vw,60px)]">
                     <div
                       aria-hidden
                       className="absolute top-[18px] left-0 hidden h-[2px] w-[31%] bg-linear-to-r from-forest to-white lg:block"
                     />
 
-                    <p className="ml-auto max-w-[70%] text-right text-body-lg text-white">
+                    {/* Below lg: centred under the title instead of the desktop right-aligned 70% column */}
+                    <p className="ml-auto max-w-[70%] text-right text-body-lg text-white max-lg:mx-auto max-lg:max-w-[600px] max-lg:text-center">
                       {item.body}
                     </p>
-                    <ul className="mt-10 flex flex-wrap gap-3 lg:justify-end">
+                    <ul className="mt-[clamp(22px,2.0834vw,40px)] flex flex-wrap gap-3 max-lg:justify-center lg:justify-end">
             {item.points.map((p) => (
-              <li key={p} className="rounded-[30px] border border-sage-line px-5 py-3 text-[15px] text-white">
+              <li key={p} className="rounded-[30px] border border-sage-line px-[clamp(16px,1.0417vw,20px)] py-3 text-[15px] text-white">
                 {p}
               </li>
             ))}
@@ -297,10 +348,22 @@ export function CapabilityExplorer() {
             })}
           </div>
 
-          {/* Infinite Capability Tabs */}
+          {/* Phones: arrows + dots instead of the tab strip below (one tab name barely fits, so it didn't read as a slider) */}
+          <SlideNav
+            count={totalSlides}
+            active={activeIndex}
+            onSelect={(i) => {
+              setStopped(true);
+              changeSlide(i);
+            }}
+            itemLabel="capability"
+            className="mt-[clamp(28px,3vw,40px)] sm:hidden"
+          />
+
+          {/* Infinite Capability Tabs (hidden on phones: max-sm:hidden) */}
           <div
             ref={containerRef}
-            className="mt-16 overflow-x-auto py-2 font-gotham text-[28px] leading-[0.98] tracking-[-0.02em] text-stone capitalize no-scrollbar scroll-smooth lg:mt-[50px] lg:-ml-[128px]"
+            className="max-sm:hidden mt-[clamp(32px,3.3334vw,64px)] overflow-x-auto py-2 font-gotham text-[clamp(18px,1.4584vw,28px)] leading-[0.98] tracking-[-0.02em] text-stone capitalize no-scrollbar scroll-smooth lg:mt-[clamp(32px,2.6042vw,50px)] lg:-ml-[clamp(64px,6.6667vw,128px)]"
           >
             <div className="inline-flex w-max items-center">
               {Array.from({ length: totalSlides * 3 }, (_, index) => {

@@ -14,6 +14,11 @@ import { WhyBrands } from "@/components/sections/WhyBrands";
 // First draft copied from another project, kept for reference; uncomment to switch back.
 // import InstagramSection from "@/components/sections/Instagram-Section";
 import { Instagram } from "@/components/sections/Instagram";
+import type { Metadata } from "next";
+import { withSeo } from "@/lib/site";
+
+// Title falls back to the layout default ("Natural Wunderz | Beauty & Personal Care Manufacturer").
+export const metadata: Metadata = withSeo({}, "/");
 
 export default function Home() {
   return (

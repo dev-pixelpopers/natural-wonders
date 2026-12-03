@@ -7,7 +7,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
       {items.map((item) => (
         <li key={item.q} className="border-b border-white/15">
           <details className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-7 text-left text-white [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-[clamp(16px,1.25vw,24px)] py-[clamp(16px,1.4584vw,28px)] text-left text-white [&::-webkit-details-marker]:hidden">
               <span className="text-[clamp(1.125rem,1.5vw,1.625rem)] leading-[1.3] tracking-[-0.02em]">{item.q}</span>
               <span
                 aria-hidden
@@ -17,7 +17,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
                 <span className="absolute h-[14px] w-px bg-white transition-transform duration-300 group-open:rotate-90 group-open:opacity-0" />
               </span>
             </summary>
-            <p className="max-w-[860px] pb-8 text-body text-white/85">{item.a}</p>
+            <p className="max-w-[860px] pb-[clamp(18px,1.6667vw,32px)] text-body text-white/85">{item.a}</p>
           </details>
         </li>
       ))}

@@ -227,11 +227,17 @@ export const privateLabelSteps = [
   { title: "Deliver", body: "Retail-ready product ships to your warehouse or direct to stores, with replenishment on demand." },
 ];
 
+/* Icons: the "Why Work With Us?" SVGs replace the earlier PNGs (kept commented above each line); `iconScale` is the
+   same visible-size correction those cards use inside a 113x110 box. */
 export const privateLabelBenefits = [
-  { title: "One partner, concept to shelf", body: "Formula, packaging, production and fulfillment under one roof.", icon: img("icon-manufacturing.png") },
-  { title: "Formula & fragrance expertise", body: "A library of proven formulas plus custom development.", icon: img("icon-formula.png") },
-  { title: "Fastest to market", body: "Integrated operations shorten timelines from brief to launch.", icon: img("icon-fastest-market.png") },
-  { title: "Accessible pricing", body: "Manufacturer-direct costs that leave room for healthy margins.", icon: img("icon-accessible-prices.png") },
+  // { title: "One partner, concept to shelf", body: "Formula, packaging, production and fulfillment under one roof.", icon: img("icon-manufacturing.png") },
+  { title: "One partner, concept to shelf", body: "Formula, packaging, production and fulfillment under one roof.", icon: img("3rd-structure.svg"), iconScale: 0.76 },
+  // { title: "Formula & fragrance expertise", body: "A library of proven formulas plus custom development.", icon: img("icon-formula.png") },
+  { title: "Formula & fragrance expertise", body: "A library of proven formulas plus custom development.", icon: img("2nd-bottle.svg"), iconScale: 0.8 },
+  // { title: "Fastest to market", body: "Integrated operations shorten timelines from brief to launch.", icon: img("icon-fastest-market.png") },
+  { title: "Fastest to market", body: "Integrated operations shorten timelines from brief to launch.", icon: img("5th-shield.svg"), iconScale: 0.77 },
+  // { title: "Accessible pricing", body: "Manufacturer-direct costs that leave room for healthy margins.", icon: img("icon-accessible-prices.png") },
+  { title: "Accessible pricing", body: "Manufacturer-direct costs that leave room for healthy margins.", icon: img("1st-flower.svg"), iconScale: 0.68 },
 ];
 
 /* ------------------------------------------------------------------ */

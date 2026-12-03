@@ -17,20 +17,22 @@ export function Contact({
   defaultInterest,
 }: ContactProps) {
   return (
-    <section id="contact" className="relative isolate px-4 pt-[clamp(120px,13.6vw,261px)] sm:px-[94px] sm:pr-[100px]">
-      {/* The page turns dark two thirds of the way down the panel */}
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 bg-night" style={{ top: "calc(clamp(120px, 13.6vw, 261px) + 488px)" }} />
+    // Side padding was sm:px-[94px] sm:pr-[100px]; now the page gutter (94px) with the 100px right side kept
+    <section id="contact" className="relative isolate px-gutter-x pr-[clamp(16px,5.2084vw,100px)] pt-[clamp(120px,13.6vw,261px)]">
+      {/* The page turns dark two thirds of the way down the panel (488px of its 650px at 1920) */}
+      {/* <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 bg-night" style={{ top: "calc(clamp(120px, 13.6vw, 261px) + 488px)" }} /> */}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 bg-night" style={{ top: "calc(clamp(120px, 13.6vw, 261px) + clamp(390px, 25.4167vw, 488px))" }} />
 
-      <div className="grid min-h-[650px] gap-10 rounded-[10px] border border-[#dbdbdb] bg-sage p-6 sm:pr-[104px] sm:pl-[45px] xl:grid-cols-[minmax(360px,1fr)_minmax(0,723px)] xl:gap-8 xl:p-0 xl:pr-[104px] xl:pl-[45px]">
-        <div className="flex flex-col xl:pt-[81px] xl:pb-[43px]">
+      <div className="grid min-h-[clamp(520px,33.8542vw,650px)] gap-10 rounded-[10px] border border-[#dbdbdb] bg-sage p-6 sm:pr-[clamp(24px,5.4167vw,104px)] sm:pl-[clamp(24px,2.3438vw,45px)] xl:grid-cols-[minmax(360px,1fr)_minmax(0,723px)] xl:gap-[clamp(24px,1.6667vw,32px)] xl:p-0 xl:pr-[clamp(24px,5.4167vw,104px)] xl:pl-[clamp(24px,2.3438vw,45px)]">
+        <div className="flex flex-col xl:pt-[clamp(48px,4.2188vw,81px)] xl:pb-[clamp(28px,2.2396vw,43px)] items-center justify-center text-center xl:items-start xl:text-left">
           <h2 className="max-w-[638px] font-valturin text-display text-white uppercase">
             {title}
           </h2>
-          <p className="mt-[22px] max-w-[582px] text-[20px] leading-[28px] tracking-[-0.03em] text-white">
+          <p className="mt-[clamp(16px,1.1459vw,22px)] max-w-[582px] text-[clamp(16px,1.0417vw,20px)] leading-[1.4] tracking-[-0.03em] text-white">
             {intro}
           </p>
 
-          <div className="mt-[85px] flex max-w-[535px] flex-wrap items-center justify-between gap-6 text-white capitalize">
+          <div className="mt-[clamp(40px,4.4271vw,85px)] flex max-w-[535px] flex-wrap items-center justify-between gap-[clamp(16px,1.25vw,24px)] text-white capitalize">
             {/* <a href={`tel:${contact.phone}`} className="flex items-center gap-[29px]">
               <span className="relative size-[49px] shrink-0">
                 <Image src={img("phone-circle.svg")} alt="" width={49} height={49} className="size-[49px]" />
@@ -47,14 +49,14 @@ export function Contact({
                 <span className="text-[26px] leading-[30px] tracking-[-0.03em]">{contact.phone}</span>
               </span>
             </a> */}
-            <Link href="/contact" className="flex items-center gap-[2px] text-[20px] leading-[36px] tracking-[-0.03em] transition-opacity hover:opacity-70">
+            <Link href="/contact" className="flex items-center gap-[2px] text-[clamp(16px,1.0417vw,20px)] leading-[1.8] tracking-[-0.03em] transition-opacity hover:opacity-70">
               Inquire Now
               <Image src={img("arrow-inquire.svg")} alt="" width={13} height={11} className="h-[11px] w-[12.75px]" />
             </Link>
           </div>
         </div>
 
-        <div className="xl:mt-[65px] xl:-mb-[164px] xl:self-start">
+        <div className="xl:mt-[clamp(40px,3.3855vw,65px)] xl:-mb-(--contact-overhang) xl:self-start">
           <ContactForm defaultInterest={defaultInterest} />
         </div>
       </div>

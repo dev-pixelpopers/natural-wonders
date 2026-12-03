@@ -9,12 +9,13 @@ import { PillLink } from "@/components/ui/PillLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { brands } from "@/data/content";
 import { brandDetails } from "@/data/pages";
+import { withSeo } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Our Brands",
   description:
     "Explore the Natural Wunderz family of beauty and personal-care brands, each with its own personality, ingredient story and product focus.",
-};
+}, "/brands");
 
 export default function BrandsPage() {
   // Show the front card of the homepage stack first
@@ -36,7 +37,7 @@ export default function BrandsPage() {
           // aside={<CircleBadge href="#brand-list" label="Meet the Brands" />}
         />
 
-        <section id="brand-list" className="relative scroll-mt-10 px-4 sm:px-[94px]">
+        <section id="brand-list" className="relative scroll-mt-10 px-gutter-x">
           <ul className="mx-auto flex max-w-[1650px] flex-col gap-[clamp(96px,10vw,180px)]">
             {ordered.map((brand, i) => {
               const detail = brandDetails[brand.slug];
@@ -44,7 +45,7 @@ export default function BrandsPage() {
               return (
                 <li
                   key={brand.slug}
-                  className={`grid items-center gap-12 lg:gap-20 ${flip ? "lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]"}`}
+                  className={`grid items-center gap-[clamp(48px,4.1667vw,80px)] ${flip ? "lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]"}`}
                 >
                   <div className={`@container ${flip ? "lg:order-2" : ""}`}>
                     <BrandCard brand={brand} style={{ rotate: flip ? "-2deg" : "2deg" }} />
@@ -53,19 +54,19 @@ export default function BrandsPage() {
                     <p className="text-[14px] tracking-[0.12em] text-mint uppercase">
                       {String(i + 1).padStart(2, "0")} / {String(ordered.length).padStart(2, "0")}
                     </p>
-                    <h2 className="mt-5 font-valturin text-title text-white uppercase">{brand.name}</h2>
-                    <p className="mt-6 font-valturin text-[clamp(1.375rem,1.8vw,2.125rem)] leading-[1.2] text-cream">
+                    <h2 className="mt-[clamp(16px,1.0417vw,20px)] font-valturin text-title text-white uppercase">{brand.name}</h2>
+                    <p className="mt-[clamp(16px,1.25vw,24px)] font-valturin text-[clamp(1.375rem,1.8vw,2.125rem)] leading-[1.2] text-cream">
                       {detail.tagline}
                     </p>
-                    <p className="mt-6 text-body text-white/90">{detail.intro}</p>
-                    <ul className="mt-8 flex flex-wrap gap-3">
+                    <p className="mt-[clamp(16px,1.25vw,24px)] text-body text-white/90">{detail.intro}</p>
+                    <ul className="mt-[clamp(18px,1.6667vw,32px)] flex flex-wrap gap-3">
                       {detail.categories.map((c) => (
                         <li key={c} className="rounded-[10px] bg-sage-light px-4 py-3 text-[15px] leading-[0.9] tracking-[-0.02em] text-night uppercase">
                           {c}
                         </li>
                       ))}
                     </ul>
-                    <PillLink href={`/brands/${brand.slug}`} tone="light" className="mt-10">
+                    <PillLink href={`/brands/${brand.slug}`} tone="light" className="mt-[clamp(22px,2.0834vw,40px)]">
                       Explore {brand.name}
                     </PillLink>
                   </div>

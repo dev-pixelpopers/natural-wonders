@@ -39,12 +39,12 @@ function ProductCard({ product }: { product: CategoryProduct }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col items-start gap-3 p-6 text-left">
+      <div className="flex flex-1 flex-col items-start gap-3 p-[clamp(16px,1.25vw,24px)] text-left">
         <h3 className="font-valturin text-[clamp(22px,1.6vw,28px)] leading-[0.95] tracking-[-0.01em] uppercase">
           {product.name}
         </h3>
         <p className="text-[15px] leading-[1.45] text-forest/80">{product.summary}</p>
-        <PillLink href="#" className="mt-auto px-[20px] py-[11px] text-[14px]">
+        <PillLink href="#" className="mt-auto px-[clamp(16px,1.0417vw,20px)] py-[11px] text-[14px]">
           View Product
         </PillLink>
       </div>
@@ -89,7 +89,7 @@ export function BrandCollection({
 
   if (products.length === 0) {
     return (
-      <div className="mx-auto mt-16 max-w-[1650px] rounded-[28px] border border-white/10 bg-forest-light/40 px-6 py-20 text-center text-cream">
+      <div className="mx-auto mt-[clamp(35px,3.3334vw,64px)] max-w-[1650px] rounded-[28px] border border-white/10 bg-forest-light/40 px-[clamp(16px,1.25vw,24px)] py-[clamp(44px,4.1667vw,80px)] text-center text-cream">
         <p className="font-valturin text-[clamp(26px,2.4vw,36px)] uppercase">
           {brandName} products coming soon
         </p>
@@ -98,7 +98,7 @@ export function BrandCollection({
         </p>
         <a
           href="#contact"
-          className="mt-7 inline-block rounded-full bg-mint px-6 py-2.5 font-gotham text-[13px] font-semibold text-forest uppercase"
+          className="mt-[clamp(16px,1.4584vw,28px)] inline-block rounded-full bg-mint px-[clamp(16px,1.25vw,24px)] py-2.5 font-gotham text-[13px] font-semibold text-forest uppercase"
         >
           Get In Touch
         </a>
@@ -114,7 +114,7 @@ export function BrandCollection({
     }`;
 
   return (
-    <div className="mx-auto mt-12 max-w-[1650px]">
+    <div className="mx-auto mt-[clamp(26px,2.5vw,48px)] max-w-[1650px]">
       {/* Category filter */}
       <div role="tablist" aria-label={`Filter ${brandName} products by category`} className="flex flex-wrap gap-3">
         <button
@@ -142,7 +142,7 @@ export function BrandCollection({
 
       {/* Products, 4 per row on desktop; keyed by filter so a new category re-renders cleanly.
           Each card fades up on mount, so "Load More" cards animate in too. */}
-      <ul key={filter} className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul key={filter} className="mt-[clamp(22px,2.0834vw,40px)] grid grid-cols-1 gap-[clamp(16px,1.25vw,24px)] sm:grid-cols-2 lg:grid-cols-4">
         {visible.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
@@ -150,11 +150,11 @@ export function BrandCollection({
 
       {/* Load the next page; hidden once everything in this category is shown */}
       {remaining > 0 && (
-        <div className="mt-12 flex justify-center">
+        <div className="mt-[clamp(26px,2.5vw,48px)] flex justify-center">
           <button
             type="button"
             onClick={() => setShown((n) => n + PAGE_SIZE)}
-            className="cursor-pointer rounded-full border border-white/40 px-8 py-3.5 text-[14px] font-medium tracking-[0.06em] text-cream uppercase transition-colors duration-300 hover:border-mint hover:bg-mint hover:text-forest"
+            className="cursor-pointer rounded-full border border-white/40 px-[clamp(18px,1.6667vw,32px)] py-3.5 text-[14px] font-medium tracking-[0.06em] text-cream uppercase transition-colors duration-300 hover:border-mint hover:bg-mint hover:text-forest"
           >
             Load More ({remaining})
           </button>

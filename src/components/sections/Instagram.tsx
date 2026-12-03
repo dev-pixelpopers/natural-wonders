@@ -6,7 +6,8 @@ export async function Instagram() {
   const posts = await getInstagramPosts();
 
   return (
-    <section id="instagram" className="relative isolate px-4 pt-[clamp(120px,10.4vw,200px)] sm:px-[94px] sm:pr-[100px]">
+    // Side padding was px-4 sm:px-[94px] sm:pr-[100px]; now the page gutter (94px) with the 100px right side kept
+    <section id="instagram" className="relative isolate px-gutter-x pr-[clamp(16px,5.2084vw,100px)] pt-[clamp(120px,10.4167vw,200px)]">
       <InstagramGrid posts={posts} />
     </section>
   );

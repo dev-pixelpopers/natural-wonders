@@ -24,7 +24,7 @@ export function PillLink({ href, children, tone = "dark", className = "", style,
       href={href}
       style={style}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-      className={`inline-flex items-center justify-center gap-[10px] rounded-[30px] border px-[25px] py-[15px] text-[15px] leading-[1.21] whitespace-nowrap transition-[gap,background-color] duration-300 hover:gap-[16px] ${toneClass} ${className}`}
+      className={`inline-flex items-center justify-center gap-[10px] rounded-[30px] border px-[clamp(20px,1.3021vw,25px)] py-[15px] text-[15px] leading-[1.21] whitespace-nowrap transition-[gap,background-color] duration-300 hover:gap-[16px] ${toneClass} ${className}`}
     >
       {children}
       {external && <span className="sr-only"> (opens in a new tab)</span>}
