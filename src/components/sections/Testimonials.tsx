@@ -52,7 +52,9 @@ function TestimonialCard({ t }: { t: Testimonial }) {
               </p>
             </blockquote>
 
-            <div className="mt-auto flex items-end justify-between gap-4 border-t border-forest/10 pt-4">
+            {/* Was: mt-auto flex items-end justify-between gap-4 border-t border-forest/10 pt-4 (one row at every width).
+                768px and below the name/purchase details and the rating stack, left-aligned. */}
+            <div className="mt-auto flex items-end justify-between gap-4 border-t border-forest/10 pt-4 max-[768.98px]:flex-col max-[768.98px]:items-start max-[768.98px]:justify-start">
               <div className="flex flex-col text-left">
                 {t.author && (
                   <div className="flex flex-wrap items-center gap-1.5">
