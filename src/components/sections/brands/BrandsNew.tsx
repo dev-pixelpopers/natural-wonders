@@ -51,16 +51,20 @@ function BrandTile({
       // }}
       // (the tile itself is the <a>, so closest("a") always matched: a tap navigated straight away and the story never showed)
       // Touch / no-hover screens: first tap opens the glass overlay, a tap on the open card goes to the brand page.
+      // Phones (below sm) show the story and button on the card itself, so a tap goes straight to the brand page.
       onClick={(e) => {
-        if (active || window.matchMedia("(hover: hover)").matches) return;
+        // Was: if (active || window.matchMedia("(hover: hover)").matches) return;
+        if (active || window.matchMedia("(hover: hover), (max-width: 639.98px)").matches) return;
         e.preventDefault();
         onToggle();
       }}
       // @container: the hover overlay below is sized in cqw (card width), so it fits the card at every size.
       // Was: aspect-[1/1] xl:aspect-[3/4]. Square cards narrower than ~420px can't fit the brand story, so phones and
       // small tablets keep 3:4; square from 960px (two ~440px cards per row) until the four-in-a-row layout at xl.
-      className="@container group relative aspect-[3/4] min-[960px]:aspect-square xl:aspect-[3/4] cursor-pointer overflow-hidden rounded-[24px] border-[3px] border-white bg-cream shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] transition-[rotate,translate,box-shadow] duration-500 ease-out hover:z-10 hover:[rotate:0deg] hover:[translate:0_-10px] data-[active=true]:z-10 data-[active=true]:[rotate:0deg]"
-      style={{ rotate: `${TILTS[index % TILTS.length]}deg` }}
+      // Tilt moved from the inline style into --tilt so max-sm:rotate-none can flatten the cards on phones.
+      className="@container group relative aspect-[3/4] min-[960px]:aspect-square xl:aspect-[3/4] rotate-(--tilt) max-sm:rotate-none cursor-pointer overflow-hidden rounded-[24px] border-[3px] border-white bg-cream shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] transition-[rotate,translate,box-shadow] duration-500 ease-out hover:z-10 hover:[rotate:0deg] hover:[translate:0_-10px] data-[active=true]:z-10 data-[active=true]:[rotate:0deg]"
+      // Was: style={{ rotate: `${TILTS[index % TILTS.length]}deg` }}
+      style={{ "--tilt": `${TILTS[index % TILTS.length]}deg` } as React.CSSProperties}
     >
       <Image
         src={photo}
@@ -85,6 +89,11 @@ function BrandTile({
             </span>
           ))}
         </p>
+        {/* Phones only: no hover there, so the story and the button sit on the card and show it leads somewhere */}
+        <p aria-hidden className="hidden text-[14px] leading-[1.45] text-cream/90 max-sm:line-clamp-3">{brand.description}</p>
+        <span aria-hidden className="hidden items-center justify-center rounded-[30px] border border-cream/70 px-5 py-[10px] text-[14px] leading-[1.21] whitespace-nowrap text-cream max-sm:inline-flex">
+          {button} →
+        </span>
       </div>
 
       {/* Hover / tap state: frosted glass overlay with the full brand story */}

@@ -9,7 +9,7 @@ import type { pillars as builtInPillars } from "@/data/content";
 import { Lines } from "@/components/ui/Lines";
 
 export type Pillar = (typeof builtInPillars)[number];
-import { cq, img } from "@/lib/design";
+import { cq, DECK_QUERY, img } from "@/lib/design";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -26,6 +26,11 @@ const CENTER = 2;
 /** Label size/width of the side cards: below lg there's no fan, so the centre card uses these too. */
 const BASE_SIZE = 25;
 const BASE_LABEL_WIDTH = 228;
+
+/** Phone deck: angle (deg) on the arc where a card enters (right) and leaves (left), as in Answers Wellness "Why Our Supplements Differ". */
+const ARC_ANGLE = 70;
+/** Scroll per card on phones (vh): the section is 100vh + this per card. */
+const DECK_STEP_VH = 70;
 
 /** CSS-variable pose of a fan position (what the `lg:` translate/rotate utilities read). */
 const pose = (pillars: Pillar[], i: number) => {
@@ -168,20 +173,65 @@ export function WhyBrands({ heading, intro, pillars }: { heading: string; intro:
           .to({}, { duration: 0.4 });
       });
 
-      // Mobile / tablet: plain grid, each block reveals as it scrolls into view.
-      mm.add("(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)", () => {
-        const reveal = (targets: gsap.TweenTarget, from: gsap.TweenVars, to: gsap.TweenVars, trigger: Element) =>
-          gsap.fromTo(targets, from, {
-            ...to,
-            duration: 0.9,
-            ease: "power2.out",
-            scrollTrigger: { trigger, start: "top 85%", toggleActions: "play none none reverse" },
-          });
+      const reveal = (targets: gsap.TweenTarget, from: gsap.TweenVars, to: gsap.TweenVars, trigger: Element) =>
+        gsap.fromTo(targets, from, {
+          ...to,
+          duration: 0.9,
+          ease: "power2.out",
+          scrollTrigger: { trigger, start: "top 85%", toggleActions: "play none none reverse" },
+        });
 
+      // Tablet: plain grid, each block reveals as it scrolls into view.
+      // Was: mm.add("(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)", () => { (phones now have the deck below)
+      mm.add("(min-width: 600px) and (max-width: 1023.98px) and (prefers-reduced-motion: no-preference)", () => {
         reveal(heading, hiddenHeading, shownHeading, heading[0]);
         reveal(intro, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0 }, intro[0]);
         reveal(cards, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.1 }, cards[0]);
         reveal(outro, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0 }, outro[0]);
+      });
+
+      // Phones: heading and intro stay put on a sticky stage while the cards come in one at a time along an
+      // arc, rotating as they travel: in from the right, settle in the centre, out to the left as the next
+      // one arrives. The last card stays. (deck: classes stack the cards in one spot.)
+      mm.add(DECK_QUERY, () => {
+        reveal(heading, hiddenHeading, shownHeading, heading[0]);
+        reveal(intro, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0 }, intro[0]);
+
+        // Arc of radius R: angle 0 is the centre; the card rises and turns as the angle grows either way.
+        const place = (card: HTMLElement, angle: number) => {
+          const R = window.innerWidth * 0.9;
+          const rad = (angle * Math.PI) / 180;
+          gsap.set(card, {
+            x: Math.sin(rad) * R,
+            y: (Math.cos(rad) - 1) * R * 0.5,
+            rotation: angle * 0.4,
+            autoAlpha: 1 - Math.min(Math.abs(angle) / ARC_ANGLE, 1),
+          });
+        };
+        const states = cards.map(() => ({ angle: ARC_ANGLE }));
+        cards.forEach((card) => place(card, ARC_ANGLE));
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: trackRef.current,
+            start: "top 60%",
+            end: "bottom bottom",
+            scrub: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+        cards.forEach((card, i) => {
+          const update = () => place(card, states[i].angle);
+          const at = i * 2;
+          tl.to(states[i], { angle: 0, duration: 1, ease: "power2.out", onUpdate: update }, at);
+          if (i < cards.length - 1) {
+            tl.to(states[i], { angle: -ARC_ANGLE, duration: 0.8, ease: "power2.in", onUpdate: update }, at + 1.2);
+          }
+        });
+        // A beat with the last card in place before the stage scrolls away
+        tl.to({}, { duration: 0.6 });
+
+        return () => gsap.set(cards, { clearProps: "transform,opacity,visibility" });
       });
 
       return () => mm.revert();
@@ -191,8 +241,13 @@ export function WhyBrands({ heading, intro, pillars }: { heading: string; intro:
 
   return (
     // Tall scroll track on desktop; its extra height is the distance the sequence is scrubbed over
-    <section ref={trackRef} className="relative isolate lg:h-[350vh]">
-      <div className="px-4 pt-[clamp(64px,6.5105vw,125px)] pb-[clamp(80px,7.9167vw,152px)] lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-hidden lg:py-[min(6vh,80px)]">
+    // Phones (deck:): a scroll track too, 100vh plus DECK_STEP_VH per card, with the stage stuck to the top
+    <section
+      ref={trackRef}
+      className="relative isolate lg:h-[350vh] deck:h-(--deck-h)"
+      style={{ "--deck-h": `${100 + pillars.length * DECK_STEP_VH}vh` } as CSSProperties}
+    >
+      <div className="px-4 pt-[clamp(64px,6.5105vw,125px)] pb-[clamp(80px,7.9167vw,152px)] deck:sticky deck:top-0 deck:flex deck:h-svh deck:flex-col deck:justify-center deck:overflow-hidden deck:pt-10 deck:pb-10 lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-hidden lg:py-[min(6vh,80px)]">
         <h2
           data-why-heading
           className="mx-auto max-w-[1426px] text-center font-valturin text-display text-white uppercase leading-[1]"
@@ -223,13 +278,14 @@ export function WhyBrands({ heading, intro, pillars }: { heading: string; intro:
 
           {/* Was: <ul className="grid grid-cols-2 gap-[clamp(20px,1.6667vw,32px)] sm:grid-cols-3 lg:grid-cols-1 lg:justify-items-center lg:gap-0">
               Below lg: flex-wrap instead of grid, so a row that isn't full (3 + 2, or 2 + 2 + 1) sits in the centre. */}
-          <ul className="flex flex-wrap justify-center gap-(--gap) [--gap:clamp(20px,1.6667vw,32px)] lg:grid lg:grid-cols-1 lg:justify-items-center lg:gap-0">
+          {/* deck: the cards share one grid cell; the phone animation moves them in and out of it */}
+          <ul className="flex flex-wrap justify-center gap-(--gap) [--gap:clamp(20px,1.6667vw,32px)] deck:grid deck:grid-cols-1 deck:justify-items-center deck:gap-0 lg:grid lg:grid-cols-1 lg:justify-items-center lg:gap-0">
             {pillars.map((pillar, i) => (
               <li
                 key={pillar.label}
                 data-pillar
                 // Below lg: two per row, three from sm (same widths the grid columns had)
-                className={`@container relative ${STACKING[i] ?? "z-10"} w-[calc((100%-var(--gap))/2)] sm:w-[calc((100%-2*var(--gap))/3)] lg:w-(--w) lg:translate-x-(--x) lg:translate-y-(--y) lg:rotate-(--r) lg:[grid-area:1/1]`}
+                className={`@container relative ${STACKING[i] ?? "z-10"} w-[calc((100%-var(--gap))/2)] sm:w-[calc((100%-2*var(--gap))/3)] deck:w-[min(60vw,240px,34svh)] deck:[grid-area:1/1] lg:w-(--w) lg:translate-x-(--x) lg:translate-y-(--y) lg:rotate-(--r) lg:[grid-area:1/1]`}
                 style={{ "--w": f(276), ...pose(pillars, i) } as CSSProperties}
               >
                 <PillarCard {...pillar} withLeaves={i === CENTER} />
@@ -240,7 +296,7 @@ export function WhyBrands({ heading, intro, pillars }: { heading: string; intro:
 
         <p
           data-why-outro
-          className="mx-auto mt-[clamp(40px,3.3334vw,64px)] max-w-[479px] text-center text-[clamp(16px,0.9375vw,18px)] leading-[1.35] text-white lg:mt-[min(126px,9vh)]"
+          className="mx-auto mt-[clamp(40px,3.3334vw,64px)] max-w-[479px] deck:hidden text-center text-[clamp(16px,0.9375vw,18px)] leading-[1.35] text-white lg:mt-[min(126px,9vh)]"
         >
     
         </p>

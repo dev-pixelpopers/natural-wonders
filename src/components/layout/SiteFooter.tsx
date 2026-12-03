@@ -80,9 +80,10 @@ export async function SiteFooter({ overlap = true }: SiteFooterProps) {
       </div>
 
       {/* Was: flex-col-reverse sm:flex-row sm:items-center sm:justify-between / sm:ml-[6px]. Below xl: copyright, then the legal links, one per row; side by side from xl */}
-      <div className="mt-[clamp(64px,6.7188vw,129px)] flex flex-col gap-[clamp(16px,1.25vw,24px)] xl:flex-row xl:items-center xl:justify-between">
-        <p className="text-[clamp(16px,0.9375vw,18px)] leading-[1.944] xl:ml-[6px]">{copyrightLine(site)}</p>
-        <ul aria-label="Legal" className="flex flex-wrap gap-x-[clamp(20px,1.9271vw,37px)] gap-y-2 text-[clamp(16px,1.0417vw,20px)] leading-[1.65] tracking-[0.02em] capitalize">
+      {/* Was: flex flex-col ... (copyright above the links). Below xl the copyright now comes last (flex-col-reverse); below sm both rows are 14px */}
+      <div className="mt-[clamp(64px,6.7188vw,129px)] flex flex-col-reverse gap-[clamp(16px,1.25vw,24px)] xl:flex-row xl:items-center xl:justify-between">
+        <p className="text-[clamp(16px,0.9375vw,18px)] leading-[1.944] max-sm:text-[14px] max-sm:leading-[1.6] xl:ml-[6px]">{copyrightLine(site)}</p>
+        <ul aria-label="Legal" className="flex flex-wrap gap-x-[clamp(20px,1.9271vw,37px)] gap-y-2 text-[clamp(16px,1.0417vw,20px)] leading-[1.65] tracking-[0.02em] capitalize max-sm:gap-x-4 max-sm:text-[14px]">
           {legalNav.map((link, j) => (
             <li key={`${link.href}-${j}`}>
               <Link href={link.href} className="transition-colors hover:text-mint">

@@ -20,11 +20,13 @@ function CategoryCard({ category, index }: { category: Category; index: number }
       data-category-card
       // Widths were for the old horizontal slider (86vw / half width), which overflow the grid cells:
       // className="group relative h-[460px] w-[86vw] max-w-[360px] shrink-0 snap-start select-none transition-transform duration-300 hover:-translate-y-1.5 sm:h-[500px] sm:w-[calc((100%-32px)/2)] sm:max-w-none lg:h-auto lg:w-full"
-      className="group relative h-[460px] w-full max-w-[360px] shrink-0 snap-start select-none transition-transform duration-300 hover:-translate-y-1.5 sm:h-[500px] sm:max-w-[560px] lg:h-auto xl:max-w-none"
+      // Below sm (phones) the photo sits on top of the card instead of beside it, so the article grows with the card (max-sm:h-auto).
+      className="group relative h-[460px] max-sm:h-auto w-full max-w-[360px] shrink-0 snap-start select-none transition-transform duration-300 hover:-translate-y-1.5 sm:h-[500px] sm:max-w-[560px] lg:h-auto xl:max-w-none"
     >
       {/* Overlapping photo frame matching the iconic original design, generously scaled for 3 cards in a row.
           Under 360px (small phones, 400% zoom) the photo narrows so the text column stays readable. */}
-      <div className="absolute top-[35px] left-0 z-10 h-[370px] w-[205px] max-[359.98px]:w-[160px] overflow-hidden rounded-[32px] border-[8px] border-forest shadow-2xl sm:top-[40px] sm:h-[410px] sm:w-[230px] sm:rounded-[36px] sm:border-[10px] lg:top-[clamp(40px,2.3438vw,45px)] lg:h-[40vh] lg:w-[clamp(230px,13.5417vw,260px)] lg:rounded-[42px] lg:border-[12px]">
+      {/* Was: ... h-[370px] w-[205px] max-[359.98px]:w-[160px] ... (photo beside the text on phones). Below sm it now spans the card's top. */}
+      <div className="absolute top-[35px] left-0 z-10 h-[370px] w-[205px] max-sm:top-[-1%] max-sm:h-[30vh] max-sm:w-full overflow-hidden rounded-[32px] border-[8px] border-forest shadow-2xl sm:top-[40px] sm:h-[410px] sm:w-[230px] sm:rounded-[36px] sm:border-[10px] lg:top-[clamp(40px,2.3438vw,45px)] lg:h-[40vh] lg:w-[clamp(230px,13.5417vw,260px)] lg:rounded-[42px] lg:border-[12px]">
         <div className="absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[26px] lg:rounded-[30px]">
           <Image
             src={category.image}
@@ -39,7 +41,8 @@ function CategoryCard({ category, index }: { category: Category; index: number }
       </div>
 
       {/* Sand content card with refined offset, padding, and bold typography */}
-      <div className="ml-[125px] flex h-[460px] w-[calc(100%-125px)] flex-col justify-between rounded-[26px] bg-sand pt-6 pr-5 pb-6 pl-[90px] max-[359.98px]:ml-[100px] max-[359.98px]:w-[calc(100%-100px)] max-[359.98px]:pl-[70px] text-forest shadow-[0_4px_30px_rgba(0,0,0,0.18)] sm:ml-[145px] sm:h-[500px] sm:w-[calc(100%-145px)] sm:rounded-[30px] sm:pt-8 sm:pr-6 sm:pb-8 sm:pl-[98px] lg:ml-[clamp(145px,8.5938vw,165px)] lg:h-[40vh] lg:w-[calc(100%_-_clamp(145px,8.5938vw,165px))] lg:rounded-[34px] lg:pt-[clamp(32px,1.875vw,36px)] lg:pr-[clamp(24px,1.4584vw,28px)] lg:pb-[clamp(32px,1.875vw,36px)] lg:pl-[clamp(98px,5.625vw,108px)]">
+      {/* Was: ... max-[359.98px]:ml-[100px] max-[359.98px]:w-[calc(100%-100px)] max-[359.98px]:pl-[70px] ... Below sm the card is full width with room for the photo on top (pt-[30vh]). */}
+      <div className="ml-[125px] flex h-[460px] w-[calc(100%-125px)] flex-col justify-between rounded-[26px] bg-sand pt-6 pr-5 pb-6 pl-[90px] max-sm:ml-0 max-sm:h-[61vh] max-sm:w-full max-sm:p-5 max-sm:pt-[30vh] text-forest shadow-[0_4px_30px_rgba(0,0,0,0.18)] sm:ml-[145px] sm:h-[500px] sm:w-[calc(100%-145px)] sm:rounded-[30px] sm:pt-8 sm:pr-6 sm:pb-8 sm:pl-[98px] lg:ml-[clamp(145px,8.5938vw,165px)] lg:h-[40vh] lg:w-[calc(100%_-_clamp(145px,8.5938vw,165px))] lg:rounded-[34px] lg:pt-[clamp(32px,1.875vw,36px)] lg:pr-[clamp(24px,1.4584vw,28px)] lg:pb-[clamp(32px,1.875vw,36px)] lg:pl-[clamp(98px,5.625vw,108px)]">
         <div  className="flex flex-col justify-center h-full">
           {/* <div className="flex items-center justify-between">
             <span className="font-gotham text-[11px] font-semibold tracking-[0.14em] text-sage-ink uppercase sm:text-[12px]">

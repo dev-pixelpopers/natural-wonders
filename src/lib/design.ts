@@ -16,3 +16,6 @@ export const pct = (px: number, base: number) =>
 
 const IMAGES = "/assets/images";
 export const img = (file: string) => `${IMAGES}/${file}`;
+
+/** Phones below 600px with motion allowed: the scroll-driven mobile decks. Same query as the `deck:` variant in globals.css. */
+export const DECK_QUERY = "(max-width: 599.98px) and (prefers-reduced-motion: no-preference)";

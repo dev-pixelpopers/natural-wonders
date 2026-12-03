@@ -167,11 +167,13 @@ export function Reach({
       </div>
 
       {/* Store Counter */}
+      {/* Below 600px the caption (0.0644em, ~6px there) was unreadable inside the "0": it now sits under the number,
+          bigger, so the box drops its fixed height and stacks */}
       <div
         data-reach-figure
-        className="relative mt-[clamp(48px,9.2188vw,177px)] flex h-[0.8644em] items-center justify-center font-valturin text-mega text-white"
+        className="relative mt-[clamp(48px,9.2188vw,177px)] flex h-[0.8644em] items-center justify-center font-valturin text-mega text-white max-[599.98px]:h-auto max-[599.98px]:flex-col"
       >
-        <p className="leading-[1.48]">
+        <p className="leading-[1.48] max-[599.98px]:leading-[1]">
           <span className="sr-only">
             {formatStores(STORES_TO)} {storesLabel}
           </span>
@@ -184,9 +186,9 @@ export function Reach({
         <p
           data-reach-caption
           aria-hidden
-          className="absolute top-[0.3085em] left-[87%] -translate-x-1/2 leading-none"
+          className="absolute top-[0.3085em] left-[87%] -translate-x-1/2 leading-none max-[599.98px]:static max-[599.98px]:mt-3 max-[599.98px]:translate-x-0"
         >
-          <span className="block text-[0.0644em] leading-[1.48] tracking-[-0.02em] whitespace-nowrap">
+          <span className="block text-[0.0644em] leading-[1.48] tracking-[-0.02em] whitespace-nowrap max-[599.98px]:text-[22px] max-[599.98px]:tracking-[0.04em]">
             {storesLabel}
           </span>
         </p>
