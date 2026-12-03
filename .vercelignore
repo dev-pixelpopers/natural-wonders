@@ -1,0 +1,3 @@
+# Files Vercel never uploads or builds (gitignore syntax).
+# The Laravel CMS is hosted separately (cms / admin server), not on Vercel.
+/backend

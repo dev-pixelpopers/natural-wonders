@@ -6,7 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useRef } from "react";
 import { PillLink } from "@/components/ui/PillLink";
-import { instagramProfile, type InstagramPost } from "@/data/instagram";
+import type { InstagramPost } from "@/data/instagram";
+import { Lines } from "@/components/ui/Lines";
 import { img } from "@/lib/design";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -79,7 +80,17 @@ function PostTile({ post }: { post: InstagramPost }) {
  * heading from the left, copy from the right, then tiles slide up one after another.
  * Plain scroll, no pinning.
  */
-export function InstagramGrid({ posts }: { posts: InstagramPost[] }) {
+export function InstagramGrid({
+  posts,
+  heading,
+  body,
+  profile,
+}: {
+  posts: InstagramPost[];
+  heading: string;
+  body: string;
+  profile: { handle: string; url: string };
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
@@ -125,12 +136,12 @@ export function InstagramGrid({ posts }: { posts: InstagramPost[] }) {
       <div className="flex flex-col gap-[clamp(24px,3.3334vw,64px)] text-white items-center lg:flex-row lg:items-end lg:justify-between">
         <div ref={headingRef} className="max-w-[1117px]">
           {/* <p className="mb-5 flex items-center gap-3 text-[14px] tracking-[0.12em] text-mint uppercase">
-            <span aria-hidden className="h-px w-8 bg-current" />@{instagramProfile.handle}
+            <span aria-hidden className="h-px w-8 bg-current" />@{profile.handle}
           </p> */}
-          <h2 className="font-valturin text-display uppercase text-center lg:text-left">Follow Us On Instagram</h2>
+          <h2 className="font-valturin text-display uppercase text-center lg:text-left"><Lines text={heading} /></h2>
         </div>
         <p ref={descriptionRef} className="max-w-[492px] text-body text-center lg:text-right">
-          Behind the formulas, the launches and the shelves they land on. Real products, real retail, every week.
+          {body}
         </p>
       </div>
 
@@ -144,8 +155,8 @@ export function InstagramGrid({ posts }: { posts: InstagramPost[] }) {
       </ul>
 
       <div className="mt-[clamp(40px,3.65vw,70px)] flex justify-center">
-        <PillLink href={instagramProfile.url} tone="light" external>
-          Follow @{instagramProfile.handle}
+        <PillLink href={profile.url} tone="light" external>
+          Follow @{profile.handle}
         </PillLink>
       </div>
     </div>

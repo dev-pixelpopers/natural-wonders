@@ -1,35 +1,60 @@
 import type { MetadataRoute } from "next";
-import { brands, categories } from "@/data/content";
-import { absoluteUrl } from "@/lib/site";
 
-type Entry = MetadataRoute.Sitemap[number];
+import { fromCms } from "@/lib/cms";
+import { getBrands, getCategories, getSite } from "@/lib/content";
 
-/** Served at /sitemap.xml. Brand and category pages come from the same data as their generateStaticParams. */
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-  const page = (path: string, priority: number, changeFrequency: Entry["changeFrequency"] = "monthly"): Entry => ({
-    url: absoluteUrl(path),
-    lastModified,
-    changeFrequency,
-    priority,
-  });
+/** Every page the site's own routes serve, in sitemap order (Shared sections is not a page). */
+const PAGES: { path: string; slug: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+  { path: "/", slug: "home", priority: 1, changeFrequency: "weekly" },
+  { path: "/brands", slug: "brands", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/contract-manufacturing", slug: "contract-manufacturing", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/categories", slug: "categories", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/products", slug: "products", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/capabilities", slug: "capabilities", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/about", slug: "about", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/resources", slug: "resources", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/contact", slug: "contact", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/privacy", slug: "privacy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/terms", slug: "terms", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/cookies", slug: "cookies", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/returns", slug: "returns", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/accessibility", slug: "accessibility", priority: 0.2, changeFrequency: "yearly" },
+];
+
+/**
+ * /sitemap.xml — every page, brand and category. With the CMS connected,
+ * pages switched off or set to "noindex" there are left out, and each entry
+ * carries its real last-change date.
+ */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [site, brands, categories, cms] = await Promise.all([
+    getSite(),
+    getBrands(),
+    getCategories(),
+    fromCms<{ path: string; updatedAt?: string }[]>("/sitemap"),
+  ]);
+  const base = site.site_url;
+  const now = new Date();
+  const changed = new Map(cms.ok ? cms.data.map((e) => [e.path, e.updatedAt]) : []);
+  const lastModified = (path: string) => {
+    const at = changed.get(path);
+    return at ? new Date(at) : now;
+  };
+  // Without the CMS every page is listed; with it, only what the CMS lists.
+  const listed = (path: string) => !cms.ok || changed.has(path);
 
   return [
-    page("/", 1, "weekly"),
-    page("/brands", 0.9, "weekly"),
-    page("/contract-manufacturing", 0.9),
-    page("/categories", 0.8),
-    page("/products", 0.8),
-    page("/capabilities", 0.8),
-    page("/about", 0.7),
-    page("/resources", 0.6, "weekly"),
-    page("/contact", 0.6),
-    ...brands.map((b) => page(`/brands/${b.slug}`, 0.8)),
-    ...categories.map((c) => page(`/categories/${c.slug}`, 0.7)),
-    page("/privacy", 0.2, "yearly"),
-    page("/terms", 0.2, "yearly"),
-    page("/cookies", 0.2, "yearly"),
-    page("/returns", 0.2, "yearly"),
-    page("/accessibility", 0.2, "yearly"),
+    ...PAGES.filter((p) => listed(p.path)).map((p) => ({
+      url: `${base}${p.path}`,
+      lastModified: lastModified(p.path),
+      changeFrequency: p.changeFrequency,
+      priority: p.priority,
+    })),
+    ...brands
+      .filter((b) => b.detail && listed(`/brands/${b.slug}`))
+      .map((b) => ({ url: `${base}/brands/${b.slug}`, lastModified: lastModified(`/brands/${b.slug}`), changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...categories
+      .filter((c) => listed(`/categories/${c.slug}`))
+      .map((c) => ({ url: `${base}/categories/${c.slug}`, lastModified: lastModified(`/categories/${c.slug}`), changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }

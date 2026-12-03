@@ -6,18 +6,17 @@ import { Contact } from "@/components/sections/Contact";
 // Hidden per client feedback; uncomment to bring the section back.
 // import { Portfolio } from "@/components/sections/Portfolio";
 import { PillLink } from "@/components/ui/PillLink";
+import { Lines } from "@/components/ui/Lines";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { brands } from "@/data/content";
-import { brandDetails } from "@/data/pages";
-import { withSeo } from "@/lib/site";
+import { assertPublished, fill, getBrands, pageMetadata } from "@/lib/content";
 
-export const metadata: Metadata = withSeo({
-  title: "Our Brands",
-  description:
-    "Explore the Natural Wunderz family of beauty and personal-care brands, each with its own personality, ingredient story and product focus.",
-}, "/brands");
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("brands");
+}
 
-export default function BrandsPage() {
+/** Copy: CMS → Pages → Our Brands; the brands themselves: Content → Brands. */
+export default async function BrandsPage() {
+  const [{ sections: s }, brands] = await Promise.all([assertPublished("brands"), getBrands()]);
   // Show the front card of the homepage stack first
   const ordered = [...brands];
 
@@ -26,21 +25,16 @@ export default function BrandsPage() {
       <main className="relative overflow-x-clip bg-forest">
         <PageHero
           crumbs={[{ label: "Our Brands" }]}
-          title={
-            <>
-              Distinctive Brands,
-              <br />
-              Thoughtfully Made.
-            </>
-          }
-          intro="Each brand has its own personality, ingredient story and product focus, creating distinct collections for different consumers and everyday routines."
+          title={<Lines text={s.hero!.title} />}
+          intro={s.hero!.intro}
           // aside={<CircleBadge href="#brand-list" label="Meet the Brands" />}
         />
 
+        {s.list && (
         <section id="brand-list" className="relative scroll-mt-10 px-gutter-x">
           <ul className="mx-auto flex max-w-[1650px] flex-col gap-[clamp(96px,10vw,180px)]">
             {ordered.map((brand, i) => {
-              const detail = brandDetails[brand.slug];
+              const detail = brand.detail;
               const flip = i % 2 === 1;
               return (
                 <li
@@ -56,25 +50,28 @@ export default function BrandsPage() {
                     </p>
                     <h2 className="mt-[clamp(16px,1.0417vw,20px)] font-valturin text-title text-white uppercase">{brand.name}</h2>
                     <p className="mt-[clamp(16px,1.25vw,24px)] font-valturin text-[clamp(1.375rem,1.8vw,2.125rem)] leading-[1.2] text-cream">
-                      {detail.tagline}
+                      {detail?.tagline}
                     </p>
-                    <p className="mt-[clamp(16px,1.25vw,24px)] text-body text-white/90">{detail.intro}</p>
+                    <p className="mt-[clamp(16px,1.25vw,24px)] text-body text-white/90">{detail?.intro || brand.description}</p>
                     <ul className="mt-[clamp(18px,1.6667vw,32px)] flex flex-wrap gap-3">
-                      {detail.categories.map((c) => (
+                      {(detail?.categories ?? []).map((c) => (
                         <li key={c} className="rounded-[10px] bg-sage-light px-4 py-3 text-[15px] leading-[0.9] tracking-[-0.02em] text-night uppercase">
                           {c}
                         </li>
                       ))}
                     </ul>
-                    <PillLink href={`/brands/${brand.slug}`} tone="light" className="mt-[clamp(22px,2.0834vw,40px)]">
-                      Explore {brand.name}
-                    </PillLink>
+                    {detail && (
+                      <PillLink href={`/brands/${brand.slug}`} tone="light" className="mt-[clamp(22px,2.0834vw,40px)]">
+                        {fill(s.list!.button, { brand: brand.name })}
+                      </PillLink>
+                    )}
                   </div>
                 </li>
               );
             })}
           </ul>
         </section>
+        )}
 
         {/* Hidden per client feedback; uncomment to bring the section back.
         <div className="pt-[clamp(72px,8vw,140px)]">
@@ -82,21 +79,15 @@ export default function BrandsPage() {
         </div>
         */}
 
-        <section className="px-4 pt-[clamp(96px,10vw,180px)]">
-          <SectionHeading
-            eyebrow="For Retailers"
-            title="Bring Our Brands to Your Shelves."
-            body="Our brands are carried by leading online retailers across more than 16,000 US stores. Ask for line sheets, pricing and availability."
-          />
-        </section>
+        {s.retailers && (
+          <section className="px-4 pt-[clamp(96px,10vw,180px)]">
+            <SectionHeading eyebrow={s.retailers.eyebrow} title={<Lines text={s.retailers.title} />} body={s.retailers.body} />
+          </section>
+        )}
 
-        <Contact
-          title="Carry Our Brands."
-          intro="Tell us about your stores, your shoppers and the categories you’re building. Our team will follow up with line sheets and next steps."
-          defaultInterest="brands"
-        />
+        {s.contact && <Contact title={s.contact.title} intro={s.contact.intro} defaultInterest="brands" />}
       </main>
-      <SiteFooter />
+      <SiteFooter overlap={!!s.contact} />
     </>
   );
 }

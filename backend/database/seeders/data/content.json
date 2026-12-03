@@ -1,0 +1,2846 @@
+{
+  "settings": {
+    "site_name": "Natural Wunderz",
+    "site_title": "Natural Wunderz | Beauty & Personal Care Manufacturer",
+    "site_description": "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.",
+    "site_url": "https://www.naturalwunderz.com",
+    "company_name": "Natural Wunderz",
+    "company_email": "support@naturalwunderz.com",
+    "company_location": "Southern California",
+    "copyright": "© {year} Natural Wunderz. All Rights Reserved.",
+    "social_instagram": "https://www.instagram.com/naturalwunderz/",
+    "social_facebook": "",
+    "site_keywords": "Natural Wunderz, contract manufacturing, private label beauty, personal care manufacturer, hair care, body care, skin care, men's care, pet care, baby care, Southern California cosmetics manufacturer"
+  },
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "seo_title": "Natural Wunderz | Beauty & Personal Care Manufacturer",
+      "seo_description": "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "content": {
+            "title": "Powering the Next Generation of Beauty.",
+            "intro": "Natural Wunderz is a Southern California beauty and personal care company with a family of brands sold at retailers nationwide. As a brand builder and manufacturer, we bring thoughtful formulas, carefully chosen ingredients and distinctive packaging to market."
+          }
+        },
+        {
+          "key": "brands",
+          "label": "Brands",
+          "content": {
+            "heading": "Distinctive Brands, Thoughtfully Made.",
+            "intro": "Each brand has its own personality, ingredient story and product focus, creating distinct collections for different consumers and everyday routines.",
+            "card_button": "Explore Now"
+          }
+        },
+        {
+          "key": "categories",
+          "label": "What we make",
+          "content": {
+            "heading": "What We Make",
+            "intro": "We bring premium formulas to everyday categories, with products designed to feel as good as they perform."
+          }
+        },
+        {
+          "key": "why_brands",
+          "label": "Why work with us",
+          "content": {}
+        },
+        {
+          "key": "reach",
+          "label": "Retail reach",
+          "content": {}
+        },
+        {
+          "key": "capabilities",
+          "label": "Capabilities",
+          "content": {}
+        },
+        {
+          "key": "testimonials",
+          "label": "Reviews",
+          "content": {}
+        },
+        {
+          "key": "instagram",
+          "label": "Instagram",
+          "content": {}
+        },
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {}
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "About Us",
+      "seo_title": "About Us",
+      "seo_description": "Natural Wunderz is a Southern California beauty manufacturer and brand builder with 30 years of experience bringing products from concept to shelf.",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "content": {
+            "title": "Makers Behind\nthe Brands.",
+            "intro": "We are a beauty and personal-care manufacturer and brand builder. For three decades we’ve combined thoughtful formulas, carefully chosen ingredients and distinctive packaging to bring products from concept to shelf."
+          }
+        },
+        {
+          "key": "story",
+          "label": "Our story",
+          "content": {
+            "eyebrow": "Our Story",
+            "title": "From Formula to Shelf, Under One Roof.",
+            "paragraphs": [
+              "Natural Wunderz began on the manufacturing floor. Long before we launched our own brands, we were formulating, filling and shipping personal-care products for others, learning what makes a product work in the hand and on the shelf.",
+              "Today we develop and manufacture a growing family of distinct brands across body & bath, hair care, men’s grooming and skin care. Because we make the products behind our brands, the original vision stays connected to its execution."
+            ],
+            "image": "/assets/images/portfolio-papaya-lotion.jpg",
+            "image_alt": "Natural Wunderz body care products"
+          }
+        },
+        {
+          "key": "stats",
+          "label": "Stats",
+          "content": {}
+        },
+        {
+          "key": "why_brands",
+          "label": "Why work with us",
+          "content": {}
+        },
+        {
+          "key": "values",
+          "label": "Values",
+          "content": {
+            "eyebrow": "What We Value",
+            "title": "Simple Ideas.\nCarefully Made.",
+            "body": "Four principles guide every product we develop, from the first brief to the finished bottle on the shelf.",
+            "items": [
+              {
+                "title": "Thoughtful",
+                "body": "Every product starts with a clear consumer need and a reason to exist on the shelf."
+              },
+              {
+                "title": "Accessible",
+                "body": "Quality formulas and considered packaging at prices that fit everyday routines."
+              },
+              {
+                "title": "Integrated",
+                "body": "Formula, brand and manufacturing under one roof keep the vision connected to the result."
+              },
+              {
+                "title": "Fast",
+                "body": "An integrated supply chain lets us scale proven products and launch new ones quickly."
+              }
+            ]
+          }
+        },
+        {
+          "key": "journey",
+          "label": "Journey",
+          "content": {
+            "eyebrow": "Our Journey",
+            "title": "Three Decades in the Making.",
+            "items": [
+              {
+                "year": "1990s",
+                "text": "Our founders begin manufacturing personal-care products in Southern California."
+              },
+              {
+                "year": "2000s",
+                "text": "In-house formulation and fragrance development expand the product range."
+              },
+              {
+                "year": "2010s",
+                "text": "Natural Wunderz launches, followed by a growing family of distinct brands."
+              },
+              {
+                "year": "Today",
+                "text": "Our products reach more than 16,000 US stores through leading online retailers."
+              }
+            ]
+          }
+        },
+        {
+          "key": "reach",
+          "label": "Retail reach",
+          "content": {}
+        },
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {}
+        }
+      ]
+    },
+    {
+      "slug": "brands",
+      "title": "Our Brands",
+      "seo_title": "Our Brands",
+      "seo_description": "Explore the Natural Wunderz family of beauty and personal-care brands, each with its own personality, ingredient story and product focus.",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "content": {
+            "title": "Distinctive Brands,\nThoughtfully Made.",
+            "intro": "Each brand has its own personality, ingredient story and product focus, creating distinct collections for different consumers and everyday routines."
+          }
+        },
+        {
+          "key": "list",
+          "label": "Brand list",
+          "content": {
+            "button": "Explore {brand}"
+          }
+        },
+        {
+          "key": "retailers",
+          "label": "For retailers",
+          "content": {
+            "eyebrow": "For Retailers",
+            "title": "Bring Our Brands to Your Shelves.",
+            "body": "Our brands are carried by leading online retailers across more than 16,000 US stores. Ask for line sheets, pricing and availability."
+          }
+        },
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {
+            "title": "Carry Our Brands.",
+            "intro": "Tell us about your stores, your shoppers and the categories you’re building. Our team will follow up with line sheets and next steps."
+          }
+        },
+        {
+          "key": "brand_page",
+          "label": "Brand page template",
+          "content": {
+            "story_eyebrow": "The Story Behind {brand}",
+            "focus_label": "Core Product Focus",
+            "more_eyebrow": "Keep Exploring",
+            "more_title": "More From Our Family.",
+            "more_button": "Explore Now",
+            "contact_title": "Carry {brand}.",
+            "contact_intro": "Interested in stocking {brand}? Share a little about your stores and our team will send line sheets, pricing and availability."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "categories",
+      "title": "Categories",
+      "seo_title": "Product Categories",
+      "seo_description": "Hair care, body care, skin care, men's care, pet care and baby care: everyday personal care categories developed with fresh perspectives by Natural Wunderz.",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "content": {
+            "title": "Product Categories.\nEveryday Essentials.",
+            "intro": "We bring premium formulas to everyday categories, with products designed to feel as good as they perform."
+          }
+        },
+        {
+          "key": "explore",
+          "label": "Explore by category",
+          "content": {
+            "eyebrow": "Category Architecture",
+            "title": "Explore By Category",
+            "intro": "Each product category is crafted with tailored active ingredients, clean formulations, and captivating fragrance profiles.",
+            "card_link": "Browse Category Page →"
+          }
+        },
+        {
+          "key": "testimonials",
+          "label": "Reviews",
+          "content": {}
+        },
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {
+            "title": "Develop With Us Across Categories.",
+            "intro": "Looking for specific formulas, custom pack sizes, or Contract Manufacturing options in these categories? Tell us what you have in mind and our team will put together options."
+          }
+        },
+        {
+          "key": "category_page",
+          "label": "Category page template",
+          "content": {
+            "badge": "View Products",
+            "contact_title": "Develop {category} Products With Us.",
+            "contact_intro": "Looking for custom formulations, pack sizes, or Contract Manufacturing solutions in {category_lower}? Tell us what you have in mind."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "products",
+      "title": "Products",
+      "seo_title": "Products",
+      "seo_description": "Hair care, body care, skin care, men's care, pet care and baby care: everyday categories developed with fresh perspectives by Natural Wunderz.",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "content": {
+            "title": "Everyday Categories.\nFresh Perspectives.",
+            "intro": "We bring premium formulas to everyday categories, with products designed to feel as good as they perform.",
+            "badge": "Browse Categories"
+          }
+        },
+        {
+          "key": "list",
+          "label": "Category rows",
+          "content": {
+            "eyebrow": "Category",
+            "found_in": "Find it in",
+            "button": "Enquire About {category}"
+          }
+        },
+        {
+          "key": "testimonials",
+          "label": "Reviews",
+          "content": {}
+        },
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {
+            "title": "Find the Right Products.",
+            "intro": "Looking for a specific category, pack size or price point? Tell us what you have in mind and our team will put together options."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "capabilities",
+      "title": "Capabilities",
+      "seo_title": "Capabilities",
+      "seo_description": "Custom formulation, brand design, sourcing, manufacturing, quality control and fulfillment: the integrated capabilities behind Natural Wunderz.",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "content": {
+            "title": "Capabilities Behind\nthe Brands.",
+            "intro": "From the first formula to the final shipment, every step happens with us. Integrated development, branding, sourcing, manufacturing and fulfillment let us launch quickly with quality, value and shelf appeal."
+          }
+        },
+        {
+          "key": "explorer",
+          "label": "Capability explorer",
+          "content": {}
+        },
+        {
+          "key": "stats",
+          "label": "Stats",
+          "content": {}
+        },
+        {
+          "key": "process",
+          "label": "How we work",
+          "content": {
+            "eyebrow": "How We Work",
+            "title": "One Partner, Concept to Shelf.",
+            "body": "A single connected process keeps the original idea intact and the timeline short."
+          }
+        },
+        {
+          "key": "integrated",
+          "label": "Why integrated matters",
+          "content": {
+            "title": "Why Integrated Matters.",
+            "body": "When the people who formulate a product also make it, decisions happen faster and quality stays consistent."
+          }
+        },
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {
+            "title": "Put Our Capabilities to Work.",
+            "intro": "Have a product idea, a range to scale or a launch to accelerate? Tell us what you need and our team will recommend the right path."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contract-manufacturing",
+      "title": "Contract Manufacturing",
+      "seo_title": "Contract Manufacturing",
+      "seo_description": "Launch your own beauty and personal-care line with Natural Wunderz: formulation, packaging, manufacturing and fulfillment under one roof.",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "content": {
+            "title": "Your Brand.\nOur Expertise.",
+            "intro": "Launch a beauty or personal-care line with a manufacturer that builds brands of its own. We bring the formulas, packaging, production and fulfillment so you can focus on your customer.",
+            "badge": "Start Your Project"
+          }
+        },
+        {
+          "key": "benefits",
+          "label": "Benefits",
+          "content": {
+            "items": [
+              {
+                "title": "One partner, concept to shelf",
+                "body": "Formula, packaging, production and fulfillment under one roof.",
+                "icon": "/assets/images/3rd-structure.svg",
+                "iconScale": 0.76
+              },
+              {
+                "title": "Formula & fragrance expertise",
+                "body": "A library of proven formulas plus custom development.",
+                "icon": "/assets/images/2nd-bottle.svg",
+                "iconScale": 0.8
+              },
+              {
+                "title": "Fastest to market",
+                "body": "Integrated operations shorten timelines from brief to launch.",
+                "icon": "/assets/images/5th-shield.svg",
+                "iconScale": 0.77
+              },
+              {
+                "title": "Accessible pricing",
+                "body": "Manufacturer-direct costs that leave room for healthy margins.",
+                "icon": "/assets/images/1st-flower.svg",
+                "iconScale": 0.68
+              }
+            ]
+          }
+        },
+        {
+          "key": "process",
+          "label": "The process",
+          "content": {
+            "eyebrow": "The Process",
+            "title": "From Brief to Shelf in Five Steps.",
+            "body": "A clear, collaborative path with one team accountable from the first conversation to replenishment."
+          }
+        },
+        {
+          "key": "capabilities",
+          "label": "Capabilities",
+          "content": {}
+        },
+        {
+          "key": "faq",
+          "label": "Manufacturing FAQ",
+          "content": {
+            "eyebrow": "Good to Know",
+            "title": "Manufacturing FAQ",
+            "items": [
+              {
+                "q": "What are your minimum order quantities for Contract Manufacturing?",
+                "a": "Minimums depend on the product, packaging and whether we use an existing or custom formula. We will recommend options that fit your launch plans during discovery."
+              },
+              {
+                "q": "How long does it take to develop a new product?",
+                "a": "Using an existing formula, products can move from approval to shelf in a matter of weeks. Custom formulation and packaging typically add a few months for development and testing."
+              },
+              {
+                "q": "Which categories do you manufacture?",
+                "a": "We develop across body & bath, hair care, men's grooming, skin care, fragrance mists and lotions & butters, including washes, lotions, oils, shampoos, conditioners and treatments."
+              },
+              {
+                "q": "Where are your products made?",
+                "a": "Natural Wunderz is a Southern California beauty company. We manufacture our products ourselves, which keeps quality and timelines in our hands."
+              },
+              {
+                "q": "Can you handle fulfillment and replenishment?",
+                "a": "Yes. We ship retail-ready product nationwide and offer replenishment programs to keep shelves stocked."
+              }
+            ]
+          }
+        },
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {
+            "title": "Let’s Build Your Line.",
+            "intro": "Share your concept, target customer and price point. Our team will come back with a recommended approach, timelines and next steps."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "resources",
+      "title": "Resources",
+      "seo_title": "Resources",
+      "seo_description": "Guides, category insights and answers to common questions about working with Natural Wunderz.",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "content": {
+            "title": "Insights &\nAnswers.",
+            "intro": "Guides for planning a launch, perspectives on the categories we work in and answers to the questions retailers and partners ask us most."
+          }
+        },
+        {
+          "key": "cards",
+          "label": "Resource cards",
+          "content": {
+            "items": [
+              {
+                "kind": "Guide",
+                "title": "Planning a private-label launch",
+                "body": "What to prepare before your first conversation: target customer, price point, volumes and timing.",
+                "image": "/assets/images/capabilities-formulation.jpg",
+                "href": "/contract-manufacturing",
+                "cta": "Explore Contract Manufacturing"
+              },
+              {
+                "kind": "Category insight",
+                "title": "Why body care keeps growing",
+                "body": "How sensory formulas and fruit-forward fragrances are reshaping everyday body routines.",
+                "image": "/assets/images/category-body-bath.jpg",
+                "href": "/products#body-care",
+                "cta": "See Body Care"
+              },
+              {
+                "kind": "Retail",
+                "title": "Building a range for off-price retail",
+                "body": "Pack sizes, price architecture and shelf presence for value-driven retailers.",
+                "image": "/assets/images/category-hair-care.jpg",
+                "href": "/brands",
+                "cta": "Meet Our Brands"
+              }
+            ]
+          }
+        },
+        {
+          "key": "faq",
+          "label": "FAQ",
+          "content": {
+            "eyebrow": "FAQ",
+            "title": "Questions, Answered.",
+            "help": "Can’t find what you’re looking for? Email us at"
+          }
+        },
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {}
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "seo_title": "Contact",
+      "seo_description": "Get in touch with Natural Wunderz about carrying our brands, our products or Contract Manufacturing.",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "content": {
+            "title": "Let’s Talk About\nWhat’s Next.",
+            "intro": "Interested in carrying our brands, learning more about our products or exploring Contract Manufacturing? We’d love to hear from you."
+          }
+        },
+        {
+          "key": "channels",
+          "label": "Contact cards",
+          "content": {
+            "items": [
+              {
+                "label": "Email Us",
+                "value": "{email}",
+                "href": "mailto:{email}",
+                "icon": "/assets/images/icon-mail.png",
+                "note": "We reply within one business day"
+              },
+              {
+                "label": "Location",
+                "value": "{location}",
+                "href": "",
+                "icon": "/assets/images/icon-pin.svg",
+                "note": "Meetings by appointment"
+              }
+            ],
+            "follow_label": "Follow along",
+            "faq_label": "Read our FAQs",
+            "faq_href": "/resources#faq"
+          }
+        },
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {
+            "title": "Send Us a Message.",
+            "intro": "Share a brief description of what you have in mind, and our team will get back to you."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "terms",
+      "title": "Terms of Use",
+      "seo_title": "Terms of Use",
+      "seo_description": "Please read these terms carefully before using the Natural Wunderz website.",
+      "sections": [
+        {
+          "key": "content",
+          "label": "Page content",
+          "content": {
+            "title": "Terms of Use",
+            "intro": "Please read these terms carefully before using the Natural Wunderz website.",
+            "updated": "November 6, 2026",
+            "questions": "Questions about this page? Contact us at",
+            "sections": [
+              {
+                "heading": "Acceptance of terms",
+                "body": [
+                  "By accessing or using the Natural Wunderz website, you agree to these Terms of Use. If you do not agree, please do not use the site."
+                ]
+              },
+              {
+                "heading": "Use of the site",
+                "body": [
+                  "You may use this site for lawful purposes only. You agree not to interfere with the site’s operation, attempt to gain unauthorized access, or use the site to transmit harmful or unlawful material."
+                ]
+              },
+              {
+                "heading": "Intellectual property",
+                "body": [
+                  "All content on this site, including brand names, logos, product images, text and design, is owned by Natural Wunderz or its licensors and is protected by intellectual-property laws. You may not reproduce or distribute it without our written permission."
+                ]
+              },
+              {
+                "heading": "Product information",
+                "body": [
+                  "We aim to describe our products accurately, but packaging, formulas and availability may change. Always read the product label before use. Product information on this site is not medical advice."
+                ]
+              },
+              {
+                "heading": "Inquiries and communications",
+                "body": [
+                  "Information you send through our contact form is used to respond to your inquiry. Submitting an inquiry does not create a business relationship or obligate either party until a written agreement is in place."
+                ]
+              },
+              {
+                "heading": "Limitation of liability",
+                "body": [
+                  "The site is provided “as is”. To the fullest extent permitted by law, Natural Wunderz is not liable for any indirect or consequential loss arising from your use of the site."
+                ]
+              },
+              {
+                "heading": "Changes to these terms",
+                "body": [
+                  "We may update these terms from time to time. The date at the top of this page shows when they were last revised. Continued use of the site means you accept the updated terms."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "title": "Privacy Policy",
+      "seo_title": "Privacy Policy",
+      "seo_description": "How Natural Wunderz collects, uses and protects the information you share with us.",
+      "sections": [
+        {
+          "key": "content",
+          "label": "Page content",
+          "content": {
+            "title": "Privacy Policy",
+            "intro": "How Natural Wunderz collects, uses and protects the information you share with us.",
+            "updated": "November 6, 2026",
+            "questions": "Questions about this page? Contact us at",
+            "sections": [
+              {
+                "heading": "Information we collect",
+                "body": [
+                  "When you contact us, we collect the details you provide, such as your name, company email, area of interest and message.",
+                  "Like most websites, we may also collect basic technical information such as browser type, device and pages visited, to keep the site running well."
+                ]
+              },
+              {
+                "heading": "How we use it",
+                "body": [
+                  "We use your information to respond to inquiries, share information you have requested, and improve our website and services. We do not sell your personal information."
+                ]
+              },
+              {
+                "heading": "Sharing",
+                "body": [
+                  "We share information only with service providers who help us operate the site and respond to you (for example, our email provider), and when required by law."
+                ]
+              },
+              {
+                "heading": "Retention",
+                "body": [
+                  "We keep inquiry details for as long as needed to respond and maintain a record of our business communications, then delete or anonymize them."
+                ]
+              },
+              {
+                "heading": "Your choices",
+                "body": [
+                  "You can ask us to access, correct or delete the personal information we hold about you. California residents may have additional rights under the CCPA/CPRA. To make a request, contact us using the details below."
+                ]
+              },
+              {
+                "heading": "Security",
+                "body": [
+                  "We use reasonable safeguards to protect your information. No method of transmission over the internet is completely secure, so we cannot guarantee absolute security."
+                ]
+              },
+              {
+                "heading": "Cookies",
+                "body": [
+                  "We use a strictly necessary cookie to remember your cookie choices. Analytics or marketing cookies are only used if you opt in. See our Cookie Policy for details, and use “Cookie Settings” at the bottom of any page to change your choices."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "returns",
+      "title": "Returns",
+      "seo_title": "Returns",
+      "seo_description": "Our approach to returns, product concerns and wholesale order issues.",
+      "sections": [
+        {
+          "key": "content",
+          "label": "Page content",
+          "content": {
+            "title": "Returns",
+            "intro": "Our approach to returns, product concerns and wholesale order issues.",
+            "updated": "November 6, 2026",
+            "questions": "Questions about this page? Contact us at",
+            "sections": [
+              {
+                "heading": "Retail purchases",
+                "body": [
+                  "Natural Wunderz products bought in stores or online are covered by the retailer’s own return policy. Please contact the store or marketplace where you made your purchase."
+                ]
+              },
+              {
+                "heading": "Product concerns",
+                "body": [
+                  "If a product arrives damaged, leaks, or doesn’t perform as expected, we want to know. Contact us with the product name, batch code (printed on the pack) and a photo, and we’ll make it right."
+                ]
+              },
+              {
+                "heading": "Wholesale and private-label orders",
+                "body": [
+                  "Returns, shortages and damages on wholesale or private-label orders are handled under the terms of your purchase agreement. Please report any issues within the timeframe stated in your agreement."
+                ]
+              },
+              {
+                "heading": "Allergic reactions",
+                "body": [
+                  "Always patch test new products. If you experience irritation, stop using the product immediately and consult a healthcare professional, then let us know so we can follow up."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cookies",
+      "title": "Cookie Policy",
+      "seo_title": "Cookie Policy",
+      "seo_description": "How Natural Wunderz uses cookies and similar technologies, and how you can control them.",
+      "sections": [
+        {
+          "key": "content",
+          "label": "Page content",
+          "content": {
+            "title": "Cookie Policy",
+            "intro": "How Natural Wunderz uses cookies and similar technologies, and how you can control them.",
+            "updated": "December 1, 2026",
+            "questions": "Questions about this page? Contact us at",
+            "sections": [
+              {
+                "heading": "What cookies are",
+                "body": [
+                  "Cookies are small text files a website stores in your browser. Similar technologies, such as pixels and local storage, work in a similar way. In this policy we call them all “cookies”."
+                ]
+              },
+              {
+                "heading": "How we group them",
+                "body": [
+                  "Strictly necessary: required for the site to work and to remember your cookie choice. These are always on.",
+                  "Analytics: help us understand how the site is used so we can improve it. Off unless you opt in.",
+                  "Marketing: used by advertising partners to show relevant ads and measure campaigns. Off unless you opt in."
+                ]
+              },
+              {
+                "heading": "Cookies we use today",
+                "body": [
+                  "nw_consent (strictly necessary, first party, 12 months): stores your cookie choices, the version of this policy you agreed to and when you chose.",
+                  "We do not currently use any analytics or marketing cookies. If we add them, they will be listed here and will only be set after you opt in."
+                ]
+              },
+              {
+                "heading": "Third-party content",
+                "body": [
+                  "Our Instagram feed shows images hosted by Instagram (Meta). Loading those images connects your browser to Instagram’s servers, which can see your IP address and browser details, but no Instagram cookies are set through our site. Links to social profiles open those sites, which have their own cookie policies."
+                ]
+              },
+              {
+                "heading": "Your choices",
+                "body": [
+                  "You can accept or reject non-essential cookies when you first visit, and change your mind at any time using “Cookie Settings” at the bottom of every page. You can also block or delete cookies in your browser settings.",
+                  "We honor the Global Privacy Control (GPC) browser signal as a request to opt out of the sale or sharing of personal information, as required by California and other US state privacy laws."
+                ]
+              },
+              {
+                "heading": "Changes to this policy",
+                "body": [
+                  "We will update this page when the cookies we use change. If the change is significant, we will ask for your consent again."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "accessibility",
+      "title": "Accessibility",
+      "seo_title": "Accessibility Statement",
+      "seo_description": "Our commitment to making the Natural Wunderz website usable for everyone.",
+      "sections": [
+        {
+          "key": "content",
+          "label": "Page content",
+          "content": {
+            "title": "Accessibility",
+            "intro": "Our commitment to making the Natural Wunderz website usable for everyone.",
+            "updated": "December 1, 2026",
+            "questions": "Questions about this page? Contact us at",
+            "sections": [
+              {
+                "heading": "Our commitment",
+                "body": [
+                  "Natural Wunderz wants everyone to be able to use our website, including people who rely on assistive technology. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA."
+                ]
+              },
+              {
+                "heading": "What we have done",
+                "body": [
+                  "The site supports keyboard navigation with visible focus, includes a “Skip to main content” link, uses headings and landmarks to describe page structure, provides text alternatives for meaningful images, labels every form field and announces form errors.",
+                  "Animations respect your device’s “reduce motion” setting, and rotating reviews can be paused."
+                ]
+              },
+              {
+                "heading": "Known limitations",
+                "body": [
+                  "Some content comes from third parties, such as our Instagram feed and retailer pages we link to, and we cannot fully control its accessibility. Instagram posts may not include descriptive text for images or captions for videos.",
+                  "We are continuing to review color contrast and other details across the site."
+                ]
+              },
+              {
+                "heading": "Feedback and help",
+                "body": [
+                  "If you have difficulty using any part of this site, or need information in another format, please contact us. We aim to respond within five business days."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "shared",
+      "title": "Shared sections",
+      "seo_title": null,
+      "seo_description": null,
+      "sections": [
+        {
+          "key": "contact",
+          "label": "Contact panel",
+          "content": {
+            "title": "Let’s Talk About What’s Next.",
+            "intro": "Interested in carrying our brands, learning more about our products or exploring Contract Manufacturing? Share a brief description of what you have in mind, and our team will get back to you.",
+            "link_label": "Inquire Now",
+            "link_href": "/contact"
+          }
+        },
+        {
+          "key": "contact_form",
+          "label": "Contact form",
+          "content": {
+            "heading_line_1": "Have a Question",
+            "heading_line_2": "Get In Touch",
+            "required_note": "All fields are required.",
+            "name_label": "Name",
+            "email_label": "Company Email",
+            "interest_label": "Area of Interest",
+            "interest_placeholder": "Choose one",
+            "message_label": "Message",
+            "message_placeholder": "Briefly tell us what you’re looking for.",
+            "submit_label": "submit",
+            "sending_label": "sending…",
+            "success_message": "Thank you! Your message is on its way. Our team will get back to you shortly.",
+            "send_another_label": "Send another message",
+            "interests": [
+              {
+                "value": "brands",
+                "label": "Carrying our brands"
+              },
+              {
+                "value": "products",
+                "label": "Our products"
+              },
+              {
+                "value": "private-label",
+                "label": "Contract Manufacturing"
+              },
+              {
+                "value": "other",
+                "label": "Something else"
+              }
+            ]
+          }
+        },
+        {
+          "key": "why_brands",
+          "label": "Why work with us",
+          "content": {
+            "heading": "Why Work With Us?",
+            "intro": "With decades of manufacturing experience, we bring formulation, packaging and production together to get well-made products onto shelves faster and at price points that work.",
+            "pillars": [
+              {
+                "label": "Quality at the Right Price.",
+                "icon": "/assets/images/1st-flower.svg",
+                "iconScale": 0.68,
+                "x": -647,
+                "y": 173,
+                "rotate": -29.21,
+                "labelWidth": 228,
+                "size": 25
+              },
+              {
+                "label": "Formulation & Packaging",
+                "icon": "/assets/images/2nd-bottle.svg",
+                "iconScale": 0.8,
+                "x": -330,
+                "y": 41,
+                "rotate": -15,
+                "labelWidth": 228,
+                "size": 25
+              },
+              {
+                "label": "Manufacturers Behind the Brands",
+                "icon": "/assets/images/3rd-structure.svg",
+                "iconScale": 0.76,
+                "x": 0,
+                "y": 0,
+                "rotate": 0,
+                "labelWidth": 235,
+                "size": 30
+              },
+              {
+                "label": "Built for the Shelf",
+                "icon": "/assets/images/4th-people.svg",
+                "iconScale": 0.81,
+                "x": 330,
+                "y": 41,
+                "rotate": 15,
+                "labelWidth": 184,
+                "size": 25
+              },
+              {
+                "label": "Speed to Market",
+                "icon": "/assets/images/5th-shield.svg",
+                "iconScale": 0.77,
+                "x": 648,
+                "y": 177,
+                "rotate": 30,
+                "labelWidth": 141,
+                "size": 25
+              }
+            ]
+          }
+        },
+        {
+          "key": "reach",
+          "label": "Retail reach",
+          "content": {
+            "statement": "Natural Wunderz has an established presence in stores across the United States. Today, our products are sold in stores nationwide, and that footprint continues to expand with both existing and new partners.",
+            "stores": 16000,
+            "stores_label": "US Stores",
+            "retailers": [
+              {
+                "name": "HomeGoods",
+                "src": "/assets/images/retailer-homegoods.png",
+                "width": 240.3,
+                "height": 82.8,
+                "offset": 7.2
+              },
+              {
+                "name": "Marshalls",
+                "src": "/assets/images/retailer-marshalls.png",
+                "width": 277.2,
+                "height": 73.2,
+                "offset": 12
+              },
+              {
+                "name": "T.J.Maxx",
+                "src": "/assets/images/retailer-tjmaxx.png",
+                "width": 269.5,
+                "height": 73.2,
+                "offset": 12
+              },
+              {
+                "name": "Bealls",
+                "src": "/assets/images/retailer-bealls.png",
+                "width": 206.3,
+                "height": 73.2,
+                "offset": 12
+              },
+              {
+                "name": "Amazon",
+                "src": "/assets/images/retailer-amazon.png",
+                "width": 293.5,
+                "height": 73.2,
+                "offset": 12
+              },
+              {
+                "name": "Burlington",
+                "src": "/assets/images/retailer-burlington.png",
+                "width": 261.9,
+                "height": 73.2,
+                "offset": 8.6
+              },
+              {
+                "name": "Ross Dress for Less",
+                "src": "/assets/images/retailer-ross.png",
+                "width": 136,
+                "height": 58.4,
+                "offset": 14.8
+              },
+              {
+                "name": "dd's Discounts",
+                "src": "/assets/images/retailer-dds.png",
+                "width": 134.8,
+                "height": 76.8,
+                "offset": 0
+              },
+              {
+                "name": "Dollar Tree",
+                "src": "/assets/images/retailer-dollar-tree-placeholder.svg",
+                "width": 280,
+                "height": 73.5,
+                "offset": 12
+              },
+              {
+                "name": "Walmart.com",
+                "src": "/assets/images/retailer-walmart-com-placeholder.svg",
+                "width": 300,
+                "height": 73.5,
+                "offset": 12
+              }
+            ]
+          }
+        },
+        {
+          "key": "capabilities",
+          "label": "Capabilities",
+          "content": {
+            "heading": "Capabilities Behind the Brands.",
+            "items": [
+              {
+                "title": "Custom formulation & R&D",
+                "body": "We develop distinctive, high-performance formulas through thoughtful research & innovation.",
+                "points": [
+                  "In-house chemists",
+                  "Fragrance development",
+                  "Stability & compatibility testing"
+                ],
+                "image": "/assets/images/category-hair-care.jpg"
+              },
+              {
+                "title": "Brand design & artwork",
+                "body": "From concept to finished product, we create brands with a clear point of view and packaging that stands out on shelf.",
+                "points": [
+                  "Naming & identity",
+                  "Packaging artwork",
+                  "Regulatory copy"
+                ],
+                "image": "/assets/images/capabilities-formulation.jpg"
+              },
+              {
+                "title": "Packaging & sourcing",
+                "body": "Long-standing supplier relationships give us access to quality components and ingredients at competitive costs.",
+                "points": [
+                  "Component sourcing",
+                  "Ingredient procurement",
+                  "Sustainable options"
+                ],
+                "image": "/assets/images/brand-natural-wunderz.jpg"
+              },
+              {
+                "title": "Manufacturing",
+                "body": "With decades of manufacturing experience, we produce the finished product ourselves, keeping quality, costs and timelines in our hands.",
+                "points": [
+                  "Batching & filling",
+                  "Scalable production runs",
+                  "Flexible minimums"
+                ],
+                "image": "/assets/images/category-skin-care.jpg"
+              },
+              {
+                "title": "Quality control",
+                "body": "Quality is built into every stage of production, from incoming ingredients to finished products. Our checks help ensure each product meets industry standards for consistency and performance.",
+                "points": [
+                  "Raw material testing",
+                  "In-process checks",
+                  "Finished-goods release"
+                ],
+                "image": "/assets/images/portfolio-featured.jpg"
+              }
+            ]
+          }
+        },
+        {
+          "key": "process",
+          "label": "Process steps",
+          "content": {
+            "items": [
+              {
+                "title": "Discover",
+                "body": "Share your concept, customer and target price. We map the opportunity and recommend a direction."
+              },
+              {
+                "title": "Formulate",
+                "body": "Our chemists develop or adapt a formula and fragrance, with samples for your approval."
+              },
+              {
+                "title": "Design",
+                "body": "We create packaging and artwork that fit your brand and meet regulatory requirements."
+              },
+              {
+                "title": "Manufacture",
+                "body": "Production runs in our own facility with quality checks at every step."
+              },
+              {
+                "title": "Deliver",
+                "body": "Retail-ready product ships to your warehouse or direct to stores, with replenishment on demand."
+              }
+            ]
+          }
+        },
+        {
+          "key": "stats",
+          "label": "Stats",
+          "content": {
+            "items": [
+              {
+                "value": "30",
+                "suffix": "yrs",
+                "label": "Manufacturing experience"
+              },
+              {
+                "value": "16,000",
+                "suffix": "+",
+                "label": "US retail stores"
+              },
+              {
+                "value": "6",
+                "suffix": "",
+                "label": "Core product categories"
+              },
+              {
+                "value": "6",
+                "suffix": "",
+                "label": "Brands in our portfolio"
+              }
+            ]
+          }
+        },
+        {
+          "key": "faq",
+          "label": "FAQ",
+          "content": {
+            "items": [
+              {
+                "q": "Do you work with retailers who want to carry your brands?",
+                "a": "Yes. Our brands are carried by leading online retailers across the US. Get in touch and our team will share line sheets, pricing and availability."
+              },
+              {
+                "q": "What are your minimum order quantities for Contract Manufacturing?",
+                "a": "Minimums depend on the product, packaging and whether we use an existing or custom formula. We will recommend options that fit your launch plans during discovery."
+              },
+              {
+                "q": "How long does it take to develop a new product?",
+                "a": "Using an existing formula, products can move from approval to shelf in a matter of weeks. Custom formulation and packaging typically add a few months for development and testing."
+              },
+              {
+                "q": "Which categories do you manufacture?",
+                "a": "We develop across body & bath, hair care, men's grooming, skin care, fragrance mists and lotions & butters, including washes, lotions, oils, shampoos, conditioners and treatments."
+              },
+              {
+                "q": "Where are your products made?",
+                "a": "Natural Wunderz is a Southern California beauty company. We manufacture our products ourselves, which keeps quality and timelines in our hands."
+              },
+              {
+                "q": "Can you handle fulfillment and replenishment?",
+                "a": "Yes. We ship retail-ready product nationwide and offer replenishment programs to keep shelves stocked."
+              }
+            ]
+          }
+        },
+        {
+          "key": "testimonials",
+          "label": "Reviews heading",
+          "content": {
+            "heading": "What People Are Saying About Our Products"
+          }
+        },
+        {
+          "key": "instagram",
+          "label": "Instagram",
+          "content": {
+            "heading": "Follow Us On Instagram",
+            "body": "Behind the formulas, the launches and the shelves they land on. Real products, real retail, every week.",
+            "handle": "naturalwunderz",
+            "url": "https://www.instagram.com/naturalwunderz/"
+          }
+        },
+        {
+          "key": "header_menu",
+          "label": "Header menu panel",
+          "content": {
+            "tagline": "Let’s talk about what’s next.",
+            "button_label": "Start a Conversation",
+            "button_href": "/contact"
+          }
+        },
+        {
+          "key": "not_found",
+          "label": "404 page",
+          "content": {
+            "title": "Lost in the Garden.",
+            "intro": "The page you’re looking for has moved or no longer exists.",
+            "home_label": "Back to Home",
+            "contact_label": "Contact Us"
+          }
+        }
+      ]
+    }
+  ],
+  "brands": [
+    {
+      "slug": "natural-wunderz",
+      "name": "Natural Wunderz",
+      "title_lines": [
+        "Natural",
+        "Wunderz"
+      ],
+      "description": "Approachable care for the ingredient-conscious shopper. Natural Wunderz makes everyday beauty feel enjoyable and uncomplicated, with a down-to-earth personality rooted in familiar ingredients and everyday wellbeing.",
+      "description_width": 429,
+      "layers": [
+        {
+          "src": "/assets/images/brand-natural-wunderz.jpg",
+          "left": -2,
+          "top": -37.8,
+          "width": 1165.68,
+          "height": 650.61,
+          "rotate": -0.35
+        }
+      ],
+      "shadow": "0 4px 250px rgba(0,0,0,0.08)",
+      "photo_position": "64% 50%",
+      "has_page": true,
+      "tagline": "Familiar ingredients. Everyday wellbeing.",
+      "intro": "Approachable care for the ingredient-conscious shopper, built around fruit, butters and milks people already know and love.",
+      "story": [
+        "Natural Wunderz began with a simple idea: everyday beauty should feel enjoyable and uncomplicated. Every formula starts from familiar ingredients like guava, papaya, mango and coconut milk, paired with textures that make a daily routine feel like a small treat.",
+        "The result is a collection of washes, lotions and treatments with a down-to-earth personality, priced to be part of every week rather than saved for special occasions."
+      ],
+      "categories": [
+        "Hair Care",
+        "Body Care",
+        "Skin Care"
+      ],
+      "highlights": [
+        {
+          "title": "Fruit-forward formulas",
+          "body": "Guava, papaya, passion fruit and mango paired with shea butter, oat and coconut milks."
+        },
+        {
+          "title": "Sensory first",
+          "body": "Fragrances and textures developed in-house to make daily care feel enjoyable."
+        },
+        {
+          "title": "Everyday pricing",
+          "body": "Thoughtful products that sit comfortably in a weekly shopping basket."
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/portfolio-featured.jpg",
+          "alt": "Guava and coconut milk body lotion on white stone"
+        },
+        {
+          "src": "/assets/images/portfolio-papaya-wash.jpg",
+          "alt": "Papaya and shea butter body wash"
+        },
+        {
+          "src": "/assets/images/portfolio-passion-fruit.jpg",
+          "alt": "Passion fruit exfoliating wash"
+        },
+        {
+          "src": "/assets/images/portfolio-guava-wash.jpg",
+          "alt": "Guava exfoliating wash"
+        },
+        {
+          "src": "/assets/images/portfolio-mango.jpg",
+          "alt": "Mango and oat milk body lotion"
+        },
+        {
+          "src": "/assets/images/portfolio-papaya-lotion.jpg",
+          "alt": "Papaya and shea butter body lotion"
+        }
+      ],
+      "hero_image": "/assets/images/brand-natural-wunderz.jpg"
+    },
+    {
+      "slug": "gentlemen-supply",
+      "name": "Gentlemen Supply",
+      "title_lines": [
+        "Gentlemen",
+        "Supply"
+      ],
+      "description": "Confident care for men who appreciate a straightforward approach to grooming. Gentleman Supply brings a confident, understated character to daily rituals, with an uncomplicated approach to feeling well cared for.",
+      "description_width": 365,
+      "layers": [
+        {
+          "src": "/assets/images/brand-gentlemen-supply.jpg",
+          "left": 213.04,
+          "top": -17,
+          "width": 825,
+          "height": 616
+        },
+        {
+          "src": "/assets/images/brand-gentlemen-supply.jpg",
+          "left": -610.96,
+          "top": -17,
+          "width": 825,
+          "height": 616,
+          "flipX": true
+        }
+      ],
+      "shadow": "0 4px 250px rgba(0,0,0,0.54)",
+      "photo_position": "50% 50%",
+      "has_page": true,
+      "tagline": "Straightforward grooming, quietly confident.",
+      "intro": "Confident care for men who appreciate a straightforward approach to grooming, from beard oils to everyday hair and body essentials.",
+      "story": [
+        "Gentlemen Supply brings an understated character to daily rituals. The range is built around a few products that do their job well, with warm, woody fragrances and clean, practical packaging.",
+        "Every product is developed specifically for men's everyday needs, so the routine stays short and the results stay consistent."
+      ],
+      "categories": [
+        "Hair Care",
+        "Body Care",
+        "Men's Care"
+      ],
+      "highlights": [
+        {
+          "title": "Beard & hair oils",
+          "body": "Lightweight conditioning oils that tame, soften and add a subtle finish."
+        },
+        {
+          "title": "Hair & body essentials",
+          "body": "Washes and conditioners that keep the daily routine simple."
+        },
+        {
+          "title": "Understated design",
+          "body": "Dark, refined packaging that looks at home on any shelf."
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/brand-gentlemen-supply.jpg",
+          "alt": "Gentlemen Supply products on a wooden surface"
+        },
+        {
+          "src": "/assets/images/category-mens-grooming.jpg",
+          "alt": "Gentlemen Supply grooming collection"
+        },
+        {
+          "src": "/assets/images/testimonial-gentleman.png",
+          "alt": "Gentlemen Supply hair and beard oil"
+        }
+      ],
+      "hero_image": "/assets/images/brand-gentlemen-supply.jpg"
+    },
+    {
+      "slug": "juice-day",
+      "name": "Juice Day",
+      "title_lines": [
+        "Juice",
+        "Day"
+      ],
+      "description": "An upbeat take on body care for people drawn to freshness, fun and a little everyday escapism. Juice Day channels a fruit-inspired personality that makes caring for yourself feel lighthearted and full of possibility.",
+      "description_width": 334,
+      "layers": [
+        {
+          "src": "/assets/images/brand-juice-day.png",
+          "left": 0,
+          "top": 0,
+          "width": 1027,
+          "height": 558
+        }
+      ],
+      "shadow": "0 4px 250px rgba(0,0,0,0.54)",
+      "photo_position": "57% 50%",
+      "has_page": true,
+      "tagline": "Fresh, fun and a little everyday escapism.",
+      "intro": "An upbeat take on body care for people drawn to freshness, fun and bright fruit-inspired fragrances.",
+      "story": [
+        "Juice Day channels a fruit-stand personality into body care. Bright colours, juicy fragrances and playful names make caring for yourself feel lighthearted and full of possibility.",
+        "The collection focuses on body washes, scrubs and lotions that turn an ordinary shower into a small moment of escape."
+      ],
+      "categories": [
+        "Body Care",
+        "Skin Care"
+      ],
+      "highlights": [
+        {
+          "title": "Juicy fragrances",
+          "body": "Fruit-inspired scents developed to feel bright, fresh and fun."
+        },
+        {
+          "title": "Colourful by design",
+          "body": "Packaging made to stand out and bring energy to the shelf."
+        },
+        {
+          "title": "Shower-to-skin routine",
+          "body": "Washes, scrubs and lotions that layer together."
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/brand-juice-day.png",
+          "alt": "Juice Day body care collection"
+        },
+        {
+          "src": "/assets/images/category-body-bath.jpg",
+          "alt": "Body and bath products"
+        },
+        {
+          "src": "/assets/images/category-skin-care.jpg",
+          "alt": "Skin care products"
+        }
+      ],
+      "hero_image": "/assets/images/brand-juice-day.png"
+    },
+    {
+      "slug": "suzu",
+      "name": "Suzu",
+      "title_lines": [
+        "Suzu"
+      ],
+      "description": "Refined, sensory body care inspired by Japanese aesthetics. Suzu blends illuminating dry oils, silkening washes and airy fragrance mists with delicate fruit botanicals and warm gourmand notes.",
+      "description_width": 380,
+      "layers": [
+        {
+          "src": "/assets/images/brand-suzu.png",
+          "left": 0,
+          "top": 0,
+          "width": 1023,
+          "height": 558
+        }
+      ],
+      "shadow": "0 4px 250px rgba(0,0,0,0.54)",
+      "photo_position": "45% 50%",
+      "has_page": true,
+      "tagline": "Japanese-inspired elegance. Radiant, sensory body care.",
+      "intro": "Luminous body washes, silkening body oils, and fine fragrance mists inspired by Japanese aesthetics, blending delicate fruit botanicals with warm gourmand notes.",
+      "story": [
+        "Suzu was created around the idea that daily body care can be an artful, grounding ritual. Drawing inspiration from Japanese bathing culture and minimalist aesthetics, each formulation is designed to engage the senses through delicate fruit essences, petal-soft hydration, and comforting base notes.",
+        "From nourishing body oils that impart an instant golden glow to refreshing exfoliating washes and lingering fragrance mists, Suzu transforms everyday skincare into a luxurious, elevated experience."
+      ],
+      "categories": [
+        "Body Care",
+        "Skin Care"
+      ],
+      "highlights": [
+        {
+          "title": "Luminous dry body oils",
+          "body": "Fast-absorbing, non-greasy botanical oils that deliver deep hydration and a silky, sunlit sheen."
+        },
+        {
+          "title": "Fine fragrance layering",
+          "body": "Airy fragrance mists designed to layer seamlessly over washes and oils for an all-day sensory trail."
+        },
+        {
+          "title": "Silkening body cleansers",
+          "body": "Gentle, hydrating cleansers infused with tropical fruit extracts and skin-softening botanicals."
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/brands/suzu/body care - guava with passion fruit/Presentation.png",
+          "alt": "Suzu Guava & Passion Fruit complete body care lineup"
+        },
+        {
+          "src": "/assets/images/brands/suzu/body care - strawberry with vanilla/Lineup.png",
+          "alt": "Suzu Strawberry & Vanilla trio: wash, body oil and mist"
+        },
+        {
+          "src": "/assets/images/brands/suzu/body care - guava with passion fruit/Lineup.png",
+          "alt": "Suzu Guava & Passion Fruit trio: wash, body oil and mist"
+        },
+        {
+          "src": "/assets/images/brands/suzu/body care - strawberry with vanilla/Oil.png",
+          "alt": "Suzu Strawberry & Vanilla nourishing body oil"
+        },
+        {
+          "src": "/assets/images/brands/suzu/body care - guava with passion fruit/Wash.png",
+          "alt": "Suzu Guava & Passion Fruit refreshing body wash"
+        },
+        {
+          "src": "/assets/images/brands/suzu/body care - strawberry with vanilla/Mist.png",
+          "alt": "Suzu Strawberry & Vanilla body fragrance mist"
+        }
+      ],
+      "hero_image": "/assets/images/brands/suzu/body care - strawberry with vanilla/Presentation.png"
+    }
+  ],
+  "categories": [
+    {
+      "slug": "hair-care",
+      "title": "Hair Care",
+      "description": "Shampoos, conditioners and treatments that bring a clear point of view to everyday hair-care routines.",
+      "description_width": 266,
+      "image": "/assets/images/hair-care.jpeg",
+      "crop": {
+        "left": "0",
+        "top": "0",
+        "width": "100%",
+        "height": "100%"
+      },
+      "product_types": [
+        "Shampoos",
+        "Conditioners",
+        "Treatments",
+        "Styling creams"
+      ],
+      "spotlight": {
+        "title": "Botanical Hair Care",
+        "subtitle": "Rosemary Scalp Care, Keratin Anti-Frizz & Castor Curl Restore",
+        "description": "Three targeted lines addressing everyday hair concerns: scalp stimulation with rosemary & biotin, humidity defense with keratin protein, and moisture definition with pure black castor oil.",
+        "brand": "Natural Wunderz",
+        "brandSlug": "natural-wunderz",
+        "presentationImage": "/assets/images/brands/natural wunderz/hair care/Rosemary Scalp Care - Line/Rosemary -Presentation.png",
+        "keyBenefits": [
+          "Biotin-infused scalp solutions",
+          "Anti-humidity keratin smoothing",
+          "Curl elasticity & retention",
+          "Clean rinses without buildup"
+        ]
+      }
+    },
+    {
+      "slug": "body-care",
+      "title": "Body Care",
+      "description": "Body washes, lotions, butters, oils and fragrance mists designed to make daily body care feel more personal.",
+      "description_width": 271,
+      "image": "/assets/images/body-care.jpg",
+      "crop": {
+        "left": "0%",
+        "top": "0%",
+        "width": "100%",
+        "height": "100%"
+      },
+      "product_types": [
+        "Body washes",
+        "Lotions & butters",
+        "Body oils",
+        "Fragrance mists"
+      ],
+      "spotlight": {
+        "title": "Nourishing Body Care",
+        "subtitle": "Washes, Lotions, Butters & Fragrance Mists",
+        "description": "Formulated with botanical oils, pure plant extracts, and gentle fruit enzymes. Available in 32 fl oz value sizes and everyday travel formats, free of sulfates and parabens.",
+        "brand": "Natural Wunderz",
+        "brandSlug": "natural-wunderz",
+        "presentationImage": "/assets/images/brands/natural wunderz/body care/Exfoliating Wash/Presentation - EB.png",
+        "keyBenefits": [
+          "Gentle botanical scrub particles",
+          "Sulfate & paraben-free formulas",
+          "Rich hydrating lathers",
+          "Signature long-lasting scents"
+        ]
+      }
+    },
+    {
+      "slug": "skin-care",
+      "title": "Skin Care",
+      "description": "Focused skin-care products built around thoughtful ingredients and easy-to-understand routines.",
+      "description_width": 261,
+      "image": "/assets/images/skin-care.jpg",
+      "crop": {
+        "left": "0%",
+        "top": "0%",
+        "width": "100%",
+        "height": "100%"
+      },
+      "product_types": [
+        "Cleansers",
+        "Moisturizers",
+        "Serums",
+        "Targeted treatments"
+      ],
+      "spotlight": {
+        "title": "Skin & Scalp Treatments",
+        "subtitle": "Illuminating Body Oils & Active Serums",
+        "description": "Focused treatments including Suzu's luminous body oils and Natural Wunderz concentrated rosemary scalp drops, delivering active botanical nutrients where skin needs them most.",
+        "brand": "Suzu & Natural Wunderz",
+        "brandSlug": "suzu",
+        "presentationImage": "/assets/images/brands/suzu/body care - strawberry with vanilla/Presentation.png",
+        "keyBenefits": [
+          "Illuminating dry body oils",
+          "Concentrated biotin & botanical drops",
+          "Rapid absorption with zero grease",
+          "Antioxidant-rich protection"
+        ]
+      }
+    },
+    {
+      "slug": "mens-care",
+      "title": "Men's Care",
+      "description": "Hair and body essentials presented through brands created specifically for men’s everyday needs.",
+      "description_width": 261,
+      "image": "/assets/images/men-care.jpg",
+      "crop": {
+        "left": "0%",
+        "top": "0%",
+        "width": "100%",
+        "height": "100%"
+      },
+      "product_types": [
+        "Beard oils",
+        "Hair & body washes",
+        "Conditioners",
+        "Grooming essentials"
+      ],
+      "spotlight": {
+        "title": "All-in-One Men's Care",
+        "subtitle": "5-in-1 Head-to-Toe Power Washes",
+        "description": "Streamlined personal care built for men: cleanses hair, face, beard, and body while neutralizing odors. Packed with minerals, sea salt, cedar, and fresh citrus notes.",
+        "brand": "Natural Wunderz Men",
+        "brandSlug": "natural-wunderz",
+        "presentationImage": "/assets/images/brands/natural wunderz/Mens/Presentation.png",
+        "keyBenefits": [
+          "Face, body, hair & beard wash",
+          "Odor-neutralizing freshness",
+          "Clean rinse with zero dryness",
+          "Bold, woodsy & citrus fragrances"
+        ]
+      }
+    },
+    {
+      "slug": "pet-care",
+      "title": "Pet Care",
+      "description": "Gentle, thoughtfully formulated care for the four-legged members of the family, coming soon.",
+      "description_width": 266,
+      "image": "/assets/images/pet-care.jpg",
+      "crop": {
+        "left": "0%",
+        "top": "0%",
+        "width": "100%",
+        "height": "100%"
+      },
+      "product_types": [
+        "Shampoos",
+        "Conditioners",
+        "Coat sprays",
+        "Paw care"
+      ],
+      "spotlight": null
+    },
+    {
+      "slug": "baby-care",
+      "title": "Baby Care",
+      "description": "Mild, caring essentials made with familiar ingredients for little ones' everyday routines, coming soon.",
+      "description_width": 266,
+      "image": "/assets/images/baby-care.jpg",
+      "crop": {
+        "left": "0%",
+        "top": "0%",
+        "width": "100%",
+        "height": "100%"
+      },
+      "product_types": [
+        "Gentle washes",
+        "Lotions",
+        "Shampoos",
+        "Diaper care"
+      ],
+      "spotlight": null
+    }
+  ],
+  "products": [
+    {
+      "code": "nw-eb-guava",
+      "name": "Guava Exfoliating Body Wash",
+      "summary": "Gently exfoliating body wash with tropical guava that buffs, cleanses and leaves skin feeling hydrated.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "body-care",
+      "sub_category": "Exfoliating Wash",
+      "scent": "Tropical Guava & Fruit Extracts",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Sulfate & Paraben Free",
+        "Gentle Exfoliation",
+        "Daily Hydration"
+      ],
+      "image": "/assets/images/brands/natural wunderz/body care/Exfoliating Wash/Guava - EB.png",
+      "featured": true
+    },
+    {
+      "code": "nw-eb-mango",
+      "name": "Mango & Honey Exfoliating Body Wash",
+      "summary": "Ripe mango and pure honey polish away dullness for brighter, softer, deeply cleansed skin every day.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "body-care",
+      "sub_category": "Exfoliating Wash",
+      "scent": "Ripe Mango & Pure Honey",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Radiance Boosting",
+        "Sulfate Free",
+        "Deep Cleansing"
+      ],
+      "image": "/assets/images/brands/natural wunderz/body care/Exfoliating Wash/Mango & honey - EB.png",
+      "featured": false
+    },
+    {
+      "code": "nw-eb-passion",
+      "name": "Passion Fruit Exfoliating Body Wash",
+      "summary": "A refreshing passion fruit scrub wash that smooths rough skin with a bright, juicy botanical scent.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "body-care",
+      "sub_category": "Exfoliating Wash",
+      "scent": "Passion Fruit & Botanical Nectar",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Skin Smoothing",
+        "Refreshing Scent",
+        "Paraben Free"
+      ],
+      "image": "/assets/images/brands/natural wunderz/body care/Exfoliating Wash/Passion fruit - EB.png",
+      "featured": false
+    },
+    {
+      "code": "nw-bw-guava",
+      "name": "Guava + Coconut Milk Cream Body Wash",
+      "summary": "Pink guava and creamy coconut milk whip into a rich lather that leaves skin silky soft.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "body-care",
+      "sub_category": "Cream Body Wash",
+      "scent": "Pink Guava & Creamy Coconut",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Ultra-Rich Lather",
+        "Hydrating Cream Formula",
+        "Silky Skin Feel"
+      ],
+      "image": "/assets/images/brands/natural wunderz/body care/Cream Body Wash/Guava + Coconut Milk - Cream BW.png",
+      "featured": true
+    },
+    {
+      "code": "nw-bw-mango",
+      "name": "Mango + Oat Milk Cream Body Wash",
+      "summary": "A gentle cream body wash with mango and soothing oat milk, kind to sensitive skin.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "body-care",
+      "sub_category": "Cream Body Wash",
+      "scent": "Juicy Mango & Soothing Oat",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Sensitive Skin Friendly",
+        "Oat Nourishment",
+        "Gentle Moisture"
+      ],
+      "image": "/assets/images/brands/natural wunderz/body care/Cream Body Wash/Mango + Oat Milk - Cream BW.png",
+      "featured": false
+    },
+    {
+      "code": "nw-bw-papaya",
+      "name": "Papaya + Shea Butter Cream Body Wash",
+      "summary": "Papaya and raw shea butter cleanse while sealing in moisture for a velvety, nourished feel.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "body-care",
+      "sub_category": "Cream Body Wash",
+      "scent": "Papaya & Raw Shea Butter",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Deep Moisture Seal",
+        "Vitamin-Enriched",
+        "Velvety Texture"
+      ],
+      "image": "/assets/images/brands/natural wunderz/body care/Cream Body Wash/Papaya + Shea Butter - Cream BW.png",
+      "featured": false
+    },
+    {
+      "code": "jd-bw-pink-guava",
+      "name": "Pink Guava & Passion Fruit Wash",
+      "summary": "A juicy pink guava and passion fruit wash that rinses clean and leaves skin refreshed.",
+      "brand": "Juice Day",
+      "brand_slug": "juice-day",
+      "category_slug": "body-care",
+      "sub_category": "Hydrating Body Wash",
+      "scent": "Pink Guava & Passion Blossom",
+      "size": "16 fl oz",
+      "highlights": [
+        "Fruit Enzyme Freshness",
+        "Invigorating Scent",
+        "Clean Rinse"
+      ],
+      "image": "/assets/images/brands/juiceday/body care - pink guava & passion fruit/Wash.png",
+      "featured": false
+    },
+    {
+      "code": "jd-bw-mango",
+      "name": "Mango Nectar & Golden Amber Wash",
+      "summary": "Mango nectar and warm golden amber foam into a rich lather with all-day tropical freshness.",
+      "brand": "Juice Day",
+      "brand_slug": "juice-day",
+      "category_slug": "body-care",
+      "sub_category": "Hydrating Body Wash",
+      "scent": "Mango Nectar & Warm Amber",
+      "size": "16 fl oz",
+      "highlights": [
+        "Rich Foaming Action",
+        "Warm Tropical Notes",
+        "All-Day Freshness"
+      ],
+      "image": "/assets/images/brands/juiceday/body care - mango nectar & golden amber/Wash.png",
+      "featured": false
+    },
+    {
+      "code": "jd-bw-coconut",
+      "name": "Coconut Milk & Vanilla Wash",
+      "summary": "Sweet coconut milk and vanilla make a comforting, hydrating wash for calm everyday shower moments.",
+      "brand": "Juice Day",
+      "brand_slug": "juice-day",
+      "category_slug": "body-care",
+      "sub_category": "Hydrating Body Wash",
+      "scent": "Sweet Coconut Milk & Vanilla",
+      "size": "16 fl oz",
+      "highlights": [
+        "Soothing Hydration",
+        "Comforting Fragrance",
+        "Paraben Free"
+      ],
+      "image": "/assets/images/brands/juiceday/body care - coconut milk & vanilla/Wash.png",
+      "featured": false
+    },
+    {
+      "code": "suzu-bw-strawberry",
+      "name": "Strawberry & Vanilla Silkening Wash",
+      "summary": "A silkening body wash with wild strawberry and gourmand vanilla for a soft, luminous glow.",
+      "brand": "Suzu",
+      "brand_slug": "suzu",
+      "category_slug": "body-care",
+      "sub_category": "Silkening Body Wash",
+      "scent": "Wild Strawberry & Gourmand Vanilla",
+      "size": "16 fl oz",
+      "highlights": [
+        "Luminous Skin Glow",
+        "Gentle Cleanser",
+        "Silky Touch"
+      ],
+      "image": "/assets/images/brands/suzu/body care - strawberry with vanilla/Wash.png",
+      "featured": false
+    },
+    {
+      "code": "suzu-bw-guava",
+      "name": "Guava & Passion Fruit Silkening Wash",
+      "summary": "Sunlit guava and passion blossom gently cleanse, leaving skin softened, glowing and lightly scented.",
+      "brand": "Suzu",
+      "brand_slug": "suzu",
+      "category_slug": "body-care",
+      "sub_category": "Silkening Body Wash",
+      "scent": "Sunlit Guava & Passion Blossom",
+      "size": "16 fl oz",
+      "highlights": [
+        "Antioxidant Rich",
+        "Skin Softening",
+        "Tropical Elevation"
+      ],
+      "image": "/assets/images/brands/suzu/body care - guava with passion fruit/Wash.png",
+      "featured": false
+    },
+    {
+      "code": "nw-hair-rosemary-shampoo",
+      "name": "Rosemary Scalp Care Stimulating Shampoo",
+      "summary": "An invigorating rosemary and spearmint shampoo that clarifies the scalp and helps strengthen hair from root.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "hair-care",
+      "sub_category": "Stimulating Shampoo",
+      "scent": "Fresh Rosemary & Spearmint",
+      "size": "16 fl oz (473 ml)",
+      "highlights": [
+        "Scalp Invigorating",
+        "Strengthens Follicles",
+        "Clarifying Cleanse"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Rosemary Scalp Care - Line/Rosemary - Shampoo.png",
+      "featured": true
+    },
+    {
+      "code": "nw-hair-rosemary-cond",
+      "name": "Rosemary Scalp Care Strengthening Conditioner",
+      "summary": "A weightless rosemary conditioner that detangles easily and helps defend strands against everyday breakage.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "hair-care",
+      "sub_category": "Strengthening Conditioner",
+      "scent": "Fresh Rosemary & Spearmint",
+      "size": "16 fl oz (473 ml)",
+      "highlights": [
+        "Weightless Moisture",
+        "Detangles Easily",
+        "Breakage Defense"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Rosemary Scalp Care - Line/Rosemary - Conditioner.png",
+      "featured": false
+    },
+    {
+      "code": "nw-hair-rosemary-serum",
+      "name": "Rosemary Scalp & Hair Serum",
+      "summary": "Biotin-infused rosemary and peppermint drops that target the scalp to support fuller-looking, healthier hair.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "hair-care",
+      "sub_category": "Targeted Scalp Drops",
+      "scent": "Rosemary & Peppermint Essential Oils",
+      "size": "2 fl oz (59 ml)",
+      "highlights": [
+        "Biotin Infused",
+        "Targeted Dropper",
+        "Promotes Fullness"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Rosemary Scalp Care - Line/Rosemary - Serum.png",
+      "featured": true
+    },
+    {
+      "code": "nw-hair-keratin-shampoo",
+      "name": "Keratin Anti-Frizz Smoothing Shampoo",
+      "summary": "A keratin smoothing shampoo with silk bloom and white tea that shields hair from frizzy humidity.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "hair-care",
+      "sub_category": "Smoothing Shampoo",
+      "scent": "Silk Bloom & White Tea",
+      "size": "16 fl oz (473 ml)",
+      "highlights": [
+        "Anti-Humidity Shield",
+        "Keratin Protein",
+        "Sleek Gloss Finish"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Keratin Anti-Frizz - Line/Keratin - Shampoo.png",
+      "featured": false
+    },
+    {
+      "code": "nw-hair-keratin-cond",
+      "name": "Keratin Anti-Frizz Smoothing Conditioner",
+      "summary": "Keratin protein seals the cuticle to control frizz and leave hair touchably soft and sleek.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "hair-care",
+      "sub_category": "Smoothing Conditioner",
+      "scent": "Silk Bloom & White Tea",
+      "size": "16 fl oz (473 ml)",
+      "highlights": [
+        "Frizz Control",
+        "Cuticle Sealing",
+        "Touchably Soft"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Keratin Anti-Frizz - Line/Keratin - Conditoner.png",
+      "featured": false
+    },
+    {
+      "code": "nw-hair-keratin-treatment",
+      "name": "Keratin Leave-In Smoothing Treatment",
+      "summary": "A leave-in keratin treatment that protects against heat, shields split ends and adds instant manageability.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "hair-care",
+      "sub_category": "Leave-In Treatment",
+      "scent": "Silk Bloom & White Tea",
+      "size": "8 fl oz (236 ml)",
+      "highlights": [
+        "Thermal Protection",
+        "Split End Shield",
+        "Instant Manageability"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Keratin Anti-Frizz - Line/Keratin - Leave-in Treatment.png",
+      "featured": false
+    },
+    {
+      "code": "nw-hair-castor-shampoo",
+      "name": "Castor Curl Restore Hydrating Shampoo",
+      "summary": "A non-stripping black castor oil shampoo that cleanses curls while locking in essential moisture.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "hair-care",
+      "sub_category": "Curl Hydrating Shampoo",
+      "scent": "Warm Amber & Roasted Castor Nut",
+      "size": "16 fl oz (473 ml)",
+      "highlights": [
+        "Non-Stripping Curl Wash",
+        "Black Castor Oil",
+        "Moisture Retention"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Castor Curl Restore - Line/Castor - Shampoo.png",
+      "featured": false
+    },
+    {
+      "code": "nw-hair-castor-cond",
+      "name": "Castor Curl Restore Defining Conditioner",
+      "summary": "A rich castor oil conditioner with easy slip that detangles, moisturizes and boosts curl elasticity.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "hair-care",
+      "sub_category": "Curl Defining Conditioner",
+      "scent": "Warm Amber & Roasted Castor Nut",
+      "size": "16 fl oz (473 ml)",
+      "highlights": [
+        "Slip & Easy Detangle",
+        "Intense Moisture",
+        "Elasticity Boost"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Castor Curl Restore - Line/Castor - Conditioner.png",
+      "featured": false
+    },
+    {
+      "code": "nw-hair-castor-cream",
+      "name": "Castor Curl Defining Styling Cream",
+      "summary": "A castor oil styling cream for soft, flexible hold and bouncy, defined curls without flaking.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "hair-care",
+      "sub_category": "Styling Curl Cream",
+      "scent": "Warm Amber & Roasted Castor Nut",
+      "size": "8.5 fl oz (250 ml)",
+      "highlights": [
+        "Soft Flexible Hold",
+        "Zero Flaking",
+        "Frizz-Free Bounce"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Castor Curl Restore - Line/Castor - Curl Defining Cream.png",
+      "featured": false
+    },
+    {
+      "code": "nw-men-citrus",
+      "name": "5-in-1 All Day Wash - Cedar & Fresh Citrus",
+      "summary": "One wash for body, face, hair and beard, with crisp cedar and fresh citrus.",
+      "brand": "Natural Wunderz Men",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "mens-care",
+      "sub_category": "5-in-1 Power Wash",
+      "scent": "Cedar Wood & Crisp Citrus",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Body • Face • Hair • Beard • Deodorize",
+        "Fast Clean Rinse",
+        "Invigorating Clean"
+      ],
+      "image": "/assets/images/brands/natural wunderz/Mens/5-in All Day Wash - Cedar & Fresh Citrus.png",
+      "featured": true
+    },
+    {
+      "code": "nw-men-sage",
+      "name": "5-in-1 Head to Toe Wash - Bergamot & Sage",
+      "summary": "A pH-balanced head-to-toe wash with bergamot and mountain sage that handles the full routine.",
+      "brand": "Natural Wunderz Men",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "mens-care",
+      "sub_category": "5-in-1 Power Wash",
+      "scent": "Bergamot & Herbal Mountain Sage",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Full Routine in One",
+        "pH Balanced",
+        "Fresh Herbal Notes"
+      ],
+      "image": "/assets/images/brands/natural wunderz/Mens/5-in-1 Head to Toe Wash - Bergamot & Sage.png",
+      "featured": false
+    },
+    {
+      "code": "nw-men-sea-salt",
+      "name": "5-in-1 Power Wash - Sea Salt & Cedar",
+      "summary": "Mineral-powered sea salt and cedar wash that cleans deep and defends against sweat and odor.",
+      "brand": "Natural Wunderz Men",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "mens-care",
+      "sub_category": "5-in-1 Power Wash",
+      "scent": "Atlantic Sea Salt & Deep Cedar",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Mineral-Powered Clean",
+        "Sweat & Odor Defense",
+        "Moisture Balanced"
+      ],
+      "image": "/assets/images/brands/natural wunderz/Mens/5-in-1 Power Wash - Sea Salt & Cedar.png",
+      "featured": false
+    },
+    {
+      "code": "nw-men-sandalwood",
+      "name": "5-in-1 Total Wash - Amber & Sandalwood",
+      "summary": "A rich amber and sandalwood 5-in-1 wash that hydrates skin and softens the beard.",
+      "brand": "Natural Wunderz Men",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "mens-care",
+      "sub_category": "5-in-1 Power Wash",
+      "scent": "Smoky Amber & Sandalwood",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Rich Woody Fragrance",
+        "Deeply Hydrating",
+        "Beard Softener"
+      ],
+      "image": "/assets/images/brands/natural wunderz/Mens/5-in-1 Total Wash - Amber & Sandalwood.png",
+      "featured": false
+    },
+    {
+      "code": "nw-lt-mango",
+      "name": "Mango + Oat Milk Daily Body Lotion",
+      "summary": "A non-greasy mango and oat milk lotion that locks in moisture for 24 comfortable hours.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "body-care",
+      "sub_category": "Daily Hydrating Lotion",
+      "scent": "Juicy Mango & Soothing Oat",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "24-Hour Moisture Lock",
+        "Non-Greasy Feel",
+        "Oat Extract"
+      ],
+      "image": "/assets/images/brands/natural wunderz/body care/Body Lotion/Mango + Oat Milk - LT.png",
+      "featured": true
+    },
+    {
+      "code": "nw-lt-guava",
+      "name": "Guava + Coconut Milk Nourishing Body Lotion",
+      "summary": "Guava and coconut milk lotion that absorbs fast and supports a soft, healthy skin barrier.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "body-care",
+      "sub_category": "Daily Hydrating Lotion",
+      "scent": "Tropical Guava & Coconut Milk",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Skin Barrier Support",
+        "Deep Moisture",
+        "Fast Absorbing"
+      ],
+      "image": "/assets/images/brands/natural wunderz/body care/Body Lotion/Guava + Coconut Milk - LT.png",
+      "featured": false
+    },
+    {
+      "code": "nw-lt-papaya",
+      "name": "Papaya + Shea Butter Rich Body Lotion",
+      "summary": "A rich papaya and shea butter lotion with vitamin E for intensive relief from dry skin.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "body-care",
+      "sub_category": "Nourishing Body Lotion",
+      "scent": "Sun-Ripened Papaya & Raw Shea",
+      "size": "32 fl oz (946 ml)",
+      "highlights": [
+        "Intensive Dry Skin Relief",
+        "Vitamin E Rich",
+        "Velvety Finish"
+      ],
+      "image": "/assets/images/brands/natural wunderz/body care/Body Lotion/Papaya + Shea Butter - LT.png",
+      "featured": false
+    },
+    {
+      "code": "jd-bt-pink-guava",
+      "name": "Pink Guava & Passion Fruit Whipped Butter",
+      "summary": "An air-whipped pink guava and passion fruit butter that melts into skin with lasting scent.",
+      "brand": "Juice Day",
+      "brand_slug": "juice-day",
+      "category_slug": "body-care",
+      "sub_category": "Whipped Body Butter",
+      "scent": "Pink Guava & Passion Fruit",
+      "size": "8 oz (227g)",
+      "highlights": [
+        "Air-Whipped Decadence",
+        "Melts into Skin",
+        "All-Day Scent"
+      ],
+      "image": "/assets/images/brands/juiceday/body care - pink guava & passion fruit/Butter.png",
+      "featured": true
+    },
+    {
+      "code": "jd-bt-mango",
+      "name": "Mango Nectar & Golden Amber Whipped Butter",
+      "summary": "Ultra-rich whipped butter with mango nectar and warm amber to deeply replenish thirsty summer skin.",
+      "brand": "Juice Day",
+      "brand_slug": "juice-day",
+      "category_slug": "body-care",
+      "sub_category": "Whipped Body Butter",
+      "scent": "Mango Nectar & Warm Amber",
+      "size": "8 oz (227g)",
+      "highlights": [
+        "Ultra-Rich Hydration",
+        "Warm Summer Scent",
+        "Deep Skin Replenishment"
+      ],
+      "image": "/assets/images/brands/juiceday/body care - mango nectar & golden amber/Butter.png",
+      "featured": false
+    },
+    {
+      "code": "jd-bt-coconut",
+      "name": "Coconut Milk & Vanilla Whipped Butter",
+      "summary": "A velvety coconut milk and Madagascar vanilla butter with a rich, comforting cream texture.",
+      "brand": "Juice Day",
+      "brand_slug": "juice-day",
+      "category_slug": "body-care",
+      "sub_category": "Whipped Body Butter",
+      "scent": "Coconut Milk & Madagascar Vanilla",
+      "size": "8 oz (227g)",
+      "highlights": [
+        "Rich Cream Texture",
+        "Velvety Softness",
+        "Comforting Aroma"
+      ],
+      "image": "/assets/images/brands/juiceday/body care - coconut milk & vanilla/Butter.png",
+      "featured": false
+    },
+    {
+      "code": "jd-mist-pink-guava",
+      "name": "Pink Guava & Passion Fruit Fine Mist",
+      "summary": "A light, layerable fragrance mist of pink guava and passion fruit with long-lasting fruity notes.",
+      "brand": "Juice Day",
+      "brand_slug": "juice-day",
+      "category_slug": "body-care",
+      "sub_category": "Fine Fragrance Mist",
+      "scent": "Pink Guava & Tropical Passion",
+      "size": "8 fl oz (236 ml)",
+      "highlights": [
+        "Light & Layerable",
+        "Long-Lasting Fruit Notes",
+        "Skin-Safe Formula"
+      ],
+      "image": "/assets/images/brands/juiceday/body care - pink guava & passion fruit/Mist.png",
+      "featured": true
+    },
+    {
+      "code": "jd-mist-mango",
+      "name": "Mango Nectar & Golden Amber Fine Mist",
+      "summary": "Golden mango and warm amber in a refreshing multi-use mist for body and hair.",
+      "brand": "Juice Day",
+      "brand_slug": "juice-day",
+      "category_slug": "body-care",
+      "sub_category": "Fine Fragrance Mist",
+      "scent": "Golden Mango & Warm Amber",
+      "size": "8 fl oz (236 ml)",
+      "highlights": [
+        "Warm Sunny Notes",
+        "Multi-Use Body & Hair",
+        "Refreshing Spritz"
+      ],
+      "image": "/assets/images/brands/juiceday/body care - mango nectar & golden amber/Mist.png",
+      "featured": false
+    },
+    {
+      "code": "jd-mist-coconut",
+      "name": "Coconut Milk & Vanilla Fine Mist",
+      "summary": "A sweet gourmand mist of coconut and warm vanilla that lifts the mood with every spritz.",
+      "brand": "Juice Day",
+      "brand_slug": "juice-day",
+      "category_slug": "body-care",
+      "sub_category": "Fine Fragrance Mist",
+      "scent": "Sweet Coconut & Warm Vanilla",
+      "size": "8 fl oz (236 ml)",
+      "highlights": [
+        "Sweet Gourmand Aroma",
+        "Gentle Alcohol Free Note",
+        "Mood Elevating"
+      ],
+      "image": "/assets/images/brands/juiceday/body care - coconut milk & vanilla/Mist.png",
+      "featured": false
+    },
+    {
+      "code": "suzu-mist-strawberry",
+      "name": "Strawberry & Vanilla Fine Fragrance Mist",
+      "summary": "A Japanese-inspired fragrance mist of wild strawberry and velvety vanilla with a fine, airy spray.",
+      "brand": "Suzu",
+      "brand_slug": "suzu",
+      "category_slug": "body-care",
+      "sub_category": "Fine Fragrance Mist",
+      "scent": "Wild Strawberry & Velvety Vanilla",
+      "size": "8 fl oz (236 ml)",
+      "highlights": [
+        "Japanese Inspired Elegance",
+        "Fine Atomizer Spray",
+        "All-Day Freshness"
+      ],
+      "image": "/assets/images/brands/suzu/body care - strawberry with vanilla/Mist.png",
+      "featured": false
+    },
+    {
+      "code": "suzu-mist-guava",
+      "name": "Guava & Passion Fruit Fine Fragrance Mist",
+      "summary": "Sparkling guava and passion bloom in an uplifting hair and body mist with a delicate scent.",
+      "brand": "Suzu",
+      "brand_slug": "suzu",
+      "category_slug": "body-care",
+      "sub_category": "Fine Fragrance Mist",
+      "scent": "Sparkling Guava & Passion Bloom",
+      "size": "8 fl oz (236 ml)",
+      "highlights": [
+        "Uplifting Tropical Notes",
+        "Hair & Body Mist",
+        "Delicate Scent Throw"
+      ],
+      "image": "/assets/images/brands/suzu/body care - guava with passion fruit/Mist.png",
+      "featured": false
+    },
+    {
+      "code": "suzu-oil-strawberry",
+      "name": "Strawberry & Vanilla Illuminating Body Oil",
+      "summary": "A fast-absorbing dry body oil with camellia and jojoba that leaves a luminous golden glow.",
+      "brand": "Suzu",
+      "brand_slug": "suzu",
+      "category_slug": "skin-care",
+      "sub_category": "Illuminating Body Oil",
+      "scent": "Wild Strawberry & Warm Vanilla",
+      "size": "6.7 fl oz (200 ml)",
+      "highlights": [
+        "Fast-Absorbing Dry Oil",
+        "Luminous Golden Glow",
+        "Camellia & Jojoba"
+      ],
+      "image": "/assets/images/brands/suzu/body care - strawberry with vanilla/Oil.png",
+      "featured": true
+    },
+    {
+      "code": "suzu-oil-guava",
+      "name": "Guava & Passion Fruit Illuminating Body Oil",
+      "summary": "A guava and passion blossom body oil with a dewy satin finish and non-sticky hydration.",
+      "brand": "Suzu",
+      "brand_slug": "suzu",
+      "category_slug": "skin-care",
+      "sub_category": "Illuminating Body Oil",
+      "scent": "Sunlit Guava & Passion Blossom",
+      "size": "6.7 fl oz (200 ml)",
+      "highlights": [
+        "Dewy Satin Finish",
+        "Antioxidant Shield",
+        "Non-Sticky Hydration"
+      ],
+      "image": "/assets/images/brands/suzu/body care - guava with passion fruit/Oil.png",
+      "featured": false
+    },
+    {
+      "code": "nw-skin-rosemary-drops",
+      "name": "Rosemary Scalp & Skin Nutrient Serum",
+      "summary": "Concentrated rosemary and mint nutrient drops, biotin fortified, for targeted scalp and skin treatment.",
+      "brand": "Natural Wunderz",
+      "brand_slug": "natural-wunderz",
+      "category_slug": "skin-care",
+      "sub_category": "Botanical Nutrient Drops",
+      "scent": "Pure Rosemary & Mint Extracts",
+      "size": "2 fl oz (59 ml)",
+      "highlights": [
+        "Concentrated Nutrients",
+        "Biotin Fortified",
+        "Multipurpose Treatment"
+      ],
+      "image": "/assets/images/brands/natural wunderz/hair care/Rosemary Scalp Care - Line/Rosemary - Serum.png",
+      "featured": false
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Your body wash is amazing and smells so good!",
+      "body": "Please come out with more scents 🙏🏽 your body wash is amazing and smells so good!",
+      "rating": "5.0",
+      "author": "Dawndra",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Nov 15, 2026",
+      "product": "Natural Wunderz Pomegranate & Hibiscus Body Wash",
+      "image": "/assets/images/testimonial-guava.png",
+      "image_alt": "Natural Wunderz pomegranate and hibiscus exfoliating body wash",
+      "frame": {
+        "width": 270.72,
+        "height": 663.31,
+        "radius": 57
+      },
+      "crop": {
+        "left": "-324.93%",
+        "top": "-9.63%",
+        "width": "531.66%",
+        "height": "121.05%"
+      },
+      "tilt": -2,
+      "product_tilt": 6.37,
+      "quote_at": {
+        "x": 95,
+        "y": 49
+      }
+    },
+    {
+      "quote": "Never reduce your bottle size, they are amazing!",
+      "body": "Thank you Natural Wunderz, never reduce your bottle size they are amazing!",
+      "rating": "5.0",
+      "author": "Chiqs",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Walmart Customer",
+      "product": "Natural Wunderz Aloe & Cucumber Body Wash",
+      "image": "/assets/images/testimonial-gentleman.png",
+      "image_alt": "Natural Wunderz aloe and cucumber exfoliating body wash",
+      "frame": {
+        "width": 249.28,
+        "height": 690.32,
+        "radius": 60
+      },
+      "crop": {
+        "left": "-74.18%",
+        "top": "-10.22%",
+        "width": "246.15%",
+        "height": "119.05%"
+      },
+      "tilt": 2,
+      "product_tilt": 5.74,
+      "quote_at": {
+        "x": 115,
+        "y": 35
+      }
+    },
+    {
+      "quote": "Great product, packaged well with smooth delivery!",
+      "body": "Great product, item is as described, packaged well, quick shipping and smooth delivery.",
+      "rating": "5.0",
+      "author": "T",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Nov 15, 2026",
+      "product": "Natural Wunderz Pomegranate & Hibiscus Body Wash",
+      "image": "/assets/images/testimonial-guava.png",
+      "image_alt": "Natural Wunderz exfoliating body wash",
+      "frame": {
+        "width": 270.72,
+        "height": 663.31,
+        "radius": 57
+      },
+      "crop": {
+        "left": "-324.93%",
+        "top": "-9.63%",
+        "width": "531.66%",
+        "height": "121.05%"
+      },
+      "tilt": -2,
+      "product_tilt": 6.37,
+      "quote_at": {
+        "x": 95,
+        "y": 49
+      }
+    },
+    {
+      "quote": "Great products and packaging with fast shipping!",
+      "body": "Great products, and packaging with fast shipping! The turmeric and honey formula is wonderful.",
+      "rating": "5.0",
+      "author": "Tarra",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Nov 15, 2026",
+      "product": "Natural Wunderz Turmeric & Honey Body Wash",
+      "image": "/assets/images/testimonial-gentleman.png",
+      "image_alt": "Natural Wunderz turmeric and honey body wash",
+      "frame": {
+        "width": 249.28,
+        "height": 690.32,
+        "radius": 60
+      },
+      "crop": {
+        "left": "-74.18%",
+        "top": "-10.22%",
+        "width": "246.15%",
+        "height": "119.05%"
+      },
+      "tilt": 2,
+      "product_tilt": 5.74,
+      "quote_at": {
+        "x": 115,
+        "y": 35
+      }
+    },
+    {
+      "quote": "Fast shipping and great quality items!",
+      "body": "Fast shipping and great quality items. Leaves skin feeling refreshed and smooth.",
+      "rating": "5.0",
+      "author": "cruzmeri",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Nov 13, 2026",
+      "product": "Natural Wunderz Turmeric & Honey Body Wash",
+      "image": "/assets/images/testimonial-guava.png",
+      "image_alt": "Natural Wunderz exfoliating body wash",
+      "frame": {
+        "width": 270.72,
+        "height": 663.31,
+        "radius": 57
+      },
+      "crop": {
+        "left": "-324.93%",
+        "top": "-9.63%",
+        "width": "531.66%",
+        "height": "121.05%"
+      },
+      "tilt": -2,
+      "product_tilt": 6.37,
+      "quote_at": {
+        "x": 95,
+        "y": 49
+      }
+    },
+    {
+      "quote": "Item as described and prompt shipping!",
+      "body": "Item as described and prompt shipping. Absolutely love using this in my everyday shower routine.",
+      "rating": "5.0",
+      "author": "salena",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Nov 15, 2026",
+      "product": "Natural Wunderz Pomegranate & Hibiscus Body Wash",
+      "image": "/assets/images/testimonial-gentleman.png",
+      "image_alt": "Natural Wunderz pomegranate and hibiscus body wash",
+      "frame": {
+        "width": 249.28,
+        "height": 690.32,
+        "radius": 60
+      },
+      "crop": {
+        "left": "-74.18%",
+        "top": "-10.22%",
+        "width": "246.15%",
+        "height": "119.05%"
+      },
+      "tilt": 2,
+      "product_tilt": 5.74,
+      "quote_at": {
+        "x": 115,
+        "y": 35
+      }
+    },
+    {
+      "quote": "I would love a lifetime supply!",
+      "body": "I love all of your body washes and would love a lifetime supply.",
+      "rating": "5.0",
+      "author": "Renee",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 13, 2026",
+      "product": "Natural Wunderz Aloe & Cucumber Body Wash",
+      "image": "/assets/images/testimonial-guava.png",
+      "image_alt": "Natural Wunderz aloe and cucumber exfoliating body wash",
+      "frame": {
+        "width": 270.72,
+        "height": 663.31,
+        "radius": 57
+      },
+      "crop": {
+        "left": "-324.93%",
+        "top": "-9.63%",
+        "width": "531.66%",
+        "height": "121.05%"
+      },
+      "tilt": -2,
+      "product_tilt": 6.37,
+      "quote_at": {
+        "x": 95,
+        "y": 49
+      }
+    },
+    {
+      "quote": "Leaves my skin feeling nice and smells good too!",
+      "body": "I really like this product, it leaves my skin feeling nice and smells good too.",
+      "rating": "5.0",
+      "author": "Audra",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 13, 2026",
+      "product": "Natural Wunderz Peach & Honey Body Wash",
+      "image": "/assets/images/testimonial-gentleman.png",
+      "image_alt": "Natural Wunderz peach and honey body wash",
+      "frame": {
+        "width": 249.28,
+        "height": 690.32,
+        "radius": 60
+      },
+      "crop": {
+        "left": "-74.18%",
+        "top": "-10.22%",
+        "width": "246.15%",
+        "height": "119.05%"
+      },
+      "tilt": 2,
+      "product_tilt": 5.74,
+      "quote_at": {
+        "x": 115,
+        "y": 35
+      }
+    },
+    {
+      "quote": "Thanks, love the scent!",
+      "body": "Thanks, love the scent! Great addition to my everyday shower routine.",
+      "rating": "5.0",
+      "author": "Theola",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 21, 2026",
+      "product": "Natural Wunderz Aloe & Cucumber Body Wash",
+      "image": "/assets/images/testimonial-guava.png",
+      "image_alt": "Natural Wunderz aloe and cucumber exfoliating body wash",
+      "frame": {
+        "width": 270.72,
+        "height": 663.31,
+        "radius": 57
+      },
+      "crop": {
+        "left": "-324.93%",
+        "top": "-9.63%",
+        "width": "531.66%",
+        "height": "121.05%"
+      },
+      "tilt": -2,
+      "product_tilt": 6.37,
+      "quote_at": {
+        "x": 95,
+        "y": 49
+      }
+    },
+    {
+      "quote": "Packaged nicely & smells very good!",
+      "body": "Packaged nicely & on time! Smells very good! Package was set back by the door… that's wonderful.",
+      "rating": "5.0",
+      "author": "Kathi",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 18, 2026",
+      "product": "Natural Wunderz Aloe & Cucumber Body Wash",
+      "image": "/assets/images/testimonial-gentleman.png",
+      "image_alt": "Natural Wunderz aloe and cucumber body wash",
+      "frame": {
+        "width": 249.28,
+        "height": 690.32,
+        "radius": 60
+      },
+      "crop": {
+        "left": "-74.18%",
+        "top": "-10.22%",
+        "width": "246.15%",
+        "height": "119.05%"
+      },
+      "tilt": 2,
+      "product_tilt": 5.74,
+      "quote_at": {
+        "x": 115,
+        "y": 35
+      }
+    },
+    {
+      "quote": "Smells great and wonderful!",
+      "body": "Smells great and wonderful. The scent is refreshing and lingers nicely.",
+      "rating": "5.0",
+      "author": "Scorp1180",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 17, 2026",
+      "product": "Natural Wunderz Peach & Honey Body Wash",
+      "image": "/assets/images/testimonial-guava.png",
+      "image_alt": "Natural Wunderz peach and honey exfoliating body wash",
+      "frame": {
+        "width": 270.72,
+        "height": 663.31,
+        "radius": 57
+      },
+      "crop": {
+        "left": "-324.93%",
+        "top": "-9.63%",
+        "width": "531.66%",
+        "height": "121.05%"
+      },
+      "tilt": -2,
+      "product_tilt": 6.37,
+      "quote_at": {
+        "x": 95,
+        "y": 49
+      }
+    },
+    {
+      "quote": "You listened and I love these body scrubs!",
+      "body": "I suggested that the next one had to be sent in a box and you listened. Thank you this came intact and I love these body scrubs.",
+      "rating": "5.0",
+      "author": "wanda",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 14, 2026",
+      "product": "Natural Wunderz Aloe & Cucumber Body Wash",
+      "image": "/assets/images/testimonial-gentleman.png",
+      "image_alt": "Natural Wunderz aloe and cucumber body wash",
+      "frame": {
+        "width": 249.28,
+        "height": 690.32,
+        "radius": 60
+      },
+      "crop": {
+        "left": "-74.18%",
+        "top": "-10.22%",
+        "width": "246.15%",
+        "height": "119.05%"
+      },
+      "tilt": 2,
+      "product_tilt": 5.74,
+      "quote_at": {
+        "x": 115,
+        "y": 35
+      }
+    },
+    {
+      "quote": "Great product and shipping!",
+      "body": "Great product and shipping. Leaves my skin feeling so clean and nourished.",
+      "rating": "5.0",
+      "author": "betty",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 13, 2026",
+      "product": "Natural Wunderz Brown Sugar & Honey Body Wash",
+      "image": "/assets/images/testimonial-guava.png",
+      "image_alt": "Natural Wunderz brown sugar and honey exfoliating body wash",
+      "frame": {
+        "width": 270.72,
+        "height": 663.31,
+        "radius": 57
+      },
+      "crop": {
+        "left": "-324.93%",
+        "top": "-9.63%",
+        "width": "531.66%",
+        "height": "121.05%"
+      },
+      "tilt": -2,
+      "product_tilt": 6.37,
+      "quote_at": {
+        "x": 95,
+        "y": 49
+      }
+    },
+    {
+      "quote": "Excellent Quality, Fast Shipping!",
+      "body": "Excellent Quality.. fast Shipping. Exactly what I was looking for.",
+      "rating": "5.0",
+      "author": "Tiffany",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 13, 2026",
+      "product": "Natural Wunderz Aloe & Cucumber Body Wash",
+      "image": "/assets/images/testimonial-gentleman.png",
+      "image_alt": "Natural Wunderz aloe and cucumber body wash",
+      "frame": {
+        "width": 249.28,
+        "height": 690.32,
+        "radius": 60
+      },
+      "crop": {
+        "left": "-74.18%",
+        "top": "-10.22%",
+        "width": "246.15%",
+        "height": "119.05%"
+      },
+      "tilt": 2,
+      "product_tilt": 5.74,
+      "quote_at": {
+        "x": 115,
+        "y": 35
+      }
+    },
+    {
+      "quote": "Content with description, packaging and communication!",
+      "body": "I am quite content with the description, packaging, and communication.",
+      "rating": "5.0",
+      "author": "Josiah",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 12, 2026",
+      "product": "Natural Wunderz Peach & Honey Body Wash",
+      "image": "/assets/images/testimonial-guava.png",
+      "image_alt": "Natural Wunderz peach and honey exfoliating body wash",
+      "frame": {
+        "width": 270.72,
+        "height": 663.31,
+        "radius": 57
+      },
+      "crop": {
+        "left": "-324.93%",
+        "top": "-9.63%",
+        "width": "531.66%",
+        "height": "121.05%"
+      },
+      "tilt": -2,
+      "product_tilt": 6.37,
+      "quote_at": {
+        "x": 95,
+        "y": 49
+      }
+    },
+    {
+      "quote": "Great seller, high quality body wash!",
+      "body": "Great seller, received quickly in great condition. Will definitely buy again.",
+      "rating": "5.0",
+      "author": "John",
+      "badge": "Top Reviewer",
+      "source": "Walmart Verified Purchase",
+      "date": "Sep 13, 2026",
+      "product": "Natural Wunderz Aloe & Cucumber Body Wash",
+      "image": "/assets/images/testimonial-gentleman.png",
+      "image_alt": "Natural Wunderz aloe and cucumber body wash",
+      "frame": {
+        "width": 249.28,
+        "height": 690.32,
+        "radius": 60
+      },
+      "crop": {
+        "left": "-74.18%",
+        "top": "-10.22%",
+        "width": "246.15%",
+        "height": "119.05%"
+      },
+      "tilt": 2,
+      "product_tilt": 5.74,
+      "quote_at": {
+        "x": 115,
+        "y": 35
+      }
+    }
+  ]
+}

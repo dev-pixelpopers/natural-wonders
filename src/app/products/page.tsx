@@ -6,43 +6,27 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Contact } from "@/components/sections/Contact";
 // Hidden per client feedback; uncomment to bring the section back.
 // import { Portfolio } from "@/components/sections/Portfolio";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { SharedTestimonials } from "@/components/sections/Shared";
+import { Lines } from "@/components/ui/Lines";
 import { PillLink } from "@/components/ui/PillLink";
-import { brands, categories } from "@/data/content";
-import { brandDetails } from "@/data/pages";
-import { withSeo } from "@/lib/site";
+import { assertPublished, fill, getBrands, getCategories, pageMetadata } from "@/lib/content";
 
-export const metadata: Metadata = withSeo({
-  title: "Products",
-  description:
-    "Hair care, body care, skin care, men's care, pet care and baby care: everyday categories developed with fresh perspectives by Natural Wunderz.",
-}, "/products");
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("products");
+}
 
-const productTypes: Record<string, string[]> = {
-  "hair-care": ["Shampoos", "Conditioners", "Treatments", "Styling creams"],
-  "body-care": ["Body washes", "Lotions & butters", "Body oils", "Fragrance mists"],
-  "skin-care": ["Cleansers", "Moisturizers", "Serums", "Targeted treatments"],
-  "mens-care": ["Beard oils", "Hair & body washes", "Conditioners", "Grooming essentials"],
-  // PLACEHOLDER: confirm product types with the client.
-  "pet-care": ["Shampoos", "Conditioners", "Coat sprays", "Paw care"],
-  "baby-care": ["Gentle washes", "Lotions", "Shampoos", "Diaper care"],
-};
+/** Copy: CMS → Pages → Products; each category's row (incl. product types): Content → Categories. */
+export default async function ProductsPage() {
+  const [{ sections: s }, brands, categories] = await Promise.all([assertPublished("products"), getBrands(), getCategories()]);
 
-export default function ProductsPage() {
   return (
     <>
       <main className="relative overflow-x-clip bg-forest">
         <PageHero
           crumbs={[{ label: "Products" }]}
-          title={
-            <>
-              Everyday Categories.
-              <br />
-              Fresh Perspectives.
-            </>
-          }
-          intro="We bring premium formulas to everyday categories, with products designed to feel as good as they perform."
-          aside={<CircleBadge href="#categories" label="Browse Categories" />}
+          title={<Lines text={s.hero!.title} />}
+          intro={s.hero!.intro}
+          aside={s.hero!.badge ? <CircleBadge href="#categories" label={s.hero!.badge} /> : undefined}
         >
           <nav aria-label="Categories" className="mt-[clamp(31px,2.9167vw,56px)]">
             <ul className="flex flex-wrap justify-center gap-[14px]">
@@ -61,11 +45,12 @@ export default function ProductsPage() {
         </PageHero>
 
         {/* One row per category: photo frame overlapping the cream card, as on the homepage */}
+        {s.list && (
         <section id="categories" className="scroll-mt-10 px-gutter-x">
           <ul className="mx-auto flex max-w-[1500px] flex-col gap-[clamp(64px,8vw,140px)]">
             {categories.map((c, i) => {
               const flip = i % 2 === 1;
-              const carriedBy = brands.filter((b) => brandDetails[b.slug]?.categories.includes(c.title));
+              const carriedBy = brands.filter((b) => b.detail?.categories.includes(c.title));
               return (
                 <li key={c.slug} id={c.slug} className="scroll-mt-10">
                   <article className={`relative flex flex-col lg:flex-row lg:items-center ${flip ? "lg:flex-row-reverse" : ""}`}>
@@ -84,13 +69,13 @@ export default function ProductsPage() {
                       }`}
                     >
                       <p className="text-[14px] tracking-[0.12em] text-sage-ink uppercase">
-                        Category {String(i + 1).padStart(2, "0")}
+                        {s.list!.eyebrow} {String(i + 1).padStart(2, "0")}
                       </p>
                       <h2 className="-mt-4 font-valturin text-[clamp(2.75rem,4.2vw,5rem)] leading-[0.9] tracking-[-0.02em] uppercase">{c.title}</h2>
                       <p className="max-w-[560px] text-[clamp(16px,1.0417vw,20px)] leading-[1.45]">{c.description}</p>
 
                       <ul className="grid max-w-[560px] grid-cols-2 gap-x-[clamp(16px,1.25vw,24px)] gap-y-3 border-t border-forest/15 pt-[clamp(16px,1.25vw,24px)] text-[clamp(16px,0.8855vw,17px)]">
-                        {productTypes[c.slug]?.map((t) => (
+                        {c.productTypes.map((t) => (
                           <li key={t} className="flex items-center gap-3">
                             <span aria-hidden className="size-[6px] rounded-full bg-sage" />
                             {t}
@@ -101,7 +86,7 @@ export default function ProductsPage() {
                       <div className="flex flex-wrap items-center gap-x-[clamp(18px,1.6667vw,32px)] gap-y-4">
                         {carriedBy.length > 0 && (
                           <p className="text-[16px]">
-                            Find it in{" "}
+                            {s.list!.found_in}{" "}
                             {carriedBy.map((b, j) => (
                               <span key={b.slug}>
                                 {j > 0 && (j === carriedBy.length - 1 ? " & " : ", ")}
@@ -112,7 +97,7 @@ export default function ProductsPage() {
                             ))}
                           </p>
                         )}
-                        <PillLink href="#contact">Enquire About {c.title}</PillLink>
+                        <PillLink href="#contact">{fill(s.list!.button, { category: c.title })}</PillLink>
                       </div>
                     </div>
                   </article>
@@ -121,20 +106,17 @@ export default function ProductsPage() {
             })}
           </ul>
         </section>
+        )}
 
         {/* Hidden per client feedback; uncomment to bring the section back.
         <div className="pt-[clamp(72px,8vw,140px)]">
           <Portfolio />
         </div>
         */}
-        <Testimonials />
-        <Contact
-          title="Find the Right Products."
-          intro="Looking for a specific category, pack size or price point? Tell us what you have in mind and our team will put together options."
-          defaultInterest="products"
-        />
+        {s.testimonials && <SharedTestimonials />}
+        {s.contact && <Contact title={s.contact.title} intro={s.contact.intro} defaultInterest="products" />}
       </main>
-      <SiteFooter />
+      <SiteFooter overlap={!!s.contact} />
     </>
   );
 }

@@ -3,37 +3,33 @@ import Image from "next/image";
 import { CircleBadge, PageHero } from "@/components/layout/PageHero";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Contact } from "@/components/sections/Contact";
-import { Reach } from "@/components/sections/Reach";
-import { WhyBrands } from "@/components/sections/WhyBrands";
+import { SharedReach, SharedWhyBrands } from "@/components/sections/Shared";
+import { Lines } from "@/components/ui/Lines";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { milestones, stats, values } from "@/data/pages";
+import { assertPublished, getShared, pageMetadata } from "@/lib/content";
 import { img } from "@/lib/design";
-import { withSeo } from "@/lib/site";
 
-export const metadata: Metadata = withSeo({
-  title: "About Us",
-  description:
-    "Natural Wunderz is a Southern California beauty manufacturer and brand builder with 30 years of experience bringing products from concept to shelf.",
-}, "/about");
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("about");
+}
 
-export default function AboutPage() {
+/** Copy: CMS → Pages → About Us (stats: Shared sections → Stats). */
+export default async function AboutPage() {
+  const [{ sections: s }, shared] = await Promise.all([assertPublished("about"), getShared()]);
+  const stats = shared.stats?.items ?? [];
+
   return (
     <>
       <main className="relative overflow-x-clip bg-forest">
         <PageHero
           crumbs={[{ label: "About Us" }]}
-          title={
-            <>
-              Makers Behind
-              <br />
-              the Brands.
-            </>
-          }
-          intro="We are a beauty and personal-care manufacturer and brand builder. For three decades we’ve combined thoughtful formulas, carefully chosen ingredients and distinctive packaging to bring products from concept to shelf."
+          title={<Lines text={s.hero!.title} />}
+          intro={s.hero!.intro}
           // aside={<CircleBadge href="#story" label="Read Our Story" />}
         />
 
         {/* Story: masked photo with copy, mirroring the homepage Capabilities layout */}
+        {s.story && (
         <section id="story" className="relative scroll-mt-10 px-gutter-x pt-[clamp(40px,3.125vw,60px)]">
           {/* grid-cols-1 (minmax(0,1fr)): the stacked column can't grow past the screen, so the photo's max-w-full holds on phones */}
           <div className="mx-auto grid max-w-[1650px] grid-cols-1 items-center gap-[clamp(64px,4.8438vw,93px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,720px)]">
@@ -51,8 +47,8 @@ export default function AboutPage() {
                 }}
               >
                 <Image
-                  src={img("portfolio-papaya-lotion.jpg")}
-                  alt="Natural Wunderz body care products"
+                  src={s.story.image || img("portfolio-papaya-lotion.jpg")}
+                  alt={s.story.image_alt}
                   fill
                   sizes="(min-width: 1024px) 800px, 100vw"
                   className="object-cover object-[78%_50%]"
@@ -69,27 +65,22 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <SectionHeading layout="left" eyebrow="Our Story" title="From Formula to Shelf, Under One Roof." />
+              <SectionHeading layout="left" eyebrow={s.story.eyebrow} title={<Lines text={s.story.title} />} />
               <div className="relative mt-[clamp(28px,2.6042vw,50px)]">
                 <div aria-hidden className="absolute -top-[25px] left-0 hidden h-[2px] w-[clamp(140px,10.4167vw,200px)] bg-linear-to-r from-forest to-white lg:block" />
                 <div className="ml-auto flex min-w-[120]:max-w-[565px] flex-col gap-[clamp(16px,1.25vw,24px)] text-body text-white lg:text-right">
-                  <p>
-                    Natural Wunderz began on the manufacturing floor. Long before we launched our own
-                    brands, we were formulating, filling and shipping personal-care products for
-                    others, learning what makes a product work in the hand and on the shelf.
-                  </p>
-                  <p>
-                    Today we develop and manufacture a growing family of distinct brands across body
-                    &amp; bath, hair care, men’s grooming and skin care. Because we make the products
-                    behind our brands, the original vision stays connected to its execution.
-                  </p>
+                  {s.story.paragraphs.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
         </section>
+        )}
 
         {/* Stats */}
+        {s.stats && stats.length > 0 && (
         <section className="px-gutter-x pt-[clamp(96px,10vw,180px)]">
           <ul className="mx-auto grid max-w-[1650px] grid-cols-2 gap-y-[clamp(31px,2.9167vw,56px)] border-y border-white/15 py-[clamp(56px,4.1667vw,80px)] lg:grid-cols-4">
             {stats.map((s, i) => (
@@ -103,10 +94,12 @@ export default function AboutPage() {
             ))}
           </ul>
         </section>
+        )}
 
-        <WhyBrands />
+        {s.why_brands && <SharedWhyBrands />}
 
         {/* Values on the cream stadium from the homepage Brands section */}
+        {s.values && (
         <section className="relative isolate px-[clamp(16px,5.625vw,108px)]">
           <div aria-hidden className="absolute inset-x-[clamp(16px,5.625vw,108px)] inset-y-0 -z-10 rounded-[clamp(60px,12vw,450px)] bg-cream" />
           <Image
@@ -122,18 +115,12 @@ export default function AboutPage() {
               tone="dark"
               layout="split"
               centerStacked
-              eyebrow="What We Value"
-              title={
-                <>
-                  Simple Ideas.
-                  <br />
-                  Carefully Made.
-                </>
-              }
-              body="Four principles guide every product we develop, from the first brief to the finished bottle on the shelf."
+              eyebrow={s.values.eyebrow}
+              title={<Lines text={s.values.title} />}
+              body={s.values.body}
             />
             <ul className="mt-[clamp(64px,5vw,96px)] grid gap-px overflow-hidden rounded-[33px] bg-forest/15 sm:grid-cols-2">
-              {values.map((v, i) => (
+              {s.values.items.map((v, i) => (
                 <li key={v.title} className="flex flex-col gap-[clamp(16px,1.0417vw,20px)] bg-sand p-[clamp(32px,2.5vw,48px)] text-forest">
                   <span className="text-[14px] tracking-[0.12em] text-sage-ink">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="font-valturin text-[clamp(2rem,2.8vw,3.25rem)] leading-[0.9] uppercase">{v.title}</h3>
@@ -143,14 +130,16 @@ export default function AboutPage() {
             </ul>
           </div>
         </section>
+        )}
 
         {/* Timeline */}
+        {s.journey && (
         <section className="px-gutter-x pt-[clamp(96px,10vw,180px)]">
-          <SectionHeading eyebrow="Our Journey" title="Three Decades in the Making." />
+          <SectionHeading eyebrow={s.journey.eyebrow} title={<Lines text={s.journey.title} />} />
           <div className="relative mx-auto mt-[clamp(44px,4.1667vw,80px)] max-w-[1650px]">
           <div aria-hidden className="absolute top-[clamp(39px,2.9167vw,56px)] right-0 left-0 hidden h-px bg-linear-to-r from-transparent via-sage-line to-transparent md:block" />
           <ol className="relative grid gap-12 md:grid-cols-4 md:gap-8">
-            {milestones.map((m) => (
+            {s.journey.items.map((m) => (
               <li key={m.year} className="relative flex flex-col items-center text-center">
                 <span className="relative flex size-[clamp(78px,5.8334vw,112px)] items-center justify-center font-valturin text-[clamp(17px,1.25vw,24px)] text-cream bg-forest">
                   <Image src={img("circle-dashed-sm.png")} alt="" fill sizes="112px" />
@@ -162,11 +151,12 @@ export default function AboutPage() {
           </ol>
           </div>
         </section>
+        )}
 
-        <Reach />
-        <Contact />
+        {s.reach && <SharedReach />}
+        {s.contact && <Contact />}
       </main>
-      <SiteFooter />
+      <SiteFooter overlap={!!s.contact} />
     </>
   );
 }

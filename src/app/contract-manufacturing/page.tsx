@@ -2,51 +2,46 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CircleBadge, PageHero } from "@/components/layout/PageHero";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { Capabilities } from "@/components/sections/Capabilities";
 import { Contact } from "@/components/sections/Contact";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { CornerCard } from "@/components/ui/CornerCard";
-import { PillLink } from "@/components/ui/PillLink";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { categories } from "@/data/content";
-import { faqs, privateLabelBenefits, privateLabelSteps } from "@/data/pages";
-import { img } from "@/lib/design";
 import { Faq } from "@/components/sections/Faq";
-import { withSeo } from "@/lib/site";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { SharedCapabilities } from "@/components/sections/Shared";
+import { CornerCard } from "@/components/ui/CornerCard";
+import { Lines } from "@/components/ui/Lines";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { assertPublished, getShared, pageMetadata } from "@/lib/content";
+import { img } from "@/lib/design";
 
-export const metadata: Metadata = withSeo({
-  title: "Contract Manufacturing",
-  description:
-    "Launch your own beauty and personal-care line with Natural Wunderz: formulation, packaging, manufacturing and fulfillment under one roof.",
-}, "/contract-manufacturing");
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("contract-manufacturing");
+}
 
-export default function PrivateLabelPage() {
+/** Copy: CMS → Pages → Contract Manufacturing; process steps and capabilities: Shared sections. */
+export default async function PrivateLabelPage() {
+  const [{ sections: s }, shared] = await Promise.all([assertPublished("contract-manufacturing"), getShared()]);
+  const steps = shared.process?.items ?? [];
+
   return (
     <>
       <main className="relative overflow-x-clip bg-forest">
         <PageHero
           crumbs={[{ label: "Contract Manufacturing" }]}
-          title={
-            <>
-              Your Brand.
-              <br />
-              Our Expertise.
-            </>
-          }
-          intro="Launch a beauty or personal-care line with a manufacturer that builds brands of its own. We bring the formulas, packaging, production and fulfillment so you can focus on your customer."
-          aside={<CircleBadge href="#contact" label="Start Your Project" />}
+          title={<Lines text={s.hero!.title} />}
+          intro={s.hero!.intro}
+          aside={s.hero!.badge ? <CircleBadge href="#contact" label={s.hero!.badge} /> : undefined}
         />
 
         {/* Benefits */}
+        {s.benefits && (
         <section className="px-gutter-x">
           <ul className="mx-auto grid max-w-[1500px] gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {privateLabelBenefits.map((b, i) => (
+            {s.benefits.items.map((b, i) => (
               // Was: <li key={b.title} style={{ rotate: `${[-4, -1.5, 1.5, 4][i]}deg` }} className="lg:[&:nth-child(2)]:-translate-y-6 lg:[&:nth-child(3)]:-translate-y-6">
               // Tilt moved into --tilt so a class can switch it off: flat at 1024 and below, tilted above.
               <li
                 key={b.title}
                 className="rotate-(--tilt) max-[1025px]:rotate-none lg:[&:nth-child(2)]:-translate-y-6 lg:[&:nth-child(3)]:-translate-y-6"
-                style={{ "--tilt": `${[-4, -1.5, 1.5, 4][i]}deg` } as React.CSSProperties}
+                style={{ "--tilt": `${[-4, -1.5, 1.5, 4][i % 4]}deg` } as React.CSSProperties}
               >
                 <CornerCard className="h-full" corner={56}>
                   <div className="flex h-full flex-col items-center gap-[clamp(16px,1.0417vw,20px)] px-[clamp(16px,1.25vw,24px)] pt-[clamp(22px,2.0834vw,40px)] pb-[clamp(22px,2.0834vw,40px)] text-center text-white">
@@ -71,18 +66,17 @@ export default function PrivateLabelPage() {
             ))}
           </ul>
         </section>
+        )}
 
         {/* Process */}
+        {s.process && steps.length > 0 && (
         <section className="px-gutter-x pt-[clamp(96px,10vw,180px)]">
-          <SectionHeading
-            eyebrow="The Process"
-            title="From Brief to Shelf in Five Steps."
-            body="A clear, collaborative path with one team accountable from the first conversation to replenishment."
-          />
+          <SectionHeading eyebrow={s.process.eyebrow} title={<Lines text={s.process.title} />} body={s.process.body} />
           <div className="mt-[clamp(44px,4.1667vw,80px)]">
-            <ProcessSteps steps={privateLabelSteps} />
+            <ProcessSteps steps={steps} />
           </div>
         </section>
+        )}
 
         {/* Categories on the cream stadium */}
         {/* <section className="relative isolate mt-[clamp(96px,10vw,180px)] px-4 sm:px-[108px]">
@@ -111,14 +105,16 @@ export default function PrivateLabelPage() {
           </div>
         </section> */}
 
-        <Capabilities />
+        {s.capabilities && <SharedCapabilities />}
 
-        <section className="px-gutter-x pt-[clamp(96px,10vw,180px)]">
-          <SectionHeading eyebrow="Good to Know" title="Manufacturing FAQ" />
-          <div className="mx-auto mt-[clamp(35px,3.3334vw,64px)] max-w-[1100px]">
-            <Faq items={faqs.slice(1, 6)} />
-          </div>
-        </section>
+        {s.faq && s.faq.items.length > 0 && (
+          <section className="px-gutter-x pt-[clamp(96px,10vw,180px)]">
+            <SectionHeading eyebrow={s.faq.eyebrow} title={<Lines text={s.faq.title} />} />
+            <div className="mx-auto mt-[clamp(35px,3.3334vw,64px)] max-w-[1100px]">
+              <Faq items={s.faq.items} />
+            </div>
+          </section>
+        )}
 
         <Image
           src={img("about-leaves.svg")}
@@ -129,13 +125,9 @@ export default function PrivateLabelPage() {
           className="mx-auto mt-[clamp(72px,8vw,140px)] h-auto w-[min(380px,50vw)] rotate-[7.64deg]"
         />
 
-        <Contact
-          title="Let’s Build Your Line."
-          intro="Share your concept, target customer and price point. Our team will come back with a recommended approach, timelines and next steps."
-          defaultInterest="private-label"
-        />
+        {s.contact && <Contact title={s.contact.title} intro={s.contact.intro} defaultInterest="private-label" />}
       </main>
-      <SiteFooter />
+      <SiteFooter overlap={!!s.contact} />
     </>
   );
 }

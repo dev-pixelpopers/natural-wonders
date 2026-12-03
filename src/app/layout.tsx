@@ -1,48 +1,111 @@
 import type { Metadata, Viewport } from "next";
 import { ConsentScripts } from "@/components/consent/ConsentScripts";
 import { CookieConsent } from "@/components/consent/CookieConsent";
+import { getClientScripts, SiteBodyCode, SiteHeadCode } from "@/components/layout/CustomCode";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import PreloaderGate from "@/components/preloader/PreloaderGate";
+import { pageDefaults } from "@/content/defaults";
 import { CONSENT_MODE_DEFAULT_SCRIPT } from "@/lib/consent";
-import { SITE_DESCRIPTION, SITE_INDEXABLE, SITE_KEYWORDS, SITE_NAME, SITE_URL, THEME_COLOR, organizationJsonLd, withSeo } from "@/lib/site";
+import { getNavigation, getShared, getSite, socialLinks } from "@/lib/content";
+import { SITE_INDEXABLE, SITE_KEYWORDS, SITE_LOCALE, THEME_COLOR, TWITTER_HANDLE } from "@/lib/site";
 import "./globals.css";
 
-// Was:
-// export const metadata: Metadata = {
-//   title: { default: "Natural Wunderz", template: "%s | Natural Wunderz" },
-//   description:
-//     "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.",
-// };
-export const metadata: Metadata = {
-  ...withSeo({ description: SITE_DESCRIPTION }, "/"),
-  alternates: undefined, // each page sets its own canonical (withSeo)
-  metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} | Beauty & Personal Care Manufacturer`, template: `%s | ${SITE_NAME}` },
-  applicationName: SITE_NAME,
-  keywords: SITE_KEYWORDS,
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
-  creator: SITE_NAME,
-  publisher: SITE_NAME,
-  category: "Beauty & Personal Care",
-  formatDetection: { email: false, address: false, telephone: false },
-  // noindex until launch (SITE_INDEXABLE in src/lib/site.ts)
-  robots: SITE_INDEXABLE
-    ? {
-        index: true,
-        follow: true,
-        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
-      }
-    : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
-  // Placeholder: fill in once Search Console / Bing Webmaster Tools give you a token.
-  // verification: { google: "GOOGLE_SITE_VERIFICATION_TOKEN", other: { "msvalidate.01": "BING_TOKEN" } },
-};
+/** The MIME type for an icon URL, so browsers pick it without sniffing. */
+function iconType(url: string): { type?: string } {
+  const ext = url.split("?")[0].split(".").pop()?.toLowerCase();
+  const types: Record<string, string> = { ico: "image/x-icon", png: "image/png", svg: "image/svg+xml", webp: "image/webp" };
+  return ext && types[ext] ? { type: types[ext] } : {};
+}
+
+/** The generated default share image (app/opengraph-image.tsx), used until one is set in the CMS. */
+const DEFAULT_SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630 };
+
+/**
+ * Site-wide defaults: CMS → Site settings → SEO defaults (each page sets its own title and description).
+ * Indexing stays off until launch: NEXT_PUBLIC_SITE_INDEXABLE=true (src/lib/site.ts).
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  const cmsKeywords = site.site_keywords?.split(",").map((k) => k.trim()).filter(Boolean);
+  const images = site.default_og_image ? [site.default_og_image] : [{ ...DEFAULT_SHARE_IMAGE, alt: site.site_name }];
+  return {
+    metadataBase: new URL(site.site_url),
+    title: { default: site.site_title, template: `%s | ${site.site_name}` },
+    description: site.site_description,
+    applicationName: site.site_name,
+    keywords: cmsKeywords?.length ? cmsKeywords : SITE_KEYWORDS,
+    authors: [{ name: site.site_name, url: site.site_url }],
+    creator: site.site_name,
+    publisher: site.site_name,
+    category: "Beauty & Personal Care",
+    formatDetection: { email: false, address: false, telephone: false },
+    openGraph: { type: "website", siteName: site.site_name, locale: SITE_LOCALE, url: "/", title: site.site_title, description: site.site_description, images },
+    twitter: { card: "summary_large_image", site: TWITTER_HANDLE, title: site.site_title, description: site.site_description, images },
+    // noindex until launch (SITE_INDEXABLE in src/lib/site.ts)
+    robots: SITE_INDEXABLE
+      ? {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+        }
+      : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
+    // <meta> verification tags (CMS → Site settings → SEO defaults → Search engine verification).
+    verification: {
+      ...(site.google_site_verification ? { google: site.google_site_verification } : {}),
+      ...(site.bing_site_verification ? { other: { "msvalidate.01": site.bing_site_verification } } : {}),
+    },
+    ...(site.favicon
+      ? { icons: { icon: [{ url: site.favicon, ...iconType(site.favicon) }], shortcut: site.favicon, apple: site.apple_touch_icon || site.favicon } }
+      : {}),
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: THEME_COLOR,
   colorScheme: "light",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** schema.org Organization + WebSite, from CMS → Site settings → Company and Social. */
+function organizationJsonLd(site: Awaited<ReturnType<typeof getSite>>) {
+  const url = site.site_url;
+  const sameAs = socialLinks(site).map((s) => s.href);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${url}/#organization`,
+        name: site.company_name || site.site_name,
+        url,
+        logo: `${url}/assets/images/logo.png`,
+        description: site.site_description,
+        ...(site.company_email ? { email: site.company_email } : {}),
+        ...(site.company_phone ? { telephone: site.company_phone } : {}),
+        ...(sameAs.length ? { sameAs } : {}),
+        address: site.company_address
+          ? { "@type": "PostalAddress", streetAddress: site.company_address, addressCountry: "US" }
+          : { "@type": "PostalAddress", addressRegion: "CA", addressCountry: "US" },
+        ...(site.company_email
+          ? { contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", email: site.company_email, areaServed: "US", availableLanguage: "English" }] }
+          : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${url}/#website`,
+        url,
+        name: site.site_name,
+        description: site.site_description,
+        publisher: { "@id": `${url}/#organization` },
+        inLanguage: "en-US",
+      },
+    ],
+  };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const [site, nav, shared, clientScripts] = await Promise.all([getSite(), getNavigation(), getShared(), getClientScripts()]);
+  const headerMenu = shared.header_menu ?? pageDefaults.shared.sections.header_menu.content;
+
   return (
     <html lang="en" className="h-full antialiased">
       <head>
@@ -52,7 +115,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="preload" href="/assets/fonts/Valturin-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/assets/fonts/Gotham-Book.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* schema.org Organization + WebSite */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(site)).replace(/</g, "\\u003c") }} />
+        {/* CMS → SEO → Scripts & tags: every-page snippets that need no consent. */}
+        <SiteHeadCode />
       </head>
       <body className="min-h-full flex flex-col">
         {/* Skip link: first focusable element; the target sits just after the site header (SiteHeader). */}
@@ -62,11 +127,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PreloaderGate>
           {/* Site header lives here, outside every page's <main>, so it is the page's banner landmark.
               It used to be rendered inside Hero / PageHero (see the commented-out lines there). */}
-          <SiteHeader />
+          <SiteHeader nav={nav.main} email={site.company_email} socials={socialLinks(site)} menu={headerMenu} />
           {children}
           <CookieConsent />
-          <ConsentScripts />
+          <ConsentScripts
+            ids={{
+              ga4: site.google_analytics_id,
+              gtm: site.google_tag_manager_id,
+              googleAds: site.google_ads_id,
+              metaPixel: site.meta_pixel_id,
+              tiktokPixel: site.tiktok_pixel_id,
+            }}
+            scripts={clientScripts}
+          />
         </PreloaderGate>
+        <SiteBodyCode />
       </body>
     </html>
   );

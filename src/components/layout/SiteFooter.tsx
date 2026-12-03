@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/consent/CookieConsent";
-import { contact, socials } from "@/data/content";
-import { footerNav, legalNav } from "@/data/navigation";
+import { copyrightLine, getNavigation, getSite, socialLinks } from "@/lib/content";
 import { img } from "@/lib/design";
 
 type SiteFooterProps = {
@@ -10,7 +9,17 @@ type SiteFooterProps = {
   overlap?: boolean;
 };
 
-export function SiteFooter({ overlap = true }: SiteFooterProps) {
+/** Menus: Settings → Navigation. Email, social links and copyright: Site settings. */
+export async function SiteFooter({ overlap = true }: SiteFooterProps) {
+  const [site, nav] = await Promise.all([getSite(), getNavigation()]);
+  const footerNav = nav.footer.filter((column) => column.length > 0);
+  const legalNav = nav.legal;
+  // The email leads the list, then the social profiles (CMS → Site settings → Company / Social).
+  const socials = [
+    ...(site.company_email ? [{ key: "email", label: site.company_email, href: `mailto:${site.company_email}`, icon: "/assets/images/icon-mail.png" as string | null }] : []),
+    ...socialLinks(site),
+  ];
+
   return (
     // On xl screens the contact form overhangs into the footer by --contact-overhang (164px at 1920); adding it to the
     // 128px gap from Figma gives the old 292px. Side padding sm:pr-[133px] sm:pl-[125px] is now fluid, landing on those values at 1920.
@@ -31,9 +40,9 @@ export function SiteFooter({ overlap = true }: SiteFooterProps) {
           <nav key={i} aria-label={i === 0 ? "Company" : "More"} className="mt-[5px]">
             {/* <ul className="text-[20px] leading-[40px] tracking-[-0.03em] capitalize"> */}
             <ul className="text-[clamp(16px,1.0417vw,20px)] leading-[2] tracking-[-0.03em] capitalize xl:whitespace-nowrap">
-              {column.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:text-mint">
+              {column.map((link, j) => (
+                <li key={`${link.href}-${j}`}>
+                  <Link href={link.href} {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="transition-colors hover:text-mint">
                     {link.label}
                   </Link>
                 </li>
@@ -54,7 +63,11 @@ export function SiteFooter({ overlap = true }: SiteFooterProps) {
                   </div> */}
                 {/* span, not div: a div isn't allowed inside a link's text line; image size matches what's shown */}
                 <span className="flex size-[32px] shrink-0 items-center justify-center rounded-full bg-white">
-                  <Image src={s.icon} alt="" width={20} height={20} className="size-[20px]" />
+                  {s.icon ? (
+                    <Image src={s.icon} alt="" width={20} height={20} className="size-[20px]" />
+                  ) : (
+                    <span aria-hidden className="text-[13px] font-semibold text-night">{s.label.charAt(0)}</span>
+                  )}
                 </span>
                 
                 {s.label}
@@ -68,10 +81,10 @@ export function SiteFooter({ overlap = true }: SiteFooterProps) {
 
       {/* Was: flex-col-reverse sm:flex-row sm:items-center sm:justify-between / sm:ml-[6px]. Below xl: copyright, then the legal links, one per row; side by side from xl */}
       <div className="mt-[clamp(64px,6.7188vw,129px)] flex flex-col gap-[clamp(16px,1.25vw,24px)] xl:flex-row xl:items-center xl:justify-between">
-        <p className="text-[clamp(16px,0.9375vw,18px)] leading-[1.944] xl:ml-[6px]">© 2026 Natural Wunderz. All Rights Reserved.</p>
+        <p className="text-[clamp(16px,0.9375vw,18px)] leading-[1.944] xl:ml-[6px]">{copyrightLine(site)}</p>
         <ul aria-label="Legal" className="flex flex-wrap gap-x-[clamp(20px,1.9271vw,37px)] gap-y-2 text-[clamp(16px,1.0417vw,20px)] leading-[1.65] tracking-[0.02em] capitalize">
-          {legalNav.map((link) => (
-            <li key={link.href}>
+          {legalNav.map((link, j) => (
+            <li key={`${link.href}-${j}`}>
               <Link href={link.href} className="transition-colors hover:text-mint">
                 {link.label}
               </Link>

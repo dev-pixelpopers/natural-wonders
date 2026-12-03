@@ -7,23 +7,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { PillLink } from "@/components/ui/PillLink";
-import { retailers } from "@/data/content";
+import type { retailers as builtInRetailers } from "@/data/content";
+
+export type Retailer = (typeof builtInRetailers)[number];
 import { img } from "@/lib/design";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const STORES_FROM = 5000;
-const STORES_TO = 16000;
 
 const formatStores = (n: number) => Math.round(n).toLocaleString("en-US");
 
-/**
- * Two identical halves allow the marquee to move by exactly 50%
- * for a seamless infinite loop.
- */
-const HALF = [...retailers, ...retailers];
-const TRACK = [...HALF, ...HALF];
 
 const MARQUEE_DURATION = 40;
 
@@ -36,7 +31,24 @@ const LOGO_SLOT_WIDTH = "clamp(160px, 11.4584vw, 220px)";
 const LOGO_SLOT_HEIGHT = "clamp(58px, 4.1667vw, 80px)";
 
 /** Company statement, store count, US map and retailer logos under one arched backdrop. */
-export function Reach() {
+export function Reach({
+  statement,
+  stores: STORES_TO,
+  storesLabel,
+  retailers,
+}: {
+  statement: string;
+  stores: number;
+  storesLabel: string;
+  retailers: Retailer[];
+}) {
+  /**
+   * Two identical halves allow the marquee to move by exactly 50%
+   * for a seamless infinite loop.
+   */
+  const HALF = [...retailers, ...retailers];
+  const TRACK = [...HALF, ...HALF];
+
   const sectionRef = useRef<HTMLElement>(null);
   // Logo marquee runs forever, so it needs a pause control (WCAG 2.2.2)
   const marqueeTween = useRef<gsap.core.Tween | null>(null);
@@ -150,7 +162,7 @@ export function Reach() {
           data-reach-copy
           className="mx-auto mt-[clamp(28px,2.8125vw,54px)] max-w-[1647px] px-4 text-center font-valturin text-statement text-white capitalize"
         >
-          Natural Wunderz has an established presence in stores across the United States. Today, our products are sold in stores nationwide, and that footprint continues to expand with both existing and new partners. 
+          {statement}
         </p>
       </div>
 
@@ -161,7 +173,7 @@ export function Reach() {
       >
         <p className="leading-[1.48]">
           <span className="sr-only">
-            {formatStores(STORES_TO)} US stores
+            {formatStores(STORES_TO)} {storesLabel}
           </span>
 
           <span data-reach-count aria-hidden>
@@ -175,7 +187,7 @@ export function Reach() {
           className="absolute top-[0.3085em] left-[87%] -translate-x-1/2 leading-none"
         >
           <span className="block text-[0.0644em] leading-[1.48] tracking-[-0.02em] whitespace-nowrap">
-            US Stores
+            {storesLabel}
           </span>
         </p>
       </div>

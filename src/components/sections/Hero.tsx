@@ -4,6 +4,7 @@ import Image from "next/image";
 // import { SiteHeader } from "@/components/layout/SiteHeader";
 import { usePreloaderComplete } from "@/components/preloader/PreloaderGate";
 import { img } from "@/lib/design";
+import { Lines } from "@/components/ui/Lines";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -36,7 +37,7 @@ gsap.registerPlugin(useGSAP);
 //   );
 // }
 
-export default function Hero() {
+export default function Hero({ title, intro }: { title: string; intro: string }) {
   const HeroRef = useRef<HTMLElement>(null);
 
   // Wait for the preloader's curtain to lift so the entrance is actually seen
@@ -99,12 +100,12 @@ export default function Hero() {
         style={{
           clipPath: "inset(0% 0% 100% 0%)"
         }}>
-        Powering the Next Generation of Beauty.
+        <Lines text={title} />
       </h1>
 
       <div className="relative mx-auto mt-[10px] flex flex-col items-center gap-[clamp(24px,2.0834vw,40px)] px-4 pb-[clamp(48px,5vw,96px)] xl:block">
         <p className="hero-desc mx-auto max-w-[945px] text-center text-lead text-cream opacity-0">
-          Natural Wunderz is a Southern California beauty and personal care company with a family of brands sold at retailers nationwide. As a brand builder and manufacturer, we bring thoughtful formulas, carefully chosen ingredients and distinctive packaging to market.
+          {intro}
         </p>
         {/* <ExploreBrandsBadge className="hero-button xl:absolute xl:top-[8px] xl:right-[100px] translate-y-[120%] opacity-0" /> */}
       </div>

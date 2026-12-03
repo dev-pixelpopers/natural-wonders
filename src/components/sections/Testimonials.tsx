@@ -3,7 +3,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { testimonials, type Testimonial } from "@/data/content";
+import type { Testimonial } from "@/data/content";
+import { Lines } from "@/components/ui/Lines";
 import { img } from "@/lib/design";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 
@@ -106,7 +107,7 @@ const subscribeReducedMotion = (cb: () => void) => {
   return () => mq.removeEventListener("change", cb);
 };
 
-export function Testimonials() {
+export function Testimonials({ testimonials, heading }: { testimonials: Testimonial[]; heading: string }) {
   const total = testimonials.length;
   // Track = all reviews + the first few again, so the strip can run past the end and loop back.
   const track = [...testimonials, ...testimonials.slice(0, MAX_VISIBLE)];
@@ -214,7 +215,7 @@ export function Testimonials() {
 
       {/* Was: lg:max-xl:max-w-[80%] (1024–1279 only). Now 80% wide everywhere below xl, on every page that uses this section */}
       <h2 className="mx-auto max-w-[1148px] max-xl:max-w-[80%] text-center font-valturin text-display leading-[0.98] text-white uppercase">
-        What People Are Saying About Our Products
+        <Lines text={heading} />
       </h2>
 
       {/* Slider viewport: 1 card visible on small screens, 2 from lg (--v). The padding

@@ -1,21 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { contact, type Interest } from "@/data/content";
+import { getShared } from "@/lib/content";
+import { Lines } from "@/components/ui/Lines";
 import { img } from "@/lib/design";
 
 type ContactProps = {
-  title?: React.ReactNode;
-  intro?: React.ReactNode;
+  /** This page's own heading and intro (CMS → the page → Contact panel); empty = the shared text. */
+  title?: string | null;
+  intro?: string | null;
   /** Pre-selects the form's "Area of Interest". */
-  defaultInterest?: Interest;
+  defaultInterest?: string;
 };
 
-export function Contact({
-  title = "Let’s Talk About What’s Next.",
-  intro = "Interested in carrying our brands, learning more about our products or exploring Contract Manufacturing? Share a brief description of what you have in mind, and our team will get back to you.",
-  defaultInterest,
-}: ContactProps) {
+/** The contact panel and form. Copy: CMS → Pages → Shared sections → Contact panel / Contact form. */
+export async function Contact({ title, intro, defaultInterest }: ContactProps) {
+  const shared = await getShared();
+  const panel = shared.contact;
+  const form = shared.contact_form;
+  if (!panel || !form) return null;
+
   return (
     // Side padding was sm:px-[94px] sm:pr-[100px]; now the page gutter (94px) with the 100px right side kept
     <section id="contact" className="relative isolate px-gutter-x pr-[clamp(16px,5.2084vw,100px)] pt-[clamp(120px,13.6vw,261px)]">
@@ -26,10 +30,10 @@ export function Contact({
       <div className="grid min-h-[clamp(520px,33.8542vw,650px)] gap-10 rounded-[10px] border border-[#dbdbdb] bg-sage p-6 sm:pr-[clamp(24px,5.4167vw,104px)] sm:pl-[clamp(24px,2.3438vw,45px)] xl:grid-cols-[minmax(360px,1fr)_minmax(0,723px)] xl:gap-[clamp(24px,1.6667vw,32px)] xl:p-0 xl:pr-[clamp(24px,5.4167vw,104px)] xl:pl-[clamp(24px,2.3438vw,45px)]">
         <div className="flex flex-col xl:pt-[clamp(48px,4.2188vw,81px)] xl:pb-[clamp(28px,2.2396vw,43px)] items-center justify-center text-center xl:items-start xl:text-left">
           <h2 className="max-w-[638px] font-valturin text-display text-white uppercase">
-            {title}
+            <Lines text={title || panel.title} />
           </h2>
           <p className="mt-[clamp(16px,1.1459vw,22px)] max-w-[582px] text-[clamp(16px,1.0417vw,20px)] leading-[1.4] tracking-[-0.03em] text-white">
-            {intro}
+            {intro || panel.intro}
           </p>
 
           <div className="mt-[clamp(40px,4.4271vw,85px)] flex max-w-[535px] flex-wrap items-center justify-between gap-[clamp(16px,1.25vw,24px)] text-white capitalize">
@@ -49,15 +53,15 @@ export function Contact({
                 <span className="text-[26px] leading-[30px] tracking-[-0.03em]">{contact.phone}</span>
               </span>
             </a> */}
-            <Link href="/contact" className="flex items-center gap-[2px] text-[clamp(16px,1.0417vw,20px)] leading-[1.8] tracking-[-0.03em] transition-opacity hover:opacity-70">
-              Inquire Now
+            <Link href={panel.link_href || "/contact"} className="flex items-center gap-[2px] text-[clamp(16px,1.0417vw,20px)] leading-[1.8] tracking-[-0.03em] transition-opacity hover:opacity-70">
+              {panel.link_label}
               <Image src={img("arrow-inquire.svg")} alt="" width={13} height={11} className="h-[11px] w-[12.75px]" />
             </Link>
           </div>
         </div>
 
         <div className="xl:mt-[clamp(40px,3.3855vw,65px)] xl:-mb-(--contact-overhang) xl:self-start">
-          <ContactForm defaultInterest={defaultInterest} />
+          <ContactForm defaultInterest={defaultInterest} copy={form} />
         </div>
       </div>
     </section>

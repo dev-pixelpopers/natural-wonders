@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Laravel CMS lives in backend/ (PHP, its own vendor/ and node_modules/).
+    "backend/**",
   ]),
 ]);
 

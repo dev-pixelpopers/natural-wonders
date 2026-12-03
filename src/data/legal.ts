@@ -202,3 +202,12 @@ export const accessibility: LegalSection[] = [
     ],
   },
 ];
+
+/** Each legal page's intro, date and sections (the CMS seeds its "Page content" from this). */
+export const legalSections = {
+  terms: { intro: "Please read these terms carefully before using the Natural Wunderz website.", updated: LEGAL_UPDATED, sections: terms },
+  privacy: { intro: "How Natural Wunderz collects, uses and protects the information you share with us.", updated: LEGAL_UPDATED, sections: privacy },
+  returns: { intro: "Our approach to returns, product concerns and wholesale order issues.", updated: LEGAL_UPDATED, sections: returns },
+  cookies: { intro: "How Natural Wunderz uses cookies and similar technologies, and how you can control them.", updated: COOKIES_UPDATED, sections: cookies },
+  accessibility: { intro: "Our commitment to making the Natural Wunderz website usable for everyone.", updated: COOKIES_UPDATED, sections: accessibility },
+};

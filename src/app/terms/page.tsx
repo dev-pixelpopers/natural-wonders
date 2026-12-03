@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/LegalPage";
-import { LEGAL_UPDATED, terms } from "@/data/legal";
-import { withSeo } from "@/lib/site";
+import { pageMetadata } from "@/lib/content";
 
-const intro = "Please read these terms carefully before using the Natural Wunderz website.";
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("terms");
+}
 
-export const metadata: Metadata = withSeo({ title: "Terms of Use", description: intro }, "/terms");
-
-export default function TermsPage() {
-  return <LegalPage title="Terms of Use" href="/terms" updated={LEGAL_UPDATED} intro={intro} sections={terms} />;
+/** Text: CMS → Pages → Terms of Use → Page content. */
+export default function Page() {
+  return <LegalPage slug="terms" />;
 }

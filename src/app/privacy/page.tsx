@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/LegalPage";
-import { LEGAL_UPDATED, privacy } from "@/data/legal";
-import { withSeo } from "@/lib/site";
+import { pageMetadata } from "@/lib/content";
 
-const intro = "How Natural Wunderz collects, uses and protects the information you share with us.";
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("privacy");
+}
 
-export const metadata: Metadata = withSeo({ title: "Privacy Policy", description: intro }, "/privacy");
-
-export default function PrivacyPage() {
-  return <LegalPage title="Privacy Policy" href="/privacy" updated={LEGAL_UPDATED} intro={intro} sections={privacy} />;
+/** Text: CMS → Pages → Privacy Policy → Page content. */
+export default function Page() {
+  return <LegalPage slug="privacy" />;
 }

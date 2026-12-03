@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { categoryProducts } from "@/data/categoryProducts";
-import { categories } from "@/data/content";
+import type { CategoryProduct } from "@/data/categoryProducts";
+import type { Category } from "@/data/content";
+import { Lines } from "@/components/ui/Lines";
 
 type ExploreByCategoryProps = {
   /**
@@ -11,24 +12,28 @@ type ExploreByCategoryProps = {
   contained?: boolean;
   /** Spacing / divider classes on the block itself. */
   className?: string;
+  categories: Pick<Category, "slug" | "title" | "description">[];
+  products: Pick<CategoryProduct, "categorySlug">[];
+  /** Copy: CMS → Pages → Categories → Explore by category. */
+  copy: { eyebrow: string; title: string; intro: string; card_link: string };
 };
 
 /**
  * "Category Architecture / Explore By Category": a card per product category with its
  * product count, linking to that category's page. Originally part of CategoriesCatalog.
  */
-export function ExploreByCategory({ contained = true, className = "pt-[clamp(22px,2.0834vw,40px)]" }: ExploreByCategoryProps) {
+export function ExploreByCategory({ contained = true, className = "pt-[clamp(22px,2.0834vw,40px)]", categories, products: categoryProducts, copy }: ExploreByCategoryProps) {
   const block = (
     <div className={className}>
       <div className="text-center">
         <span className="font-gotham text-[13px] font-semibold tracking-[0.16em] text-mint uppercase">
-          Category Architecture
+          {copy.eyebrow}
         </span>
         <h2 className="mt-4 font-valturin text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.94] text-cream uppercase">
-          Explore By Category
+          <Lines text={copy.title} />
         </h2>
         <p className="mx-auto mt-4 max-w-[680px] text-lead text-cream/80">
-          Each product category is crafted with tailored active ingredients, clean formulations, and captivating fragrance profiles.
+          {copy.intro}
         </p>
       </div>
 
@@ -62,7 +67,7 @@ export function ExploreByCategory({ contained = true, className = "pt-[clamp(22p
 
               <div className="mt-[clamp(18px,1.6667vw,32px)] flex items-center justify-between border-t border-forest/10 pt-4">
                 <span className="text-[14px] font-semibold text-forest group-hover:text-sage-ink">
-                  Browse Category Page →
+                  {copy.card_link}
                 </span>
                 <span className="text-[12px] text-forest/85 uppercase">
                   Explore

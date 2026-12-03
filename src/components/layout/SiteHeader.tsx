@@ -6,8 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { PillLink } from "@/components/ui/PillLink";
-import { contact, socials } from "@/data/content";
-import { mainNav } from "@/data/navigation";
+import type { NavLink, SocialLink } from "@/lib/content";
 import { img } from "@/lib/design";
 
 function MenuLines({ open }: { open: boolean }) {
@@ -25,7 +24,20 @@ function MenuLines({ open }: { open: boolean }) {
 
 const noopSubscribe = () => () => {};
 
-export function SiteHeader() {
+export type HeaderMenuCopy = { tagline: string; button_label: string; button_href: string };
+
+/** Menus, email and social links come from the CMS via the root layout (Settings → Navigation, Site settings). */
+export function SiteHeader({
+  nav: mainNav,
+  email,
+  socials,
+  menu,
+}: {
+  nav: NavLink[];
+  email: string;
+  socials: SocialLink[];
+  menu: HeaderMenuCopy;
+}) {
   // The menu is portalled to <body> so it escapes the hero's stacking context; only after hydration.
   const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [open, setOpen] = useState(false);
@@ -147,9 +159,10 @@ export function SiteHeader() {
                 {mainNav.map((link, i) => {
                   const active = isActive(link.href);
                   return (
-                    <li key={link.href} className="border-b border-white/10">
+                    <li key={`${link.href}-${i}`} className="border-b border-white/10">
                       <Link
                         href={link.href}
+                        {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         onClick={() => setOpen(false)}
                         aria-current={active ? "page" : undefined}
                         className={`group flex items-baseline gap-[clamp(16px,1.25vw,24px)] py-3 font-valturin text-[clamp(2rem,4.2vw,4.375rem)] leading-[1] uppercase transition-colors sm:py-4 ${
@@ -169,7 +182,7 @@ export function SiteHeader() {
 
             <div className="flex flex-col gap-[clamp(24px,2.0834vw,40px)] lg:justify-end lg:pb-4">
               <p className="font-valturin text-[clamp(1.75rem,2.6vw,3rem)] leading-[1] uppercase">
-                Let’s talk about what’s next.
+                {menu.tagline}
               </p>
               <address className="flex flex-col gap-4 text-[clamp(16px,0.9375vw,18px)] not-italic">
                 {/* Phone number removed from the site */}
@@ -177,16 +190,16 @@ export function SiteHeader() {
                   <Image src={img("icon-phone.png")} alt="" width={24} height={24} className="size-6 brightness-0 invert" />
                   {contact.phone}
                 </a> */}
-                <a href={`mailto:${contact.email}`} className="flex items-center gap-4 hover:text-mint">
+                <a href={`mailto:${email}`} className="flex items-center gap-4 hover:text-mint">
                   <Image src={img("icon-mail.png")} alt="" width={24} height={24} className="size-6 brightness-0 invert" />
-                  {contact.email}
+                  {email}
                 </a>
               </address>
               <ul className="flex gap-[clamp(16px,1.25vw,24px)] text-[16px] capitalize">
                 {socials.map((s) => (
                   <li key={s.label}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-mint">
-                      <Image src={s.icon} alt="" width={16} height={16} className="size-4 brightness-0 invert" />
+                      {s.icon && <Image src={s.icon} alt="" width={16} height={16} className="size-4 brightness-0 invert" />}
                       {s.label}
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>
@@ -194,8 +207,8 @@ export function SiteHeader() {
                 ))}
               </ul>
               <div onClick={() => setOpen(false)}>
-                <PillLink href="/contact" tone="light">
-                  Start a Conversation
+                <PillLink href={menu.button_href || "/contact"} tone="light">
+                  {menu.button_label}
                 </PillLink>
               </div>
             </div>

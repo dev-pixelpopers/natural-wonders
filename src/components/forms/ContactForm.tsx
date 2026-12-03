@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { interestOptions, type Interest } from "@/data/content";
+import type { pageDefaults } from "@/content/defaults";
 import { validateContact, type FieldErrors } from "@/lib/contact";
+
+/** The form's copy and "Area of interest" choices (CMS → Shared sections → Contact form). */
+export type ContactFormCopy = (typeof pageDefaults)["shared"]["sections"]["contact_form"]["content"];
 import { img } from "@/lib/design";
 
 const fieldClass =
@@ -23,7 +26,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function ContactForm({ defaultInterest }: { defaultInterest?: Interest }) {
+export function ContactForm({ defaultInterest, copy }: { defaultInterest?: string; copy: ContactFormCopy }) {
+  const interests = copy.interests;
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
@@ -32,7 +36,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
     const form = e.currentTarget;
     const values = Object.fromEntries(new FormData(form)) as Record<string, string>;
 
-    const check = validateContact(values);
+    const check = validateContact(values, interests);
     setErrors(check.errors);
     if (!check.ok) {
       setStatus({ state: "idle" });
@@ -47,7 +51,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, page: window.location.pathname }),
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: FieldErrors };
       if (!res.ok || !json.ok) {
@@ -72,22 +76,22 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
       className="relative rounded-[8px] border border-white bg-paper px-6 pt-[clamp(32px,2.5521vw,49px)] pb-[clamp(32px,2.3959vw,46px)] text-forest sm:pr-[clamp(24px,2.6563vw,51px)] sm:pl-[clamp(24px,2.7605vw,53px)]"
     >
       <h3 className="text-[clamp(32px,3.44vw,66px)] leading-[1.15] tracking-[-1.12px] sm:whitespace-nowrap">
-        <span className="block font-medium">Have a Question</span>
-        <span className="block font-light">Get In Touch</span>
+        <span className="block font-medium">{copy.heading_line_1}</span>
+        <span className="block font-light">{copy.heading_line_2}</span>
       </h3>
 
       {status.state === "sent" ? (
         <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="mt-[clamp(32px,2.5521vw,49px)] flex min-h-[clamp(300px,19.7917vw,380px)] flex-col items-start justify-center gap-[clamp(16px,1.25vw,24px)]">
           <span className="flex size-[clamp(48px,3.3334vw,64px)] items-center justify-center rounded-full bg-sage text-[clamp(22px,1.5625vw,30px)] text-white" aria-hidden>✓</span>
           <p className="max-w-[460px] text-[clamp(18px,1.25vw,24px)] leading-[1.3] tracking-[-0.02em]">
-            Thank you! Your message is on its way. Our team will get back to you shortly.
+            {copy.success_message}
           </p>
           <button
             type="button"
             onClick={() => setStatus({ state: "idle" })}
             className="text-[16px] underline underline-offset-4 hover:text-sage-ink"
           >
-            Send another message
+            {copy.send_another_label}
           </button>
         </div>
       ) : (
@@ -100,11 +104,11 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
             </label>
           </div>
 
-          <p className="mt-[clamp(16px,1.25vw,24px)] text-[15px] text-forest/85">All fields are required.</p>
+          <p className="mt-[clamp(16px,1.25vw,24px)] text-[15px] text-forest/85">{copy.required_note}</p>
           <div className="mt-[clamp(20px,1.7188vw,33px)] flex flex-col gap-[clamp(28px,2.5521vw,49px)]">
             <label className="block">
               {/* <span className="sr-only">Name</span> */}
-              <span className={labelClass}>Name</span>
+              <span className={labelClass}>{copy.name_label}</span>
               <input
                 type="text"
                 name="name"
@@ -119,7 +123,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
             </label>
             <label className="block">
               {/* <span className="sr-only">Company Email</span> */}
-              <span className={labelClass}>Company Email</span>
+              <span className={labelClass}>{copy.email_label}</span>
               <input
                 type="email"
                 name="email"
@@ -134,20 +138,19 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
             </label>
             <label className="relative block">
               {/* <span className="sr-only">Area of Interest</span> */}
-              <span className={labelClass}>Area of Interest</span>
+              <span className={labelClass}>{copy.interest_label}</span>
               <select
                 name="interest"
-                defaultValue={defaultInterest ?? ""}
+                defaultValue={defaultInterest && interests.some((o) => o.value === defaultInterest) ? defaultInterest : ""}
                 required
                 aria-invalid={!!errors.interest}
                 aria-describedby={describedBy("interest")}
                 className={`${fieldClass} ${border("interest")} appearance-none pr-10`}
               >
                 <option value="" disabled>
-                  {/* Area of Interest */}
-                  Choose one
+                  {copy.interest_placeholder}
                 </option>
-                {interestOptions.map((o) => (
+                {interests.map((o) => (
                   <option key={o.value} value={o.value}>
                     {o.label}
                   </option>
@@ -165,11 +168,11 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
             </label>
             <label className="block">
               {/* <span className="sr-only">Message</span> */}
-              <span className={labelClass}>Message</span>
+              <span className={labelClass}>{copy.message_label}</span>
               <textarea
                 name="message"
                 rows={3}
-                placeholder="Briefly tell us what you’re looking for."
+                placeholder={copy.message_placeholder}
                 required
                 aria-invalid={!!errors.message}
                 aria-describedby={describedBy("message")}
@@ -190,7 +193,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: Interest })
             disabled={status.state === "sending"}
             className="mt-[clamp(24px,1.9271vw,37px)] h-[clamp(44px,2.6563vw,51px)] min-w-[clamp(120px,7.6042vw,146px)] rounded-[6px] bg-sage-ink px-6 font-[Helvetica,Arial,sans-serif] text-[clamp(16px,1.0417vw,20px)] leading-none text-white capitalize transition-colors hover:bg-forest disabled:cursor-wait disabled:opacity-70"
           >
-            {status.state === "sending" ? "sending…" : "submit"}
+            {status.state === "sending" ? copy.sending_label : copy.submit_label}
           </button>
         </>
       )}

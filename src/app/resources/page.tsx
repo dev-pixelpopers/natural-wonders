@@ -5,41 +5,39 @@ import { PageHero } from "@/components/layout/PageHero";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
+import { Lines } from "@/components/ui/Lines";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { contact } from "@/data/content";
-import { faqs, resources } from "@/data/pages";
+import { assertPublished, getShared, getSite, pageMetadata } from "@/lib/content";
 import { img } from "@/lib/design";
-import { withSeo } from "@/lib/site";
 
-export const metadata: Metadata = withSeo({
-  title: "Resources",
-  description: "Guides, category insights and answers to common questions about working with Natural Wunderz.",
-}, "/resources");
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("resources");
+}
 
-export default function ResourcesPage() {
+/** Copy: CMS → Pages → Resources; the questions: Shared sections → FAQ. */
+export default async function ResourcesPage() {
+  const [{ sections: s }, shared, site] = await Promise.all([assertPublished("resources"), getShared(), getSite()]);
+  const faqs = shared.faq?.items ?? [];
+  const contact = { email: site.company_email };
+
   return (
     <>
       <main className="relative overflow-x-clip bg-forest">
         <PageHero
           crumbs={[{ label: "Resources" }]}
-          title={
-            <>
-              Insights &amp;
-              <br />
-              Answers.
-            </>
-          }
-          intro="Guides for planning a launch, perspectives on the categories we work in and answers to the questions retailers and partners ask us most."
-        />
+          title={<Lines text={s.hero!.title} />}
+          intro={s.hero!.intro}
+                  />
 
         {/* Resource cards */}
+        {s.cards && s.cards.items.length > 0 && (
         <section className="px-gutter-x">
           <ul className="mx-auto grid max-w-[1650px] gap-10 md:grid-cols-3 md:gap-8">
-            {resources.map((r) => (
+            {s.cards.items.map((r) => (
               <li key={r.title}>
                 <Link href={r.href} className="group flex h-full flex-col overflow-hidden rounded-[33px] bg-sand text-forest shadow-[0_4px_120px_rgba(0,0,0,0.35)]">
                   <div className="relative m-3 aspect-[4/3] overflow-hidden rounded-[24px]">
-                    <Image src={r.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={r.image || img("capabilities-formulation.jpg")} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                     <span className="absolute top-4 left-4 rounded-[10px] bg-forest/85 px-4 py-2 text-[13px] tracking-[0.08em] text-white uppercase">
                       {r.kind}
                     </span>
@@ -63,14 +61,16 @@ export default function ResourcesPage() {
             ))}
           </ul>
         </section>
+        )}
 
         {/* FAQ */}
+        {s.faq && faqs.length > 0 && (
         <section id="faq" className="scroll-mt-10 px-gutter-x pt-[clamp(96px,10vw,180px)]">
           <div className="mx-auto grid max-w-[1650px] gap-[clamp(56px,5vw,96px)] lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
             <div>
-              <SectionHeading layout="left" eyebrow="FAQ" title="Questions, Answered." />
+              <SectionHeading layout="left" eyebrow={s.faq.eyebrow} title={<Lines text={s.faq.title} />} />
               <p className="mt-[clamp(18px,1.6667vw,32px)] max-w-[440px] text-body text-white/85">
-                Can’t find what you’re looking for? Email us at{" "}
+                {s.faq.help}{" "}
                 <a href={`mailto:${contact.email}`} className="underline hover:text-mint">
                   {contact.email}
                 </a>
@@ -88,10 +88,11 @@ export default function ResourcesPage() {
             <Faq items={faqs} />
           </div>
         </section>
+        )}
 
-        <Contact />
+        {s.contact && <Contact />}
       </main>
-      <SiteFooter />
+      <SiteFooter overlap={!!s.contact} />
     </>
   );
 }

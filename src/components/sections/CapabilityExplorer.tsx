@@ -3,12 +3,13 @@
 
 import Image from "next/image";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { capabilityDetails } from "@/data/pages";
+export type CapabilityItem = { title: string; body: string; points: string[]; image?: string };
 import { img } from "@/lib/design";
 import { MotionToggle, useReducedMotion } from "@/components/ui/MotionToggle";
 import { SlideNav } from "@/components/ui/SlideNav";
 
-const photos = [
+/** Built-in photos for slides that have none of their own (CMS → Shared sections → Capabilities). */
+const PHOTOS = [
   "category-hair-care.jpg",
   "capabilities-formulation.jpg",
   "brand-natural-wunderz.jpg",
@@ -19,7 +20,8 @@ const photos = [
 ];
 
 
-export function CapabilityExplorer() {
+export function CapabilityExplorer({ items: capabilityDetails }: { items: CapabilityItem[] }) {
+  const photos = capabilityDetails.map((c, i) => c.image || img(PHOTOS[i % PHOTOS.length]));
   const totalSlides = capabilityDetails.length;
 
   // Start in the middle set
@@ -277,8 +279,8 @@ export function CapabilityExplorer() {
           >
             {photos.map((photo, i) => (
               <Image
-                key={photo}
-                src={img(photo)}
+                key={`${photo}-${i}`}
+                src={photo}
                 alt={capabilityDetails[i]?.title || ""}
                 fill
                 sizes="(min-width: 1024px) 800px, 100vw"

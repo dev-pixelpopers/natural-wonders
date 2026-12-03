@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/LegalPage";
-import { COOKIES_UPDATED, cookies } from "@/data/legal";
-import { withSeo } from "@/lib/site";
+import { pageMetadata } from "@/lib/content";
 
-// Placeholder legal copy: needs review by the client's counsel before launch.
-const intro = "How Natural Wunderz uses cookies and similar technologies, and how you can control them.";
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("cookies");
+}
 
-export const metadata: Metadata = withSeo({ title: "Cookie Policy", description: intro }, "/cookies");
-
-export default function CookiesPage() {
-  return <LegalPage title="Cookie Policy" href="/cookies" updated={COOKIES_UPDATED} intro={intro} sections={cookies} />;
+/** Text: CMS → Pages → Cookie Policy → Page content. */
+export default function Page() {
+  return <LegalPage slug="cookies" />;
 }

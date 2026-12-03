@@ -7,7 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { categories, type Category } from "@/data/content";
+import type { Category } from "@/data/content";
+import { Lines } from "@/components/ui/Lines";
 import { img } from "@/lib/design";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin);
@@ -101,7 +102,7 @@ function CategoryCard({ category, index }: { category: Category; index: number }
 //   );
 // }
 
-export function Categories() {
+export function Categories({ categories, heading, intro }: { categories: Category[]; heading: string; intro: string }) {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
@@ -196,11 +197,11 @@ export function Categories() {
       {/* Section Header (side padding was px-4 sm:px-[94px] lg:pr-[100px]; now the shared page gutter) */}
       <div className="flex flex-col gap-[clamp(16px,1.25vw,24px)] px-gutter-x items-center lg:flex-row lg:items-start lg:justify-between lg:pr-[clamp(16px,5.2084vw,100px)]">
         <h2 ref={headingRef} className="max-w-[700px] font-valturin text-display text-white uppercase text-center lg:text-left">
-          What We Make
+          <Lines text={heading} />
         </h2>
         <div ref={descriptionRef} className="flex max-w-[350px] flex-col gap-4 lg:text-right">
           <p className="text-body text-white text-center lg:text-right">
-            We bring premium formulas to everyday categories, with products designed to feel as good as they perform.
+            {intro}
           </p>
           {/* <div>
             <Link

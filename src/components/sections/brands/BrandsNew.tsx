@@ -6,7 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { brands, type Brand } from "@/data/content";
+import type { Brand } from "@/lib/content";
+import { Lines } from "@/components/ui/Lines";
 import { img } from "@/lib/design";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -14,13 +15,6 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 /** Resting tilt per card (deg), alternating so the row feels hand-placed. */
 const TILTS = [-3, 2, -2, 3];
 
-/** Where each landscape brand photo is anchored inside the portrait card. */
-const PHOTO_POSITION: Record<string, string> = {
-  "natural-wunderz": "64% 50%",
-  "gentlemen-supply": "50% 50%",
-  "juice-day": "57% 50%",
-  suzu: "45% 50%",
-};
 
 /** Seconds between each card's entrance. */
 const STAGGER = 0.2;
@@ -30,15 +24,18 @@ function BrandTile({
   index,
   active,
   onToggle,
+  button,
 }: {
   brand: Brand;
   index: number;
   active: boolean;
   onToggle: () => void;
+  button: string;
 }) {
   // The brand's main photo (last layer is the front-most one in the old card)
   const photo = brand.layers[brand.layers.length - 1].src;
-  const href = `/brands/${brand.slug}`;
+  // A brand without a page of its own (CMS → Brands → Brand page) links to the brands overview.
+  const href = brand.detail ? `/brands/${brand.slug}` : "/brands";
 
   return (
     <Link
@@ -71,7 +68,7 @@ function BrandTile({
         fill
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        style={{ objectPosition: PHOTO_POSITION[brand.slug] ?? "50% 50%" }}
+        style={{ objectPosition: brand.photoPosition || "50% 50%" }}
       />
 
       {/* Default state: title + button, bottom right over a soft fade */}
@@ -105,14 +102,24 @@ function BrandTile({
         </h3>
         {/* Was: text-[clamp(14px,0.95vw,16px)] */}
         <p className="text-[clamp(12px,4.7338cqw,16px)] leading-[1.45]">{brand.description}</p>
-        <span className={`inline-flex items-center justify-center gap-[10px] rounded-[30px] border hover:border-forest px-[clamp(14px,7.3965cqw,25px)] py-[clamp(9px,4.4379cqw,15px)] text-[clamp(12px,4.4379cqw,15px)] leading-[1.21] whitespace-nowrap transition-[gap,background-color] duration-300 hover:bg-forest hover:text-white`}>Explore Now</span>
+        <span className={`inline-flex items-center justify-center gap-[10px] rounded-[30px] border hover:border-forest px-[clamp(14px,7.3965cqw,25px)] py-[clamp(9px,4.4379cqw,15px)] text-[clamp(12px,4.4379cqw,15px)] leading-[1.21] whitespace-nowrap transition-[gap,background-color] duration-300 hover:bg-forest hover:text-white`}>{button}</span>
       </div>
     </Link>
   );
 }
 
 /** Brands section, v2: four tilted cards in a row that slide up once, with a glass hover overlay. */
-export function BrandsNew() {
+export function BrandsNew({
+  brands,
+  heading,
+  intro,
+  button = "Explore Now",
+}: {
+  brands: Brand[];
+  heading: string;
+  intro: string;
+  button?: string;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
@@ -175,10 +182,10 @@ export function BrandsNew() {
         {/* Was lg (stadium, leaves and this shape switched at 1024); now xl, with the four-column row. Below xl the cards stack, so the cream shape only wraps the heading block */}
         <div aria-hidden className="absolute inset-0 -z-20 rounded-[40px] bg-cream xl:hidden" />
         <h2 ref={headingRef} className="font-valturin text-display uppercase text-center">
-          DISTINCTIVE BRANDS, THOUGHTFULLY MADE.
+          <Lines text={heading} />
         </h2>
         <p ref={descriptionRef} className="mt-[clamp(20px,1.4584vw,28px)] mx-auto max-w-[820px] text-center text-lead">
-          Each brand has its own personality, ingredient story and product focus, creating distinct collections for different consumers and everyday routines.
+          {intro}
         </p>
       </div>
 
@@ -191,6 +198,7 @@ export function BrandsNew() {
             index={i}
             active={active === i}
             onToggle={() => setActive((a) => (a === i ? null : i))}
+            button={button}
           />
         ))}
       </div>

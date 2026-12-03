@@ -9,49 +9,55 @@ import { Contact } from "@/components/sections/Contact";
 import { CornerCard } from "@/components/ui/CornerCard";
 import { PillLink } from "@/components/ui/PillLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { categoryProducts } from "@/data/categoryProducts";
-import { brands, categories } from "@/data/content";
-import { brandDetails } from "@/data/pages";
+import { Lines } from "@/components/ui/Lines";
+import { fill, getBrand, getBrands, getCategories, getPage, getProducts, seoMetadata } from "@/lib/content";
 import { img } from "@/lib/design";
 import { withSeo } from "@/lib/site";
 
-export function generateStaticParams() {
-  return brands.map((b) => ({ slug: b.slug }));
+export async function generateStaticParams() {
+  return (await getBrands()).filter((b) => b.detail).map((b) => ({ slug: b.slug }));
 }
 
-export const dynamicParams = false;
+// Brands added in the CMS after a build get their page on first visit.
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: PageProps<"/brands/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const brand = brands.find((b) => b.slug === slug);
-  if (!brand) return {};
-  // return { title: brand.name, description: brand.description };
-  // "Natural Wunderz | Natural Wunderz" for the house brand, so every brand page says what it is:
-  // return { title: `${brand.name} – Our Brands`, description: brand.description };
-  // Same title/description, plus canonical, Open Graph (brand photo as the share image) and Twitter tags:
-  const hero = brandDetails[slug]?.hero;
-  return withSeo(
-    { title: `${brand.name} – Our Brands`, description: brand.description, ...(hero && { openGraph: { images: [{ url: hero, alt: `${brand.name} products` }] } }) },
+  const brand = await getBrand(slug);
+  if (!brand?.detail) return {};
+  // "{brand} – Our Brands", so every brand page says what it is (CMS → Brands → SEO overrides it).
+  return seoMetadata(
+    {
+      title: brand.seo?.title || `${brand.name} – Our Brands`,
+      description: brand.seo?.description || brand.description,
+      ogImage: brand.seo?.ogImage || brand.detail.hero || null,
+    },
     `/brands/${slug}`,
   );
 }
 
+/** Content: CMS → Content → Brands; the page's fixed headings: Pages → Our Brands → Brand page template. */
 export default async function BrandPage({ params }: PageProps<"/brands/[slug]">) {
   const { slug } = await params;
-  const brand = brands.find((b) => b.slug === slug);
-  const detail = brandDetails[slug];
-  if (!brand || !detail) notFound();
+  const [brand, brands, page, products, categories] = await Promise.all([getBrand(slug), getBrands(), getPage("brands"), getProducts(), getCategories()]);
+  const detail = brand?.detail;
+  if (!brand || !detail || !page.published) notFound();
+  const t = page.sections.brand_page!;
+  const name = { brand: brand.name };
 
-  const others = brands.filter((b) => b.slug !== slug);
-  const brandProducts = categoryProducts.filter((p) => p.brandSlug === slug);
+  const others = brands.filter((b) => b.slug !== slug && b.detail);
+  // Used by the hidden "Collection" and "Shop by Category" sections below.
+  const brandProducts = products.filter((p) => p.brandSlug === slug);
   const brandCategories = categories.filter((c) => detail.categories.includes(c.title));
+  void brandProducts;
+  void brandCategories;
 
   return (
     <>
       <main className="relative overflow-x-clip bg-forest">
         <PageHero
           crumbs={[{ label: "Our Brands", href: "/brands" }, { label: brand.name }]}
-          title={brand.titleLines.map((line) => (
+          title={(brand.titleLines.length ? brand.titleLines : [brand.name]).map((line) => (
             <span key={line} className="block">
               {line}
             </span>
@@ -62,7 +68,7 @@ export default async function BrandPage({ params }: PageProps<"/brands/[slug]">)
         {/* Wide brand photo framed like the homepage brand cards */}
         <section className="px-gutter-x">
           <div className="relative mx-auto aspect-[4/3] max-w-[1650px] overflow-hidden rounded-[20px] border border-white shadow-[0_4px_250px_rgba(0,0,0,0.54)] md:aspect-[1650/760]">
-            <Image src={detail.hero} alt={`${brand.name} products`} fill priority sizes="(min-width: 1800px) 1650px, 100vw" className="object-cover" />
+            <Image src={detail.hero || brand.layers[brand.layers.length - 1]?.src || img("brand-natural-wunderz.jpg")} alt={`${brand.name} products`} fill priority sizes="(min-width: 1800px) 1650px, 100vw" className="object-cover" />
           </div>
         </section>
 
@@ -73,7 +79,7 @@ export default async function BrandPage({ params }: PageProps<"/brands/[slug]">)
             <div className="max-w-[1250px]">
               <p className="flex items-center gap-3 text-[14px] tracking-[0.14em] text-mint uppercase">
                 <span aria-hidden className="h-px w-8 bg-current" />
-                The Story Behind {brand.name}
+                {fill(t.story_eyebrow, name)}
               </p>
               <h2 className="mt-[clamp(16px,1.0417vw,20px)] font-valturin text-[clamp(2.5rem,4.2vw,4.75rem)] leading-[0.94] tracking-[-0.02em] text-white uppercase">
                 {detail.tagline}
@@ -92,11 +98,11 @@ export default async function BrandPage({ params }: PageProps<"/brands/[slug]">)
               </div>
 
               <div className="flex flex-col justify-between gap-[clamp(18px,1.6667vw,32px)] text-[clamp(1.05rem,1.25vw,1.225rem)] leading-[1.7] text-white/80">
-                <p>{detail.story[1] || detail.intro}</p>
+                {detail.story.length > 1 ? detail.story.slice(1).map((p, i) => <p key={i}>{p}</p>) : <p>{detail.intro}</p>}
 
                 <div className="rounded-[22px] border border-white/15 bg-white/[0.04] p-[clamp(24px,1.4584vw,28px)] backdrop-blur-xs">
                   <span className="block text-[12px] font-semibold tracking-[0.14em] text-mint uppercase">
-                    Core Product Focus
+                    {t.focus_label}
                   </span>
                   <ul className="mt-4 flex flex-wrap gap-2.5">
                     {detail.categories.map((c) => (
@@ -195,27 +201,23 @@ export default async function BrandPage({ params }: PageProps<"/brands/[slug]">)
 
         {/* Other brands */}
         <section className="px-gutter-x pt-[clamp(96px,10vw,180px)]">
-          <SectionHeading eyebrow="Keep Exploring" title="More From Our Family." />
+          <SectionHeading eyebrow={t.more_eyebrow} title={<Lines text={t.more_title} />} />
           <ul className="mx-auto mt-[clamp(35px,3.3334vw,64px)] grid max-w-[1400px] gap-[clamp(26px,2.5vw,48px)] md:grid-cols-3">
             {others.map((b) => (
               <li key={b.slug} className="flex flex-col items-center gap-[clamp(18px,1.6667vw,32px)] text-center">
                 <Link href={`/brands/${b.slug}`} className="relative block aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-white">
-                  <Image src={brandDetails[b.slug].hero} alt={`${b.name} products`} fill sizes="(min-width: 768px) 700px, 100vw" className="object-cover transition-transform duration-700 hover:scale-105" />
+                  <Image src={b.detail?.hero || b.layers[b.layers.length - 1]?.src || img("brand-natural-wunderz.jpg")} alt={`${b.name} products`} fill sizes="(min-width: 768px) 700px, 100vw" className="object-cover transition-transform duration-700 hover:scale-105" />
                 </Link>
                 <h3 className="font-valturin text-[clamp(26px,1.875vw,36px)] leading-[0.9] tracking-[-0.02em] uppercase">{b.name}</h3>
                 <PillLink href={`/brands/${b.slug}`} tone="light">
-                  Explore Now<span className="sr-only"> {b.name}</span>
+                  {fill(t.more_button, { brand: b.name })}<span className="sr-only"> {b.name}</span>
                 </PillLink>
               </li>
             ))}
           </ul>
         </section>
 
-        <Contact
-          title={`Carry ${brand.name}.`}
-          intro={`Interested in stocking ${brand.name}? Share a little about your stores and our team will send line sheets, pricing and availability.`}
-          defaultInterest="brands"
-        />
+        <Contact title={fill(t.contact_title, name)} intro={fill(t.contact_intro, name)} defaultInterest="brands" />
       </main>
       <SiteFooter />
     </>

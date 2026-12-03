@@ -1,5 +1,14 @@
 import type { NextConfig } from "next";
 
+// Images uploaded in the CMS are served from its own domain (/storage/…).
+const cmsHost = (() => {
+  try {
+    return process.env.CMS_API_URL ? new URL(process.env.CMS_API_URL) : null;
+  } catch {
+    return null;
+  }
+})();
+
 const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
@@ -11,6 +20,18 @@ const nextConfig: NextConfig = {
     // AVIF first (smallest), WebP fallback; next/image picks what the browser supports
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days for optimised images
+    // In development the CMS runs on 127.0.0.1, which the optimiser refuses by default.
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
+    remotePatterns: cmsHost
+      ? [
+          {
+            protocol: cmsHost.protocol.replace(":", "") as "http" | "https",
+            hostname: cmsHost.hostname,
+            ...(cmsHost.port ? { port: cmsHost.port } : {}),
+            pathname: "/storage/**",
+          },
+        ]
+      : [],
   },
   async headers() {
     return [
@@ -34,8 +55,15 @@ const nextConfig: NextConfig = {
           ...(process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true" ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
         ],
       },
+      {
+        // Preview deployments (*.vercel.app) stay reachable for review but out of search results, even after launch.
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
+  // Redirects added later are managed in the CMS (SEO → Redirects) and applied by src/proxy.ts.
   // Old category URLs from before the client's category rename.
   async redirects() {
     return [

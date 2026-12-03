@@ -3,49 +3,47 @@ import { notFound } from "next/navigation";
 import { CircleBadge, PageHero } from "@/components/layout/PageHero";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Contact } from "@/components/sections/Contact";
+import { SharedTestimonials } from "@/components/sections/Shared";
 import { SingleCategoryCatalog } from "@/components/sections/SingleCategoryCatalog";
-import { Testimonials } from "@/components/sections/Testimonials";
-import {
-  categoryProducts,
-  categorySpotlights,
-  type CategorySlug,
-} from "@/data/categoryProducts";
-import { categories } from "@/data/content";
-import { withSeo } from "@/lib/site";
+import type { CategorySlug } from "@/data/categoryProducts";
+import { fill, getBrands, getCategories, getCategory, getPage, getProducts, seoMetadata } from "@/lib/content";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return categories.map((c) => ({ slug: c.slug }));
+export async function generateStaticParams() {
+  return (await getCategories()).map((c) => ({ slug: c.slug }));
 }
 
-export const dynamicParams = false;
+// Categories added in the CMS after a build get their page on first visit.
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const category = categories.find((c) => c.slug === slug);
+  const category = await getCategory(slug);
   if (!category) return {};
 
-  return withSeo(
+  return seoMetadata(
     {
-      // title: `${category.title} | Natural Wunderz`, (the layout template adds the site name, so it showed twice)
-      title: category.title,
-      description: category.description,
-      openGraph: { images: [{ url: category.image, alt: category.title }] },
+      title: category.seo?.title || category.title,
+      description: category.seo?.description || category.description,
+      ogImage: category.seo?.ogImage || category.image || null,
     },
     `/categories/${slug}`,
   );
 }
 
+/** Content: CMS → Content → Categories / Products; fixed headings: Pages → Categories → Category page template. */
 export default async function SingleCategoryPage({ params }: PageProps) {
   const { slug } = await params;
-  const category = categories.find((c) => c.slug === slug);
-  if (!category) notFound();
+  const [category, categories, allProducts, page, brands] = await Promise.all([getCategory(slug), getCategories(), getProducts(), getPage("categories"), getBrands()]);
+  if (!category || !page.published) notFound();
 
-  const products = categoryProducts.filter((p) => p.categorySlug === slug);
-  const spotlight = categorySpotlights.find((s) => s.slug === slug);
+  const s = page.sections;
+  const t = s.category_page!;
+  const products = allProducts.filter((p) => p.categorySlug === slug);
+  const names = { category: category.title, category_lower: category.title.toLowerCase() };
 
   return (
     <>
@@ -55,7 +53,7 @@ export default async function SingleCategoryPage({ params }: PageProps) {
           crumbs={[{ label: "Categories", href: "/categories" }, { label: category.title }]}
           title={<>{category.title}.</>}
           intro={category.description}
-          aside={<CircleBadge href="#products" label="View Products" />}
+          aside={t.badge ? <CircleBadge href="#products" label={t.badge} /> : undefined}
         />
 
         {/* Single Category Catalog without category tabs, focused on products & formats */}
@@ -65,19 +63,17 @@ export default async function SingleCategoryPage({ params }: PageProps) {
             categoryTitle={category.title}
             categoryDescription={category.description}
             products={products}
-            spotlight={spotlight}
+            spotlight={category.spotlight}
+            categories={categories.map(({ slug, title, description }) => ({ slug, title, description }))}
+            brands={brands.map(({ slug, name }) => ({ slug, name }))}
           />
         </div>
 
         {/* Real Customer Testimonials */}
-        <Testimonials />
+        {s.testimonials && <SharedTestimonials />}
 
         {/* Contact Section */}
-        <Contact
-          title={`Develop ${category.title} Products With Us.`}
-          intro={`Looking for custom formulations, pack sizes, or Contract Manufacturing solutions in ${category.title.toLowerCase()}? Tell us what you have in mind.`}
-          defaultInterest="products"
-        />
+        <Contact title={fill(t.contact_title, names)} intro={fill(t.contact_intro, names)} defaultInterest="products" />
       </main>
       <SiteFooter />
     </>

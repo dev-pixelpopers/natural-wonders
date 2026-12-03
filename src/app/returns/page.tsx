@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/LegalPage";
-import { LEGAL_UPDATED, returns } from "@/data/legal";
-import { withSeo } from "@/lib/site";
+import { pageMetadata } from "@/lib/content";
 
-const intro = "Our approach to returns, product concerns and wholesale order issues.";
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("returns");
+}
 
-export const metadata: Metadata = withSeo({ title: "Returns", description: intro }, "/returns");
-
-export default function ReturnsPage() {
-  return <LegalPage title="Returns" href="/returns" updated={LEGAL_UPDATED} intro={intro} sections={returns} />;
+/** Text: CMS → Pages → Returns → Page content. */
+export default function Page() {
+  return <LegalPage slug="returns" />;
 }

@@ -9,14 +9,7 @@ import {
   type CategorySlug,
   type CategorySpotlight,
 } from "@/data/categoryProducts";
-import { categories } from "@/data/content";
-
-const brandFilterTabs = [
-  { id: "all", label: "All Brands" },
-  { id: "natural-wunderz", label: "Natural Wunderz" },
-  { id: "juice-day", label: "Juice Day" },
-  { id: "suzu", label: "Suzu" },
-];
+import type { Category } from "@/data/content";
 
 function ProductCard({ product }: { product: CategoryProduct }) {
   return (
@@ -106,7 +99,11 @@ type SingleCategoryCatalogProps = {
   categoryTitle: string;
   categoryDescription: string;
   products: CategoryProduct[];
-  spotlight?: CategorySpotlight;
+  spotlight?: CategorySpotlight | null;
+  /** Every category, for the "other categories" links. */
+  categories: Pick<Category, "slug" | "title" | "description">[];
+  /** Every brand in display order, for the brand filter (tabs without products here are hidden). */
+  brands: { slug: string; name: string }[];
 };
 
 export function SingleCategoryCatalog({
@@ -114,7 +111,11 @@ export function SingleCategoryCatalog({
   categoryTitle,
   products,
   spotlight,
+  categories,
+  brands,
 }: SingleCategoryCatalogProps) {
+  // One filter tab per brand (CMS → Brands, in that order); tabs without products here are hidden below.
+  const brandFilterTabs = [{ id: "all", label: "All Brands" }, ...brands.map((b) => ({ id: b.slug, label: b.name }))];
   const [activeBrand, setActiveBrand] = useState<string>("all");
   const [activeSubCategory, setActiveSubCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");

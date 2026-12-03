@@ -1,12 +1,19 @@
 import type { MetadataRoute } from "next";
-import { SITE_INDEXABLE, SITE_URL } from "@/lib/site";
 
-/** Served at /robots.txt. Blocks all crawlers until launch (SITE_INDEXABLE in src/lib/site.ts). */
-export default function robots(): MetadataRoute.Robots {
+import { getSite } from "@/lib/content";
+import { SITE_INDEXABLE } from "@/lib/site";
+
+/**
+ * /robots.txt — blocks all crawlers until launch (NEXT_PUBLIC_SITE_INDEXABLE in src/lib/site.ts).
+ * Once live, search engines and AI search crawlers can crawl the whole site; only the form and
+ * cache endpoints under /api/ are kept out. The address comes from CMS → Site settings.
+ */
+export default async function robots(): Promise<MetadataRoute.Robots> {
   if (!SITE_INDEXABLE) return { rules: [{ userAgent: "*", disallow: "/" }] };
+  const site = await getSite();
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: ["/api/"] }],
-    sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    sitemap: `${site.site_url}/sitemap.xml`,
+    host: site.site_url,
   };
 }

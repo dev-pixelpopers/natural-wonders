@@ -5,7 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
-import { pillars } from "@/data/content";
+import type { pillars as builtInPillars } from "@/data/content";
+import { Lines } from "@/components/ui/Lines";
+
+export type Pillar = (typeof builtInPillars)[number];
 import { cq, img } from "@/lib/design";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -25,14 +28,14 @@ const BASE_SIZE = 25;
 const BASE_LABEL_WIDTH = 228;
 
 /** CSS-variable pose of a fan position (what the `lg:` translate/rotate utilities read). */
-const pose = (i: number) => ({
-  "--x": f(pillars[i].x),
-  "--y": f(pillars[i].y),
-  "--r": `${pillars[i].rotate}deg`,
-});
+const pose = (pillars: Pillar[], i: number) => {
+  // The fan is designed for five cards; extra ones (added in the CMS) stack on the centre.
+  const p = pillars[i] ?? pillars[CENTER] ?? { x: 0, y: 0, rotate: 0 };
+  return { "--x": f(p.x), "--y": f(p.y), "--r": `${p.rotate}deg` };
+};
 
 // Was: function PillarCard({ label, icon, iconScale, size, labelWidth, rotate, withLeaves }: (typeof pillars)[number] & { withLeaves: boolean }) {
-function PillarCard({ label, icon, iconScale, size, labelWidth, withLeaves }: (typeof pillars)[number] & { withLeaves: boolean }) {
+function PillarCard({ label, icon, iconScale, size, labelWidth, withLeaves }: Pillar & { withLeaves: boolean }) {
   return (
     <div className="relative isolate aspect-[276/294] w-full">
       {/* Mint corner accents peeking out from behind the card */}
@@ -92,7 +95,7 @@ function PillarCard({ label, icon, iconScale, size, labelWidth, withLeaves }: (t
   );
 }
 
-export function WhyBrands() {
+export function WhyBrands({ heading, intro, pillars }: { heading: string; intro: string; pillars: Pillar[] }) {
   const trackRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -149,10 +152,11 @@ export function WhyBrands() {
           const label = `fan${step}`;
           tl.addLabel(label, step === 0 ? "-=0.1" : "-=0.35");
           pair.forEach(([i, from]) => {
+            if (!cards[i]) return;
             tl.set(cards[i], { autoAlpha: 1 }, label).fromTo(
               cards[i],
-              pose(from),
-              { ...pose(i), duration: 1, ease: "power3.out" },
+              pose(pillars, from),
+              { ...pose(pillars, i), duration: 1, ease: "power3.out" },
               label,
             );
           });
@@ -193,14 +197,14 @@ export function WhyBrands() {
           data-why-heading
           className="mx-auto max-w-[1426px] text-center font-valturin text-display text-white uppercase leading-[1]"
         >
-          Why Work With Us?
+          <Lines text={heading} />
         </h2>
         {/* max-sm:w-full: at 55% the intro was a narrow column on phones */}
         <p
           data-why-intro
           className="mx-auto mt-[clamp(28px,2.6042vw,50px)] max-w-[1049px] w-[55%] max-sm:w-full text-center text-body text-white lg:mt-[min(50px,3.5vh)]"
         >
-          With decades of manufacturing experience, we bring formulation, packaging and production together to get well-made products onto shelves faster and at price points that work.
+          {intro}
         </p>
 
         {/* Fan of pillars on large screens, a simple grid below */}
@@ -225,8 +229,8 @@ export function WhyBrands() {
                 key={pillar.label}
                 data-pillar
                 // Below lg: two per row, three from sm (same widths the grid columns had)
-                className={`@container relative ${STACKING[i]} w-[calc((100%-var(--gap))/2)] sm:w-[calc((100%-2*var(--gap))/3)] lg:w-(--w) lg:translate-x-(--x) lg:translate-y-(--y) lg:rotate-(--r) lg:[grid-area:1/1]`}
-                style={{ "--w": f(276), ...pose(i) } as CSSProperties}
+                className={`@container relative ${STACKING[i] ?? "z-10"} w-[calc((100%-var(--gap))/2)] sm:w-[calc((100%-2*var(--gap))/3)] lg:w-(--w) lg:translate-x-(--x) lg:translate-y-(--y) lg:rotate-(--r) lg:[grid-area:1/1]`}
+                style={{ "--w": f(276), ...pose(pillars, i) } as CSSProperties}
               >
                 <PillarCard {...pillar} withLeaves={i === CENTER} />
               </li>

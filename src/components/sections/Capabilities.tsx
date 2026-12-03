@@ -3,12 +3,13 @@
 
 import Image from "next/image";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { capabilityDetails } from "@/data/pages";
+export type CapabilityItem = { title: string; body: string; points: string[]; image?: string };
 import { img } from "@/lib/design";
 import { MotionToggle, useReducedMotion } from "@/components/ui/MotionToggle";
 import { SlideNav } from "@/components/ui/SlideNav";
 
-const photos = [
+/** Built-in photos for slides that have none of their own (CMS → Shared sections → Capabilities). */
+const PHOTOS = [
   "category-hair-care.jpg",
   "capabilities-formulation.jpg",
   "brand-natural-wunderz.jpg",
@@ -19,7 +20,8 @@ const photos = [
 ];
 
 
-export function Capabilities() {
+export function Capabilities({ items: capabilityDetails, heading }: { items: CapabilityItem[]; heading: string }) {
+  const photos = capabilityDetails.map((c, i) => c.image || img(PHOTOS[i % PHOTOS.length]));
   const totalSlides = capabilityDetails.length;
 
   // Start in the middle set
@@ -217,7 +219,7 @@ export function Capabilities() {
   return (
     <section className="relative overflow-x-clip pt-[clamp(80px,8.4896vw,163px)]">
       <h2 id="capabilities-heading" className="mx-auto max-w-[1651px] px-4 text-center font-valturin text-display leading-[0.98] text-white uppercase">
-        Capabilities Behind the Brands.
+        {heading}
       </h2>
 
       {/* <div
@@ -273,8 +275,8 @@ export function Capabilities() {
           >
             {photos.map((photo, i) => (
               <Image
-                key={photo}
-                src={img(photo)}
+                key={`${photo}-${i}`}
+                src={photo}
                 alt={capabilityDetails[i]?.title || ""}
                 fill
                 sizes="(min-width: 1024px) 800px, 100vw"
