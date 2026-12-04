@@ -48,6 +48,10 @@ class Fields
             ->label($label)
             ->placeholder($isVideo ? '/assets/videos/clip.mp4' : ($isIcon ? '/favicon.ico' : '/assets/inner/photo.webp'))
             ->helperText('A path on the website (e.g. /assets/…) or a full URL. Use Upload to add a new file.')
+            // Browsers / password managers were autofilling the admin login email into these path fields
+            // (seen in Site settings → Favicon → Home-screen icon). Not a login field: opt out of autofill.
+            ->autocomplete(false)
+            ->extraInputAttributes(['data-1p-ignore' => 'true', 'data-lpignore' => 'true', 'data-bwignore' => 'true', 'data-form-type' => 'other'])
             ->suffixAction(
                 Action::make('upload_'.str_replace('.', '_', $name))
                     ->icon('heroicon-o-arrow-up-tray')

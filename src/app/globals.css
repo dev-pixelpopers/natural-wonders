@@ -260,3 +260,8 @@ h4 {
     transform: none;
   }
 }
+
+/* Preloader already played this visit (src/lib/preloader.ts): never paint the cover again */
+html[data-preloader-seen] [data-preloader] {
+  display: none;
+}

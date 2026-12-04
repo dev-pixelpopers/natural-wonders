@@ -68,7 +68,8 @@ function BrandTile({
     >
       <Image
         src={photo}
-        alt=""
+        // Was: alt="" (the link's aria-label still names it for screen readers; alt is for image search)
+        alt={`${brand.name} beauty and personal-care products`}
         fill
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

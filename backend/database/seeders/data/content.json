@@ -2,8 +2,8 @@
   "settings": {
     "site_name": "Natural Wunderz",
     "site_title": "Natural Wunderz | Beauty & Personal Care Manufacturer",
-    "site_description": "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.",
-    "site_url": "https://www.naturalwunderz.com",
+    "site_description": "Natural Wunderz is a Southern California beauty and personal-care manufacturer and brand builder, taking hair, skin and body care from concept to shelf.",
+    "site_url": "https://www.nw-brands.com",
     "company_name": "Natural Wunderz",
     "company_email": "support@naturalwunderz.com",
     "company_location": "Southern California",
@@ -17,7 +17,7 @@
       "slug": "home",
       "title": "Home",
       "seo_title": "Natural Wunderz | Beauty & Personal Care Manufacturer",
-      "seo_description": "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.",
+      "seo_description": "Natural Wunderz is a Southern California beauty and personal-care manufacturer and brand builder, taking hair, skin and body care from concept to shelf.",
       "sections": [
         {
           "key": "hero",

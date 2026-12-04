@@ -79,7 +79,7 @@ class CategoryResource extends Resource
 
     public static function table(Table $table): Table
     {
-        $site = rtrim((string) Setting::get('site_url', 'https://www.naturalwunderz.com'), '/');
+        $site = rtrim((string) Setting::get('site_url', 'https://www.nw-brands.com'), '/');
 
         return $table
             ->columns([

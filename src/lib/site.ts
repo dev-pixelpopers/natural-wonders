@@ -5,7 +5,8 @@ import { contact, socials } from "@/data/content";
  * Site-wide SEO settings. Placeholder values: replace before launch.
  * SITE_URL can be set per environment with NEXT_PUBLIC_SITE_URL (no trailing slash).
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.naturalwunderz.com").replace(/\/$/, "");
+// Was: fallback "https://www.naturalwunderz.com" (pre-launch address); the live site is www.nw-brands.com
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.nw-brands.com").replace(/\/$/, "");
 /**
  * Search-engine indexing switch. OFF until launch: robots.txt blocks everything, every page sends
  * noindex/nofollow (meta tag + X-Robots-Tag header). To go live set NEXT_PUBLIC_SITE_INDEXABLE=true
@@ -13,8 +14,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.natura
  */
 export const SITE_INDEXABLE = process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
 export const SITE_NAME = "Natural Wunderz";
+// Was (118 chars): "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf."
 export const SITE_DESCRIPTION =
-  "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.";
+  "Natural Wunderz is a Southern California beauty and personal-care manufacturer and brand builder, taking hair, skin and body care from concept to shelf.";
 export const SITE_KEYWORDS = [
   "Natural Wunderz",
   "contract manufacturing",

@@ -96,9 +96,11 @@ class SiteSettings extends Page implements HasForms
                             ]),
                         SchemaComponents\Section::make('Search engine verification')->columns(2)->schema([
                             Forms\Components\TextInput::make('google_site_verification')->label('Google Search Console')
+                                ->autocomplete(false)
                                 ->placeholder('iovpXedxjvgPXgl6_27CWY_…')
                                 ->helperText('Only the content="…" value of the google-site-verification meta tag.'),
                             Forms\Components\TextInput::make('bing_site_verification')->label('Bing Webmaster Tools')
+                                ->autocomplete(false)
                                 ->helperText('Only the content="…" value of the msvalidate.01 meta tag.'),
                         ]),
                     ]),
@@ -186,7 +188,7 @@ class SiteSettings extends Page implements HasForms
                             ->description('When set, every save here tells the website to refresh its cached pages right away. Without it the website picks up changes within five minutes.')
                             ->schema([
                                 Forms\Components\TextInput::make('frontend_revalidate_url')->label('Revalidation URL')->url()
-                                    ->placeholder('https://www.naturalwunderz.com/api/revalidate'),
+                                    ->placeholder('https://www.nw-brands.com/api/revalidate'),
                                 Forms\Components\TextInput::make('frontend_revalidate_secret')->label('Shared secret')->password()->revealable()
                                     ->helperText('Must match REVALIDATE_SECRET in the website’s environment.')
                                     ->suffixAction(\Filament\Actions\Action::make('generate')->icon('heroicon-o-key')->tooltip('Generate')

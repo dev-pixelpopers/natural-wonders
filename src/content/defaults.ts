@@ -189,8 +189,10 @@ export const pageDefaults = {
     title: "Home",
     seo: {
       title: "Natural Wunderz | Beauty & Personal Care Manufacturer",
+      // Was (118 chars, under the 120–160 SEO range):
+      // "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.",
       description:
-        "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.",
+        "Natural Wunderz is a Southern California beauty and personal-care manufacturer and brand builder, taking hair, skin and body care from concept to shelf.",
     },
     sections: {
       hero: {
@@ -614,9 +616,11 @@ export type PageSlug = keyof typeof pageDefaults;
 export const siteDefaults = {
   site_name: "Natural Wunderz",
   site_title: "Natural Wunderz | Beauty & Personal Care Manufacturer",
+  // Was (118 chars): "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.",
   site_description:
-    "Natural Wunderz is a beauty and personal-care manufacturer and brand builder, bringing products from concept to shelf.",
-  site_url: "https://www.naturalwunderz.com",
+    "Natural Wunderz is a Southern California beauty and personal-care manufacturer and brand builder, taking hair, skin and body care from concept to shelf.",
+  // Was: site_url: "https://www.naturalwunderz.com",
+  site_url: "https://www.nw-brands.com",
   company_name: "Natural Wunderz",
   company_email: contactInfo.email,
   company_location: "Southern California",

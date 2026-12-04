@@ -42,7 +42,7 @@ class RedirectResource extends Resource
                 ->schema([
                     Forms\Components\TextInput::make('from_path')
                         ->label('Old address')
-                        ->placeholder('/old-page  or  https://www.naturalwunderz.com/old-page')
+                        ->placeholder('/old-page  or  https://www.nw-brands.com/old-page')
                         ->helperText('Paste the address Google shows — the domain is removed for you. End with /* to cover a whole folder (e.g. /old-blog/*).')
                         ->required()
                         ->maxLength(500)
@@ -89,7 +89,7 @@ class RedirectResource extends Resource
 
     public static function table(Table $table): Table
     {
-        $site = rtrim((string) Setting::get('site_url', 'https://www.naturalwunderz.com'), '/');
+        $site = rtrim((string) Setting::get('site_url', 'https://www.nw-brands.com'), '/');
 
         return $table
             ->columns([

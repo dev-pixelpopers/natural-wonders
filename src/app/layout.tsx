@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import PreloaderGate from "@/components/preloader/PreloaderGate";
 import { pageDefaults } from "@/content/defaults";
 import { CONSENT_MODE_DEFAULT_SCRIPT } from "@/lib/consent";
+import { PRELOADER_SEEN_SCRIPT } from "@/lib/preloader";
 import { getNavigation, getShared, getSite, socialLinks } from "@/lib/content";
 import { SITE_INDEXABLE, SITE_KEYWORDS, SITE_LOCALE, THEME_COLOR, TWITTER_HANDLE } from "@/lib/site";
 import "./globals.css";
@@ -107,8 +108,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const headerMenu = shared.header_menu ?? pageDefaults.shared.sections.header_menu.content;
 
   return (
-    <html lang="en" className="h-full antialiased">
+    // Was: <html lang="en" className="h-full antialiased"> — suppressHydrationWarning because PRELOADER_SEEN_SCRIPT
+    // may add data-preloader-seen to <html> before React hydrates (that attribute only, children are still checked)
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <head>
+        {/* Preloader already played this visit: hide it before first paint (src/lib/preloader.ts) */}
+        <script id="preloader-seen" dangerouslySetInnerHTML={{ __html: PRELOADER_SEEN_SCRIPT }} />
         {/* Google Consent Mode v2 defaults (all denied) — must run before any Google tag. Sets no cookies. */}
         <script id="consent-mode-default" dangerouslySetInnerHTML={{ __html: CONSENT_MODE_DEFAULT_SCRIPT }} />
         {/* Fonts used above the fold: start downloading before the CSS is parsed */}

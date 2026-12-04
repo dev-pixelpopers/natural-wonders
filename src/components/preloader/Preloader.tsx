@@ -126,7 +126,9 @@ function trackLoading(onProgress: (p: number) => void, maxWait: number) {
   };
 }
 
-export default function Preloader({ onReveal, onComplete, maxWait = 8000, className = "" }: PreloaderProps) {
+// Was: maxWait = 8000. Up to 8s of cover kept PageSpeed / GTmetrix from finding the page's main content (NO_LCP),
+// and the audit's phone / tablet previews only showed the loader. 3.5s still covers a typical load.
+export default function Preloader({ onReveal, onComplete, maxWait = 3500, className = "" }: PreloaderProps) {
   const root = useRef<HTMLDivElement>(null);
   const onRevealRef = useRef(onReveal);
   const onCompleteRef = useRef(onComplete);
@@ -316,6 +318,8 @@ export default function Preloader({ onReveal, onComplete, maxWait = 8000, classN
   return (
     <div
       ref={root}
+      // Hidden by CSS (globals.css) before first paint once it has played this visit (PreloaderGate)
+      data-preloader
       aria-busy="true"
       className={`fixed inset-0 z-[100] flex flex-col overflow-hidden bg-moss text-cream select-none ${className}`}
     >

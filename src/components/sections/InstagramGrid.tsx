@@ -47,7 +47,8 @@ function PostTile({ post }: { post: InstagramPost }) {
       ) : (
         <Image
           src={still ?? post.mediaUrl}
-          alt=""
+          // Was: alt="" (the link's aria-label still names it for screen readers; alt is for image search)
+          alt={`Natural Wunderz on Instagram: ${label}`}
           fill
           sizes="(min-width: 1024px) 20vw, 50vw"
           unoptimized={isRemote(still ?? post.mediaUrl)}

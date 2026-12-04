@@ -25,7 +25,7 @@ class EditPage extends EditRecord
     {
         /** @var Page $page */
         $page = $this->record;
-        $site = rtrim((string) Setting::get('site_url', 'https://www.naturalwunderz.com'), '/');
+        $site = rtrim((string) Setting::get('site_url', 'https://www.nw-brands.com'), '/');
 
         return [
             Actions\Action::make('view')->label('View page')->icon('heroicon-o-arrow-top-right-on-square')->color('gray')

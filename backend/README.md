@@ -123,7 +123,7 @@ On hosts where the document root can’t point at `public/`, the root
 Add a cron entry for `php artisan schedule:run` every minute so the Instagram
 token is refreshed weekly. On the website’s host set `CMS_API_URL` and
 `REVALIDATE_SECRET`, and fill in **Site settings → Frontend** with
-`https://www.naturalwunderz.com/api/revalidate` and the same secret.
+`https://www.nw-brands.com/api/revalidate` and the same secret.
 
 The CMS sends `X-Robots-Tag: noindex` on everything it serves, so it never
 shows up in search results.
