@@ -19,7 +19,9 @@ export default async function AboutPage() {
   const stats = shared.stats?.items ?? [];
 
   return (
-    <>
+    // Was: <> … </>. QA: the Reach arc (3568px tall at 1920) hung below the footer, leaving an empty band under it.
+    // overflow-clip here trims anything past the footer without clipping the contact form's overhang into the footer.
+    <div className="overflow-clip">
       <main className="relative overflow-x-clip bg-forest">
         <PageHero
           crumbs={[{ label: "About Us" }]}
@@ -32,7 +34,8 @@ export default async function AboutPage() {
         {s.story && (
         <section id="story" className="relative scroll-mt-10 px-gutter-x pt-[clamp(40px,3.125vw,60px)]">
           {/* grid-cols-1 (minmax(0,1fr)): the stacked column can't grow past the screen, so the photo's max-w-full holds on phones */}
-          <div className="mx-auto grid max-w-[1650px] grid-cols-1 items-center gap-[clamp(64px,4.8438vw,93px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,720px)]">
+          {/* Was: lg:grid-cols-[…] (side by side from 1024). QA 1024: the photo shrank to a thumbnail next to the copy, so it now stacks up to 1025px. */}
+          <div className="mx-auto grid max-w-[1650px] grid-cols-1 items-center gap-[clamp(64px,4.8438vw,93px)] min-[1026px]:grid-cols-[minmax(0,1fr)_minmax(0,720px)]">
             {/* Below 1025px the photo is 50vh tall: the wrapper gets the matching width (50vh × 773/736), so the photo keeps its
                 ratio (the mask isn't stretched) and the leaf below stays on its corner. max-w-full keeps it inside narrow phones. */}
             {/* Was: <div className="relative"> */}
@@ -67,8 +70,8 @@ export default async function AboutPage() {
             <div>
               <SectionHeading layout="left" eyebrow={s.story.eyebrow} title={<Lines text={s.story.title} />} />
               <div className="relative mt-[clamp(28px,2.6042vw,50px)]">
-                <div aria-hidden className="absolute -top-[25px] left-0 hidden h-[2px] w-[clamp(140px,10.4167vw,200px)] bg-linear-to-r from-forest to-white lg:block" />
-                <div className="ml-auto flex min-w-[120]:max-w-[565px] flex-col gap-[clamp(16px,1.25vw,24px)] text-body text-white lg:text-right">
+                <div aria-hidden className="absolute -top-[25px] left-0 hidden h-[2px] w-[clamp(140px,10.4167vw,200px)] bg-linear-to-r from-forest to-white min-[1026px]:block" />
+                <div className="ml-auto flex min-w-[120]:max-w-[565px] flex-col gap-[clamp(16px,1.25vw,24px)] text-body text-white min-[1026px]:text-right">
                   {s.story.paragraphs.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -157,6 +160,6 @@ export default async function AboutPage() {
         {s.contact && <Contact />}
       </main>
       <SiteFooter overlap={!!s.contact} />
-    </>
+    </div>
   );
 }

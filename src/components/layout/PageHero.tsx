@@ -93,7 +93,13 @@ export function PageHero({ title, intro, crumbs, aside, children }: PageHeroProp
 
         {(intro || aside) && (
           <div className="relative mt-[clamp(22px,2.0834vw,40px)] flex flex-col items-center gap-[clamp(22px,2.0834vw,40px)] xl:block">
-            {intro && <p className="mx-auto max-w-[945px] text-center text-lead text-cream">{intro}</p>}
+            {/* Was: <p className="mx-auto max-w-[945px] text-center text-lead text-cream">. QA 1440–1280: the centred intro ran under the
+                round badge on the right. With a badge, from xl the intro also leaves room for the badge on both sides (keeps it centred). */}
+            {intro && (
+              <p className={`mx-auto max-w-[945px] text-center text-lead text-cream ${aside ? "xl:max-w-[min(945px,calc(100%-2*clamp(180px,10.9375vw,210px)-48px))]" : ""}`}>
+                {intro}
+              </p>
+            )}
             {aside && <div className="xl:absolute xl:top-[-30px] xl:right-0">{aside}</div>}
           </div>
         )}
@@ -106,10 +112,13 @@ export function PageHero({ title, intro, crumbs, aside, children }: PageHeroProp
 
 /** The dashed-circle badge from the homepage hero, linking anywhere. */
 export function CircleBadge({ href, label }: { href: string; label: string }) {
+  // QA mobile: the badge was large for a phone and its arrow sat right of centre. Below sm it is 150px with the arrow
+  // centred over the label (max-sm: classes); from sm it is unchanged.
   return (
     <Link
       href={href}
-      className="group relative flex size-[clamp(180px,10.9375vw,210px)] shrink-0 flex-col items-center justify-center text-center"
+      // Was: className="group relative flex size-[clamp(180px,10.9375vw,210px)] shrink-0 flex-col items-center justify-center text-center"
+      className="group relative flex size-[clamp(180px,10.9375vw,210px)] shrink-0 flex-col items-center justify-center text-center max-sm:size-[150px]"
     >
       <Image
         src={img("circle-dashed-lg.png")}
@@ -123,9 +132,11 @@ export function CircleBadge({ href, label }: { href: string; label: string }) {
         alt=""
         width={41}
         height={41}
-        className="relative ml-[12px] size-[clamp(34px,2.1355vw,41px)] -rotate-45 object-contain"
+        // Was: className="relative ml-[12px] size-[clamp(34px,2.1355vw,41px)] -rotate-45 object-contain"
+        className="relative ml-[12px] size-[clamp(34px,2.1355vw,41px)] -rotate-45 object-contain max-sm:ml-0 max-sm:size-[30px]"
       />
-      <span className="relative mt-[14px] w-[clamp(116px,7.0313vw,135px)] text-[clamp(19px,1.0938vw,21px)] leading-[1.21] text-cream">
+      {/* Was: className="relative mt-[14px] w-[clamp(116px,7.0313vw,135px)] text-[clamp(19px,1.0938vw,21px)] leading-[1.21] text-cream" */}
+      <span className="relative mt-[14px] w-[clamp(116px,7.0313vw,135px)] text-[clamp(19px,1.0938vw,21px)] leading-[1.21] text-cream max-sm:mt-[10px] max-sm:w-[110px] max-sm:text-[17px]">
         {label}
       </span>
     </Link>

@@ -73,7 +73,9 @@ export function ContactForm({ defaultInterest, copy }: { defaultInterest?: strin
     <form
       noValidate
       onSubmit={onSubmit}
-      className="relative rounded-[8px] border border-white bg-paper px-6 pt-[clamp(32px,2.5521vw,49px)] pb-[clamp(32px,2.3959vw,46px)] text-forest sm:pr-[clamp(24px,2.6563vw,51px)] sm:pl-[clamp(24px,2.7605vw,53px)]"
+      // QA 1366/1280: the form (beside the panel copy from xl) was too tall for laptop screens; between xl and 1440px its
+      // padding, field spacing and message box are tighter (the max-[1440px] classes). Was the same classes without them.
+      className="relative rounded-[8px] border border-white bg-paper px-6 pt-[clamp(32px,2.5521vw,49px)] pb-[clamp(32px,2.3959vw,46px)] text-forest sm:pr-[clamp(24px,2.6563vw,51px)] sm:pl-[clamp(24px,2.7605vw,53px)] xl:max-[1440px]:pt-7 xl:max-[1440px]:pb-7"
     >
       <h3 className="text-[clamp(32px,3.44vw,66px)] leading-[1.15] tracking-[-1.12px] sm:whitespace-nowrap">
         <span className="block font-medium">{copy.heading_line_1}</span>
@@ -105,7 +107,7 @@ export function ContactForm({ defaultInterest, copy }: { defaultInterest?: strin
           </div>
 
           <p className="mt-[clamp(16px,1.25vw,24px)] text-[15px] text-forest/85">{copy.required_note}</p>
-          <div className="mt-[clamp(20px,1.7188vw,33px)] flex flex-col gap-[clamp(28px,2.5521vw,49px)]">
+          <div className="mt-[clamp(20px,1.7188vw,33px)] flex flex-col gap-[clamp(28px,2.5521vw,49px)] xl:max-[1440px]:gap-5">
             <label className="block">
               {/* <span className="sr-only">Name</span> */}
               <span className={labelClass}>{copy.name_label}</span>
@@ -176,7 +178,7 @@ export function ContactForm({ defaultInterest, copy }: { defaultInterest?: strin
                 required
                 aria-invalid={!!errors.message}
                 aria-describedby={describedBy("message")}
-                className={`${fieldClass} ${border("message")} h-[clamp(88px,5.7292vw,110px)] resize-none`}
+                className={`${fieldClass} ${border("message")} h-[clamp(88px,5.7292vw,110px)] resize-none xl:max-[1440px]:h-[72px]`}
               />
               <FieldError id="message-error" message={errors.message} />
             </label>
@@ -191,7 +193,7 @@ export function ContactForm({ defaultInterest, copy }: { defaultInterest?: strin
           <button
             type="submit"
             disabled={status.state === "sending"}
-            className="mt-[clamp(24px,1.9271vw,37px)] h-[clamp(44px,2.6563vw,51px)] min-w-[clamp(120px,7.6042vw,146px)] rounded-[6px] bg-sage-ink px-6 font-[Helvetica,Arial,sans-serif] text-[clamp(16px,1.0417vw,20px)] leading-none text-white capitalize transition-colors hover:bg-forest disabled:cursor-wait disabled:opacity-70"
+            className="mt-[clamp(24px,1.9271vw,37px)] xl:max-[1440px]:mt-5 h-[clamp(44px,2.6563vw,51px)] min-w-[clamp(120px,7.6042vw,146px)] rounded-[6px] bg-sage-ink px-6 font-[Helvetica,Arial,sans-serif] text-[clamp(16px,1.0417vw,20px)] leading-none text-white capitalize transition-colors hover:bg-forest disabled:cursor-wait disabled:opacity-70"
           >
             {status.state === "sending" ? copy.sending_label : copy.submit_label}
           </button>

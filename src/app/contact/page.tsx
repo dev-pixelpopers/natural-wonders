@@ -43,7 +43,16 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                       {c.icon && <Image src={c.icon} alt="" width={32} height={32} className="size-[32px] object-contain brightness-0 invert" />}
                     </span>
                     <p className="text-[14px] tracking-[0.12em] text-mint uppercase">{c.label}</p>
-                    <p className="font-valturin text-[clamp(1.5rem,2vw,2.25rem)] leading-[1] break-all sm:break-normal">{c.value}</p>
+                    {/* Was: <p className="font-valturin text-[clamp(1.5rem,2vw,2.25rem)] leading-[1] break-all sm:break-normal">
+                        QA mobile: the email address broke mid-word ("…wunderz.co / m"). An email now stays on one line on phones,
+                        its size easing down with the screen width so it fits; other values keep the old behaviour. */}
+                    <p
+                      className={`font-valturin text-[clamp(1.5rem,2vw,2.25rem)] leading-[1] ${
+                        String(c.value).includes("@") ? "max-sm:text-[min(1.5rem,5.6vw)] max-sm:whitespace-nowrap" : "break-all sm:break-normal"
+                      }`}
+                    >
+                      {c.value}
+                    </p>
                     <p className="text-[15px] text-white/80">{c.note}</p>
                   </div>
                 );
@@ -81,7 +90,9 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           </section>
         )}
 
-        <Contact title={s.contact?.title} intro={s.contact?.intro} defaultInterest={defaultInterest} />
+        {/* Was: <Contact title={s.contact?.title} intro={s.contact?.intro} defaultInterest={defaultInterest} />
+            QA: no "Inquire Now" link on the Contact page itself. */}
+        <Contact title={s.contact?.title} intro={s.contact?.intro} defaultInterest={defaultInterest} showLink={false} />
       </main>
       <SiteFooter />
     </>

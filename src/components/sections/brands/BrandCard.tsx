@@ -57,8 +57,11 @@ export function BrandCard({ brand, className = "", style }: BrandCardProps) {
         }}
       >
   
+        {/* Was: className="leading-[1.35]". QA 1024 / mobile: on a small card the story sat on top of the product photo and
+            couldn't be read. It now shows only when the card is at least 600px wide; the same story is in the text
+            next to the card on the Brands page, so nothing is lost. */}
         <p
-          className="leading-[1.35]"
+          className="leading-[1.35] @max-[37.5rem]:hidden"
           style={{
             marginTop: `max(10px, ${u(20)})`,
             fontSize: `max(13px, ${u(18)})`,

@@ -180,7 +180,10 @@ export function SiteHeader({
               </ol>
             </nav>
 
-            <div className="flex flex-col gap-[clamp(24px,2.0834vw,40px)] lg:justify-end lg:pb-4">
+            {/* Was: <div className="flex flex-col gap-[clamp(24px,2.0834vw,40px)] lg:justify-end lg:pb-4"> (sat at the bottom of the tall
+                nav list, below the fold on laptop screens). QA: the contact details now come first: above the nav when stacked
+                (order-first), and from lg pinned to the top of their column while the menu scrolls (sticky). */}
+            <div className="order-first flex flex-col gap-[clamp(24px,2.0834vw,40px)] lg:sticky lg:top-(--header-pt) lg:order-none lg:col-start-2 lg:row-start-1 lg:self-start lg:pb-4">
               <p className="font-valturin text-[clamp(1.75rem,2.6vw,3rem)] leading-[1] uppercase">
                 {menu.tagline}
               </p>

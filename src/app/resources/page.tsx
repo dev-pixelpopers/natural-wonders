@@ -32,12 +32,13 @@ export default async function ResourcesPage() {
         {/* Resource cards */}
         {s.cards && s.cards.items.length > 0 && (
         <section className="px-gutter-x">
-          <ul className="mx-auto grid max-w-[1650px] gap-10 md:grid-cols-3 md:gap-8">
+          {/* Was: gap-10 md:grid-cols-3 md:gap-8. QA: 1 per row up to 768px, 2 per row up to 1024px, 3 above. */}
+          <ul className="mx-auto grid max-w-[1650px] gap-10 min-[769px]:grid-cols-2 min-[769px]:gap-8 min-[1025px]:grid-cols-3">
             {s.cards.items.map((r) => (
               <li key={r.title}>
                 <Link href={r.href} className="group flex h-full flex-col overflow-hidden rounded-[33px] bg-sand text-forest shadow-[0_4px_120px_rgba(0,0,0,0.35)]">
                   <div className="relative m-3 aspect-[4/3] overflow-hidden rounded-[24px]">
-                    <Image src={r.image || img("capabilities-formulation.jpg")} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={r.image || img("capabilities-formulation.jpg")} alt="" fill sizes="(min-width: 1025px) 33vw, (min-width: 769px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                     <span className="absolute top-4 left-4 rounded-[10px] bg-forest/85 px-4 py-2 text-[13px] tracking-[0.08em] text-white uppercase">
                       {r.kind}
                     </span>
@@ -66,7 +67,10 @@ export default async function ResourcesPage() {
         {/* FAQ */}
         {s.faq && faqs.length > 0 && (
         <section id="faq" className="scroll-mt-10 px-gutter-x pt-[clamp(96px,10vw,180px)]">
-          <div className="mx-auto grid max-w-[1650px] gap-[clamp(56px,5vw,96px)] lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
+          {/* Was: lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)]. QA: on wide screens "QUESTIONS," was wider than the 520px column and
+              broke as "QUESTION / S,"; the heading column now grows with the viewport (≈690px at 1920). QA 1024: the two
+              columns were cramped, so they stack up to 1024px. */}
+          <div className="mx-auto grid max-w-[1650px] gap-[clamp(56px,5vw,96px)] min-[1025px]:grid-cols-[minmax(0,clamp(440px,36vw,720px))_minmax(0,1fr)]">
             <div>
               <SectionHeading layout="left" eyebrow={s.faq.eyebrow} title={<Lines text={s.faq.title} />} />
               <p className="mt-[clamp(18px,1.6667vw,32px)] max-w-[440px] text-body text-white/85">
@@ -82,7 +86,8 @@ export default async function ResourcesPage() {
                 aria-hidden
                 width={515}
                 height={266}
-                className="mt-[clamp(31px,2.9167vw,56px)] hidden h-auto w-[clamp(224px,16.6667vw,320px)] rotate-[7.64deg] lg:block"
+                // Was: … lg:block (shown from 1024); now only with the two-column layout
+                className="mt-[clamp(31px,2.9167vw,56px)] hidden h-auto w-[clamp(224px,16.6667vw,320px)] rotate-[7.64deg] min-[1025px]:block"
               />
             </div>
             <Faq items={faqs} />

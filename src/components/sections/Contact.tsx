@@ -11,10 +11,13 @@ type ContactProps = {
   intro?: string | null;
   /** Pre-selects the form's "Area of Interest". */
   defaultInterest?: string;
+  /** Show the panel's "Inquire Now →" link (default). QA: hidden on the Contact page, where it only linked to itself. */
+  showLink?: boolean;
 };
 
 /** The contact panel and form. Copy: CMS → Pages → Shared sections → Contact panel / Contact form. */
-export async function Contact({ title, intro, defaultInterest }: ContactProps) {
+// Was: export async function Contact({ title, intro, defaultInterest }: ContactProps) {
+export async function Contact({ title, intro, defaultInterest, showLink = true }: ContactProps) {
   const shared = await getShared();
   const panel = shared.contact;
   const form = shared.contact_form;
@@ -27,7 +30,10 @@ export async function Contact({ title, intro, defaultInterest }: ContactProps) {
       {/* <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 bg-night" style={{ top: "calc(clamp(120px, 13.6vw, 261px) + 488px)" }} /> */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 bg-night" style={{ top: "calc(clamp(120px, 13.6vw, 261px) + clamp(390px, 25.4167vw, 488px))" }} />
 
-      <div className="grid min-h-[clamp(520px,33.8542vw,650px)] gap-10 rounded-[10px] border border-[#dbdbdb] bg-sage p-6 sm:pr-[clamp(24px,5.4167vw,104px)] sm:pl-[clamp(24px,2.3438vw,45px)] xl:grid-cols-[minmax(360px,1fr)_minmax(0,723px)] xl:gap-[clamp(24px,1.6667vw,32px)] xl:p-0 xl:pr-[clamp(24px,5.4167vw,104px)] xl:pl-[clamp(24px,2.3438vw,45px)]">
+      {/* Was: xl:grid-cols-[minmax(360px,1fr)_minmax(0,723px)]. QA 1440–1280: the form column took 723px whenever it could, so long
+          heading words ("CAPABILITIES", "GENTLEMEN", "CATEGORIES") ran behind the form. The form column now scales with the
+          viewport (723px at 1920) and leaves the heading its room. */}
+      <div className="grid min-h-[clamp(520px,33.8542vw,650px)] gap-10 rounded-[10px] border border-[#dbdbdb] bg-sage p-6 sm:pr-[clamp(24px,5.4167vw,104px)] sm:pl-[clamp(24px,2.3438vw,45px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,clamp(440px,37.6vw,723px))] xl:gap-[clamp(24px,1.6667vw,32px)] xl:p-0 xl:pr-[clamp(24px,5.4167vw,104px)] xl:pl-[clamp(24px,2.3438vw,45px)]">
         <div className="flex flex-col xl:pt-[clamp(48px,4.2188vw,81px)] xl:pb-[clamp(28px,2.2396vw,43px)] items-center justify-center text-center xl:items-start xl:text-left">
           <h2 className="max-w-[638px] font-valturin text-display text-white uppercase">
             <Lines text={title || panel.title} />
@@ -36,6 +42,7 @@ export async function Contact({ title, intro, defaultInterest }: ContactProps) {
             {intro || panel.intro}
           </p>
 
+          {showLink && (
           <div className="mt-[clamp(40px,4.4271vw,85px)] flex max-w-[535px] flex-wrap items-center justify-between gap-[clamp(16px,1.25vw,24px)] text-white capitalize">
             {/* <a href={`tel:${contact.phone}`} className="flex items-center gap-[29px]">
               <span className="relative size-[49px] shrink-0">
@@ -58,6 +65,7 @@ export async function Contact({ title, intro, defaultInterest }: ContactProps) {
               <Image src={img("arrow-inquire.svg")} alt="" width={13} height={11} className="h-[11px] w-[12.75px]" />
             </Link>
           </div>
+          )}
         </div>
 
         <div className="xl:mt-[clamp(40px,3.3855vw,65px)] xl:-mb-(--contact-overhang) xl:self-start">

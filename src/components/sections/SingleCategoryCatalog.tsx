@@ -16,14 +16,17 @@ function ProductCard({ product }: { product: CategoryProduct }) {
     <article className="group relative flex flex-col justify-between rounded-[28px] border border-white/50 bg-sand p-[clamp(24px,1.4584vw,28px)] text-forest shadow-[0_4px_25px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.18)]">
       <div>
         {/* Top bar: Brand badge & Size */}
-        <div className="flex items-center justify-between gap-2">
+        {/* Was: flex items-center justify-between gap-2, with the badge and size free to wrap word by word
+            ("NATURAL / WUNDERZ", "32 fl oz (946 / ml)"). QA 1600–1024: each now stays on one line; if the card is too
+            narrow for both, the size drops below the badge as a whole. */}
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
           <Link
             href={`/brands/${product.brandSlug}`}
-            className="rounded-full bg-forest/8 px-3 py-1 font-gotham text-[11px] font-semibold tracking-[0.06em] text-forest uppercase transition-colors hover:bg-forest hover:text-cream"
+            className="rounded-full bg-forest/8 px-3 py-1 font-gotham text-[11px] font-semibold tracking-[0.06em] whitespace-nowrap text-forest uppercase transition-colors hover:bg-forest hover:text-cream"
           >
             {product.brand}
           </Link>
-          <span className="font-gotham text-[12px] text-forest/85">
+          <span className="ml-auto font-gotham text-[12px] whitespace-nowrap text-forest/85">
             {product.size}
           </span>
         </div>
@@ -154,7 +157,9 @@ export function SingleCategoryCatalog({
         {/* Category Spotlight Banner */}
         {spotlight && (
           <div className="overflow-hidden rounded-[36px] border border-white/20 bg-sand p-[clamp(32px,3.3334vw,64px)] text-forest shadow-[0_8px_40px_rgba(0,0,0,0.18)]">
-            <div className="grid items-center gap-[clamp(40px,3.3334vw,64px)] lg:grid-cols-2">
+            {/* Was: lg:grid-cols-2 (copy left, image right from 1024). QA: up to 1025px the lineup image now comes first and
+                the copy follows; side by side from 1026px. */}
+            <div className="grid items-center gap-[clamp(40px,3.3334vw,64px)] min-[1026px]:grid-cols-2">
               <div>
                 <span className="font-gotham text-[12px] font-semibold tracking-[0.16em] text-sage-ink uppercase">
                   Category Spotlight • {spotlight.brand}
@@ -193,7 +198,8 @@ export function SingleCategoryCatalog({
               </div>
 
               {/* Presentation lineup image */}
-              <div className="relative mx-auto aspect-[16/10] w-full max-w-[620px] overflow-hidden rounded-[24px] bg-cream/70 p-4 shadow-inner">
+              {/* Was: className="relative mx-auto aspect-[16/10] w-full max-w-[620px] …" (always after the copy) */}
+              <div className="relative mx-auto aspect-[16/10] w-full max-w-[620px] overflow-hidden rounded-[24px] bg-cream/70 p-4 shadow-inner max-[1025px]:order-first">
                 <Image
                   src={spotlight.presentationImage}
                   alt={spotlight.title}
@@ -312,7 +318,8 @@ export function SingleCategoryCatalog({
         </div>
 
         {/* Results summary bar */}
-        <div className="mt-[clamp(22px,2.0834vw,40px)] flex items-center justify-between px-2 text-cream">
+        {/* Was: flex items-center justify-between px-2 (no gap: "Reset Filters" wrapped onto two lines on phones) */}
+        <div className="mt-[clamp(22px,2.0834vw,40px)] flex items-center justify-between gap-4 px-2 text-cream">
           {/* Announced to screen readers as filters and search change the list */}
           <p role="status" className="font-gotham text-[14px] text-cream/80">
             Showing <strong className="text-mint">{filteredProducts.length}</strong> of{" "}
@@ -331,7 +338,8 @@ export function SingleCategoryCatalog({
                 setActiveSubCategory("all");
                 setSearchQuery("");
               }}
-              className="text-[13px] text-mint underline decoration-mint/40 hover:decoration-mint"
+              // Was: className="text-[13px] text-mint underline decoration-mint/40 hover:decoration-mint"
+              className="shrink-0 text-[13px] whitespace-nowrap text-mint underline decoration-mint/40 hover:decoration-mint"
             >
               Reset Filters
             </button>
@@ -339,8 +347,10 @@ export function SingleCategoryCatalog({
         </div>
 
         {/* Product Cards Grid */}
+        {/* Product grid was: grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4. QA: 2 per row up to 1024px, 3 per row up to
+            1366px, 4 above that. */}
         {filteredProducts.length > 0 ? (
-          <div className="mt-[clamp(18px,1.6667vw,32px)] grid grid-cols-1 gap-[clamp(16px,1.25vw,24px)] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-[clamp(18px,1.6667vw,32px)] grid grid-cols-1 gap-[clamp(16px,1.25vw,24px)] min-[640px]:grid-cols-2 min-[1025px]:grid-cols-3 min-[1367px]:grid-cols-4">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

@@ -78,7 +78,8 @@ export default async function CapabilitiesPage() {
         {s.integrated && (
         <section className="px-gutter-x pt-[clamp(96px,10vw,180px)]">
           <div className="mx-auto max-w-[1650px] rounded-[33px] bg-sand px-[clamp(24px,3.3334vw,64px)] py-[clamp(64px,5vw,96px)] text-forest">
-            <SectionHeading tone="dark" layout="split" title={<Lines text={s.integrated.title} />} body={s.integrated.body} />
+            {/* Was: <SectionHeading tone="dark" layout="split" title={…} body={…} />. QA mobile: heading and copy centred when stacked (below lg). */}
+            <SectionHeading tone="dark" layout="split" centerStacked title={<Lines text={s.integrated.title} />} body={s.integrated.body} />
             <ul className="mt-[clamp(35px,3.3334vw,64px)] grid gap-[clamp(22px,2.0834vw,40px)] sm:grid-cols-2 lg:grid-cols-5">
               {pillars.map((p) => (
                 <li key={p.label} className="flex flex-col items-center gap-[clamp(16px,1.0417vw,20px)] text-center">

@@ -71,7 +71,10 @@ function BrandTile({
         // Was: alt="" (the link's aria-label still names it for screen readers; alt is for image search)
         alt={`${brand.name} beauty and personal-care products`}
         fill
-        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw"
+        // Was: sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw". QA 1440–1024: photos looked blurry. The photos are
+        // landscape (~1.8:1) but the cards are portrait/square with object-cover, so the photo is drawn at about
+        // card height × 1.8 wide, far wider than the card; and 1024–1279 is two columns, not four. sizes now asks for that width.
+        sizes="(min-width: 1280px) 60vw, (min-width: 960px) 90vw, (min-width: 640px) 120vw, 150vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         style={{ objectPosition: brand.photoPosition || "50% 50%" }}
       />

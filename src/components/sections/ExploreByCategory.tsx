@@ -37,7 +37,8 @@ export function ExploreByCategory({ contained = true, className = "pt-[clamp(22p
         </p>
       </div>
 
-      <div className="mt-[clamp(31px,2.9167vw,56px)] grid grid-cols-1 gap-[clamp(16px,1.25vw,24px)] md:grid-cols-2 lg:grid-cols-3">
+      {/* Was: md:grid-cols-2 lg:grid-cols-3. QA 1024: three cards were too narrow for "Browse Category Page →", so 3 per row from 1025px. */}
+      <div className="mt-[clamp(31px,2.9167vw,56px)] grid grid-cols-1 gap-[clamp(16px,1.25vw,24px)] min-[768px]:grid-cols-2 min-[1025px]:grid-cols-3">
         {categories.map((cat, idx) => {
           const count = categoryProducts.filter((p) => p.categorySlug === cat.slug).length;
           return (
@@ -65,11 +66,12 @@ export function ExploreByCategory({ contained = true, className = "pt-[clamp(22p
                 </p>
               </div>
 
-              <div className="mt-[clamp(18px,1.6667vw,32px)] flex items-center justify-between border-t border-forest/10 pt-4">
-                <span className="text-[14px] font-semibold text-forest group-hover:text-sage-ink">
+              {/* Was: flex items-center justify-between border-t …; the link text could break before its arrow */}
+              <div className="mt-[clamp(18px,1.6667vw,32px)] flex items-center justify-between gap-3 border-t border-forest/10 pt-4">
+                <span className="text-[14px] font-semibold whitespace-nowrap text-forest group-hover:text-sage-ink">
                   {copy.card_link}
                 </span>
-                <span className="text-[12px] text-forest/85 uppercase">
+                <span className="shrink-0 text-[12px] text-forest/85 uppercase">
                   Explore
                 </span>
               </div>

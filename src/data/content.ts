@@ -467,7 +467,8 @@ export const testimonials: Testimonial[] = [
     author: "Chiqs",
     badge: "Top Reviewer",
     source: "Walmart Verified Purchase",
-    date: "Walmart Customer",
+    // Was: date: "Walmart Customer", (QA: replaced with a placeholder date)
+    date: "Nov 14, 2026",
     product: "Natural Wunderz Aloe & Cucumber Body Wash",
     rating: "5.0",
     image: img("testimonial-gentleman.png"),

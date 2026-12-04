@@ -55,7 +55,9 @@ export default async function ProductsPage() {
                 <li key={c.slug} id={c.slug} className="scroll-mt-10">
                   <article className={`relative flex flex-col lg:flex-row lg:items-center ${flip ? "lg:flex-row-reverse" : ""}`}>
                     {/* Was: aspect-[377/586] at every width. Square at 1024 and below (max-[1025px]), portrait above */}
-                    <div className="relative z-10 mx-auto aspect-[377/586] w-[min(100%,420px)] shrink-0 overflow-hidden rounded-[49px] border-[15px] border-forest max-[1025px]:aspect-square lg:mx-0 lg:w-[34%]">
+                    {/* QA 1366/1280: the tall portrait frame (≈640px) dwarfed the cream card and ran past laptop screens, so between
+                        1026px and 1440px it is a shorter 4:5 portrait; the full 377:586 frame returns above 1440px. */}
+                    <div className="relative z-10 mx-auto aspect-[377/586] w-[min(100%,420px)] shrink-0 overflow-hidden rounded-[49px] border-[15px] border-forest max-[1025px]:aspect-square min-[1026px]:max-[1440px]:aspect-[4/5] lg:mx-0 lg:w-[34%]">
                       <div className="absolute inset-0 overflow-hidden rounded-[34px]">
                         {/* <Image src={c.image} alt="" width={2752} height={1536} sizes="1050px" className="absolute max-w-none" style={c.crop} /> */}
                         {/* New category photos aren't cropped, so cover the frame instead of stretching to it. */}

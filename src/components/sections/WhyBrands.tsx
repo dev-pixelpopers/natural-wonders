@@ -263,7 +263,11 @@ export function WhyBrands({ heading, intro, pillars }: { heading: string; intro:
         </p>
 
         {/* Fan of pillars on large screens, a simple grid below */}
-        <div className="@container relative mx-auto mt-[clamp(40px,4.1146vw,79px)] w-full max-w-[1920px] lg:mt-[min(79px,5vh)]">
+        {/* Was: className="@container relative mx-auto mt-[clamp(40px,4.1146vw,79px)] w-full max-w-[1920px] lg:mt-[min(79px,5vh)]"
+            QA 1280: on short laptop screens the outer fan cards ran past the bottom of the 100vh stage and were cut off.
+            The fan is ~0.27 × its width tall, so from lg its width is also capped by the viewport height (all card sizes
+            are container units, so the whole fan scales down together). */}
+        <div className="@container relative mx-auto mt-[clamp(40px,4.1146vw,79px)] w-full max-w-[1920px] lg:mt-[min(79px,5vh)] lg:max-w-[min(1920px,max(640px,calc((100svh-330px)*3.6)))]">
           {/* Arc the fan sits on, positioned against the 1920px frame */}
           <Image
             data-why-arc
