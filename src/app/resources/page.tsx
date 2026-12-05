@@ -34,11 +34,12 @@ export default async function ResourcesPage() {
         <section className="px-gutter-x">
           {/* Was: gap-10 md:grid-cols-3 md:gap-8. QA: 1 per row up to 768px, 2 per row up to 1024px, 3 above. */}
           <ul className="mx-auto grid max-w-[1650px] gap-10 min-[769px]:grid-cols-2 min-[769px]:gap-8 min-[1025px]:grid-cols-3">
-            {s.cards.items.map((r) => (
+            {/* Was: s.cards.items.map((r) => ( */}
+            {s.cards.items.map((r, i) => (
               <li key={r.title}>
                 <Link href={r.href} className="group flex h-full flex-col overflow-hidden rounded-[33px] bg-sand text-forest shadow-[0_4px_120px_rgba(0,0,0,0.35)]">
                   <div className="relative m-3 aspect-[4/3] overflow-hidden rounded-[24px]">
-                    <Image src={r.image || img("capabilities-formulation.jpg")} alt="" fill sizes="(min-width: 1025px) 33vw, (min-width: 769px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={r.image || img("capabilities-formulation.jpg")} alt="" fill sizes="(min-width: 1025px) 33vw, (min-width: 769px) 50vw, 100vw" loading={i === 0 ? "eager" : "lazy"} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                     <span className="absolute top-4 left-4 rounded-[10px] bg-forest/85 px-4 py-2 text-[13px] tracking-[0.08em] text-white uppercase">
                       {r.kind}
                     </span>

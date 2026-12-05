@@ -3,6 +3,8 @@ import Link from "next/link";
 // Header now rendered once in the root layout (outside <main>):
 // import { SiteHeader } from "@/components/layout/SiteHeader";
 import { img } from "@/lib/design";
+import { InlineArt } from "@/components/ui/InlineArt";
+import { HERO_GLOW_LEFT, HERO_GLOW_RIGHT, HERO_LEAVES } from "@/components/ui/heroArt";
 import { absoluteUrl } from "@/lib/site";
 
 type Crumb = { label: string; href?: string };
@@ -38,6 +40,7 @@ export function PageHero({ title, intro, crumbs, aside, children }: PageHeroProp
       {/* Starts one header-height above the section so the glows sit where they did when the header was inside it */}
       {/* <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-x-clip"> */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(-1*var(--site-header-h))] bottom-0 -z-10 overflow-x-clip">
+        {/* Performance: was an <img> (next/image) and the page's LCP element; now inline SVG (see ui/heroArt.ts).
         <Image
           src={img("hero-glow-right.svg")}
           alt=""
@@ -47,6 +50,9 @@ export function PageHero({ title, intro, crumbs, aside, children }: PageHeroProp
           // Was: "absolute top-[-550px] right-[-478px] h-[1680px] w-[1808px] max-w-none"
           className="absolute top-[clamp(-550px,-28.6459vw,-275px)] right-[clamp(-478px,-24.8959vw,-239px)] h-[clamp(840px,87.5vw,1680px)] w-[clamp(904px,94.1667vw,1808px)] max-w-none"
         />
+        */}
+        <InlineArt svg={HERO_GLOW_RIGHT} className="absolute top-[clamp(-550px,-28.6459vw,-275px)] right-[clamp(-478px,-24.8959vw,-239px)] h-[clamp(840px,87.5vw,1680px)] w-[clamp(904px,94.1667vw,1808px)] max-w-none" />
+        {/* Performance: was an <img> (next/image) and the page's LCP element; now inline SVG (see ui/heroArt.ts).
         <Image
           src={img("hero-glow-left.svg")}
           alt=""
@@ -55,6 +61,9 @@ export function PageHero({ title, intro, crumbs, aside, children }: PageHeroProp
           // Was: "absolute top-[200px] left-[-764px] h-[1325px] w-[1698px] max-w-none opacity-80"
           className="absolute top-[clamp(100px,10.4167vw,200px)] left-[clamp(-764px,-39.7917vw,-382px)] h-[clamp(662.5px,69.0105vw,1325px)] w-[clamp(849px,88.4375vw,1698px)] max-w-none opacity-80"
         />
+        */}
+        <InlineArt svg={HERO_GLOW_LEFT} className="absolute top-[clamp(100px,10.4167vw,200px)] left-[clamp(-764px,-39.7917vw,-382px)] h-[clamp(662.5px,69.0105vw,1325px)] w-[clamp(849px,88.4375vw,1698px)] max-w-none opacity-80" />
+        {/* Performance: was an <img> (next/image) and the page's LCP element; now inline SVG (see ui/heroArt.ts).
         <Image
           src={img("hero-leaves.svg")}
           alt=""
@@ -63,6 +72,8 @@ export function PageHero({ title, intro, crumbs, aside, children }: PageHeroProp
           // Was: "absolute top-[260px] left-1/2 h-[813px] w-[1578px] max-w-none -translate-x-1/2 opacity-70"
           className="absolute top-[clamp(130px,13.5417vw,260px)] left-1/2 h-[clamp(406.5px,42.3438vw,813px)] w-[clamp(789px,82.1875vw,1578px)] max-w-none -translate-x-1/2 opacity-70"
         />
+        */}
+        <InlineArt svg={HERO_LEAVES} className="absolute top-[clamp(130px,13.5417vw,260px)] left-1/2 h-[clamp(406.5px,42.3438vw,813px)] w-[clamp(789px,82.1875vw,1578px)] max-w-none -translate-x-1/2 opacity-70" />
       </div>
 
       {/* <SiteHeader /> */}

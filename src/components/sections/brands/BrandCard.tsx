@@ -9,7 +9,8 @@ const W = 1023;
 const H = 558;
 const u = (px: number) => cq(px, W);
 
-function PhotoLayer({ layer, sizes }: { layer: CardLayer; sizes: string }) {
+// Was: function PhotoLayer({ layer, sizes }: { layer: CardLayer; sizes: string }) {
+function PhotoLayer({ layer, sizes, eager = false }: { layer: CardLayer; sizes: string; eager?: boolean }) {
   const transforms = [
     layer.rotate ? `rotate(${layer.rotate}deg)` : "",
     layer.flipX ? "scaleX(-1)" : "",
@@ -27,7 +28,8 @@ function PhotoLayer({ layer, sizes }: { layer: CardLayer; sizes: string }) {
         transform: transforms.trim() || undefined,
       }}
     >
-      <Image src={layer.src} alt="" fill sizes={sizes} className="object-cover" />
+      {/* Was: <Image src={layer.src} alt="" fill sizes={sizes} className="object-cover" /> (always lazy) */}
+      <Image src={layer.src} alt="" fill sizes={sizes} loading={eager ? "eager" : "lazy"} className="object-cover" />
     </div>
   );
 }
@@ -36,16 +38,19 @@ type BrandCardProps = {
   brand: Brand;
   className?: string;
   style?: CSSProperties;
+  /** Load the photos straight away (the first card on /brands is in the first screen on phones and is its LCP). */
+  eager?: boolean;
 };
 
-export function BrandCard({ brand, className = "", style }: BrandCardProps) {
+// Was: export function BrandCard({ brand, className = "", style }: BrandCardProps) {
+export function BrandCard({ brand, className = "", style, eager = false }: BrandCardProps) {
   return (
     <article
       className={`@container relative flex aspect-[4/5] flex-col overflow-hidden rounded-[20px] border border-white md:aspect-[1023/558] ${className}`}
       style={{ boxShadow: brand.shadow, ...style }}
     >
       {brand.layers.map((layer, i) => (
-        <PhotoLayer key={i} layer={layer} sizes="(min-width: 1100px) 1170px, 110vw"  />
+        <PhotoLayer key={i} layer={layer} sizes="(min-width: 1100px) 1170px, 110vw" eager={eager} />
       ))}
 
       <div

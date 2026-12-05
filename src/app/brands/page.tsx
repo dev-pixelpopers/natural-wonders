@@ -42,7 +42,8 @@ export default async function BrandsPage() {
                   className={`grid items-center gap-[clamp(48px,4.1667vw,80px)] ${flip ? "lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]"}`}
                 >
                   <div className={`@container ${flip ? "lg:order-2" : ""}`}>
-                    <BrandCard brand={brand} style={{ rotate: flip ? "-2deg" : "2deg" }} />
+                    {/* Performance: the first card is in the first screen on phones (LCP), so its photos load eagerly */}
+                    <BrandCard brand={brand} style={{ rotate: flip ? "-2deg" : "2deg" }} eager={i === 0} />
                   </div>
                   <div className={flip ? "lg:order-1" : ""}>
                     <p className="text-[14px] tracking-[0.12em] text-mint uppercase">

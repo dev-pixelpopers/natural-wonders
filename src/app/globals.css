@@ -261,6 +261,15 @@ h4 {
   }
 }
 
+/* Cookie choice already saved (CONSENT_DECIDED_SCRIPT in src/lib/consent.ts): never paint the server-rendered banner */
+html[data-consent-decided] [data-cookie-banner] {
+  display: none;
+}
+/* …and keep it unpainted until the web fonts are in, so it never reflows (layout shift) when they swap in */
+html:not([data-fonts-ready]) [data-cookie-banner] {
+  visibility: hidden;
+}
+
 /* Preloader already played this visit (src/lib/preloader.ts): never paint the cover again */
 html[data-preloader-seen] [data-preloader] {
   display: none;

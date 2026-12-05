@@ -54,6 +54,9 @@ export default async function AboutPage() {
                   alt={s.story.image_alt}
                   fill
                   sizes="(min-width: 1024px) 800px, 100vw"
+                  // Performance: on phones this photo is in the first screen and was the LCP element, but lazy-loaded
+                  // (fetched only after layout). Eager so it downloads with the page. (Was: no loading prop = lazy.)
+                  loading="eager"
                   className="object-cover object-[78%_50%]"
                 />
               </div>

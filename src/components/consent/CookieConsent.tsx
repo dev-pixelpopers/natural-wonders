@@ -48,9 +48,11 @@ export function CookieConsent() {
     return () => window.removeEventListener(OPEN_SETTINGS_EVENT, open);
   }, []);
 
-  if (!mounted) return null;
-
-  const gpc = hasGlobalPrivacyControl();
+  // Was: if (!mounted) return null; (the banner only appeared after hydration, so on phones it was the late LCP
+  // element). It is rendered on the server now; until hydration `decided` reads false (server snapshot), and visitors
+  // who already chose have it hidden by CSS from the first paint (data-consent-decided, see src/lib/consent.ts).
+  // Was: const gpc = hasGlobalPrivacyControl();
+  const gpc = mounted && hasGlobalPrivacyControl();
   const acceptAll = () => saveConsent({ analytics: true, marketing: true });
   const rejectAll = () => saveConsent({ analytics: false, marketing: false });
 
@@ -59,6 +61,7 @@ export function CookieConsent() {
       {/* Wait for the preloader to lift so the banner isn't hidden behind it */}
       {!decided && revealed && !dialogOpen && (
         <section
+          data-cookie-banner
           aria-labelledby="cookie-banner-title"
           className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-h-[calc(100dvh-24px)] max-w-[1180px] overflow-y-auto rounded-[24px] border border-white/15 bg-night px-[clamp(24px,2.0834vw,40px)] py-[clamp(24px,1.6667vw,32px)] text-cream shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] sm:inset-x-6 sm:bottom-6"
         >

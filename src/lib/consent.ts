@@ -101,6 +101,18 @@ export function hasConsent(category: ConsentCategory): boolean {
 }
 
 /** Browser's Global Privacy Control signal. US state laws (e.g. CCPA/CPRA) treat it as an opt-out of sale/sharing. */
+/**
+ * Runs in <head> before first paint (root layout). The cookie banner is now in the server HTML (so it paints with the
+ * first frame instead of popping in after JavaScript, which made it the page's late LCP element); this marks
+ * <html data-consent-decided> when a valid choice is already saved, and globals.css hides the banner under it, so
+ * returning visitors never see it flash. Mirrors parse() above: same cookie name and version check.
+ */
+// Second part: marks <html data-fonts-ready> once the banner's two web fonts (Gotham, Valturin) have loaded (or after
+// 3s; requested at DOMContentLoaded, when the @font-face rules are parsed). Until then globals.css keeps
+// the banner invisible: painted in the fallback font, its text rewrapped when Gotham arrived and the bottom-anchored
+// banner jumped (CLS 0.11 on /brands).
+export const CONSENT_DECIDED_SCRIPT = `try{var m=document.cookie.match(/(?:^|; )${CONSENT_COOKIE}=([^;]*)/);if(m){var d=JSON.parse(decodeURIComponent(m[1]));if(d&&d.v===${CONSENT_VERSION}&&typeof d.ts==="string")document.documentElement.setAttribute("data-consent-decided","")}}catch(e){}try{var h=document.documentElement,r=function(){h.setAttribute("data-fonts-ready","")},f=document.fonts;if(f&&f.load){setTimeout(r,3000);var go=function(){Promise.all([f.load('16px "Gotham"'),f.load('16px "Valturin"')]).then(r,r)};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()}else r()}catch(e){document.documentElement.setAttribute("data-fonts-ready","")}`;
+
 export function hasGlobalPrivacyControl(): boolean {
   return typeof navigator !== "undefined" && (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 }

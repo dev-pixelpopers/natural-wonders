@@ -5,7 +5,7 @@ import { getClientScripts, SiteBodyCode, SiteHeadCode } from "@/components/layou
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import PreloaderGate from "@/components/preloader/PreloaderGate";
 import { pageDefaults } from "@/content/defaults";
-import { CONSENT_MODE_DEFAULT_SCRIPT } from "@/lib/consent";
+import { CONSENT_DECIDED_SCRIPT, CONSENT_MODE_DEFAULT_SCRIPT } from "@/lib/consent";
 import { PRELOADER_SEEN_SCRIPT } from "@/lib/preloader";
 import { getNavigation, getShared, getSite, socialLinks } from "@/lib/content";
 import { SITE_INDEXABLE, SITE_KEYWORDS, SITE_LOCALE, THEME_COLOR, TWITTER_HANDLE } from "@/lib/site";
@@ -116,6 +116,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script id="preloader-seen" dangerouslySetInnerHTML={{ __html: PRELOADER_SEEN_SCRIPT }} />
         {/* Google Consent Mode v2 defaults (all denied) — must run before any Google tag. Sets no cookies. */}
         <script id="consent-mode-default" dangerouslySetInnerHTML={{ __html: CONSENT_MODE_DEFAULT_SCRIPT }} />
+        {/* Cookie choice already saved: hide the server-rendered banner before first paint (src/lib/consent.ts) */}
+        <script id="consent-decided" dangerouslySetInnerHTML={{ __html: CONSENT_DECIDED_SCRIPT }} />
         {/* Fonts used above the fold: start downloading before the CSS is parsed */}
         <link rel="preload" href="/assets/fonts/Valturin-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/assets/fonts/Gotham-Book.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
