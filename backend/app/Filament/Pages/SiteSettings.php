@@ -5,6 +5,8 @@ namespace App\Filament\Pages;
 use App\Filament\Support\Fields;
 use App\Models\Setting;
 use App\Support\Mailer;
+use App\Support\Robots;
+use Illuminate\Support\HtmlString;
 use Filament\Forms;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -49,6 +51,8 @@ class SiteSettings extends Page implements HasForms
         'auto_reply_enabled', 'auto_reply_subject', 'auto_reply_body',
         'instagram_access_token',
         'frontend_revalidate_url', 'frontend_revalidate_secret',
+        'search_indexing', 'robots_disallow', 'robots_block_ai', 'robots_extra',
+        'twitter_handle', 'pinterest_site_verification', 'yandex_site_verification',
     ];
 
     /** @var array<string, mixed> */
@@ -61,6 +65,8 @@ class SiteSettings extends Page implements HasForms
         $values['smtp_password'] = null;
         // Like the SMTP password, the Instagram token is write-only here.
         $values['instagram_access_token'] = null;
+        $values['search_indexing'] = (bool) $values['search_indexing'];
+        $values['robots_disallow'] = is_array($values['robots_disallow']) ? $values['robots_disallow'] : Robots::DEFAULT_DISALLOW;
         $this->form->fill($values);
     }
 
@@ -94,7 +100,46 @@ class SiteSettings extends Page implements HasForms
                                 Fields::media('apple_touch_icon', 'Home-screen icon (iPhone / Android)', 'icon')
                                     ->helperText('Optional: a 180 × 180 PNG with a solid background. Falls back to the favicon.'),
                             ]),
-                        SchemaComponents\Section::make('Search engine verification')->columns(2)->schema([
+                    ]),
+                    SchemaComponents\Tabs\Tab::make('Search engines')->icon('heroicon-o-document-magnifying-glass')->schema([
+                        SchemaComponents\Section::make('Indexing')
+                            ->description('Whether Google, Bing and other search engines may show the website in their results.')
+                            ->schema([
+                                Forms\Components\Toggle::make('search_indexing')
+                                    ->label('Let search engines index the website')
+                                    ->live()
+                                    ->helperText(fn ($state) => $state
+                                        ? new HtmlString('<strong>On:</strong> pages can appear in search results. robots.txt allows crawling (except the paths below) and lists the sitemap. A single page can still be hidden with its own “Search engines” setting (Pages → page → Page &amp; SEO).')
+                                        : new HtmlString('<strong>Off:</strong> robots.txt keeps every crawler out and every page carries <code>noindex</code>. Pages already in Google drop out over the following weeks.')),
+                            ]),
+                        SchemaComponents\Section::make('robots.txt')
+                            ->description(new HtmlString('Rules for crawlers, served at <code>/robots.txt</code>. Used only while indexing is on.'))
+                            ->schema([
+                                Forms\Components\TagsInput::make('robots_disallow')->label('Keep crawlers out of')
+                                    ->placeholder('/api/')
+                                    ->helperText('Paths that start with these are not crawled, e.g. /api/ (the form and cache endpoints), /thank-you. Press Enter after each.')
+                                    ->reorderable(),
+                                Forms\Components\Toggle::make('robots_block_ai')->label('Keep AI training crawlers out')
+                                    ->helperText('Blocks crawlers that collect pages to train AI models (GPTBot, ClaudeBot, CCBot, Google-Extended…). Search engines and AI search answers are not affected.'),
+                                Forms\Components\Textarea::make('robots_extra')->label('Extra rules (advanced)')->rows(4)
+                                    ->placeholder("User-agent: AhrefsBot\nDisallow: /")
+                                    ->helperText('Added to robots.txt exactly as written.'),
+                                SchemaComponents\Text::make(fn () => new HtmlString(
+                                    '<div style="font-size:12px;color:#6b7280;margin-bottom:4px">robots.txt as crawlers get it now (saved settings):</div>'
+                                    .'<pre style="font-size:12px;line-height:1.5;padding:12px;border-radius:8px;background:rgba(0,0,0,.05);white-space:pre-wrap">'.e(Robots::build()).'</pre>'
+                                )),
+                            ]),
+                        SchemaComponents\Section::make('Sitemap')
+                            ->schema([
+                                SchemaComponents\Text::make(fn () => new HtmlString(
+                                    'Built automatically at <a href="'.e(rtrim((string) Setting::get('site_url', ''), '/')).'/sitemap.xml" target="_blank" style="text-decoration:underline">'
+                                    .e(rtrim((string) Setting::get('site_url', ''), '/')).'/sitemap.xml</a> from every published page, brand and category. '
+                                    .'Pages set to “noindex” and switched-off pages are left out. Submit this address once in Google Search Console and Bing Webmaster Tools.'
+                                )),
+                            ]),
+                        SchemaComponents\Section::make('Search engine verification')
+                            ->description('Proves to each search console that you own the site. Paste only the content="…" value of their meta tag.')
+                            ->columns(2)->schema([
                             Forms\Components\TextInput::make('google_site_verification')->label('Google Search Console')
                                 ->autocomplete(false)
                                 ->placeholder('iovpXedxjvgPXgl6_27CWY_…')
@@ -102,6 +147,16 @@ class SiteSettings extends Page implements HasForms
                             Forms\Components\TextInput::make('bing_site_verification')->label('Bing Webmaster Tools')
                                 ->autocomplete(false)
                                 ->helperText('Only the content="…" value of the msvalidate.01 meta tag.'),
+                            Forms\Components\TextInput::make('pinterest_site_verification')->label('Pinterest')
+                                ->autocomplete(false)
+                                ->helperText('Only the content="…" value of the p:domain_verify meta tag.'),
+                            Forms\Components\TextInput::make('yandex_site_verification')->label('Yandex')
+                                ->autocomplete(false)
+                                ->helperText('Only the content="…" value of the yandex-verification meta tag.'),
+                        ]),
+                        SchemaComponents\Section::make('Sharing')->schema([
+                            Forms\Components\TextInput::make('twitter_handle')->label('X (Twitter) account')->placeholder('@naturalwunderz')
+                                ->helperText('Credited on link previews shared on X. Leave empty if there is no account.'),
                         ]),
                     ]),
                     SchemaComponents\Tabs\Tab::make('Company')->icon('heroicon-o-building-office')->schema([
@@ -188,7 +243,15 @@ class SiteSettings extends Page implements HasForms
                             ->description('When set, every save here tells the website to refresh its cached pages right away. Without it the website picks up changes within five minutes.')
                             ->schema([
                                 Forms\Components\TextInput::make('frontend_revalidate_url')->label('Revalidation URL')->url()
-                                    ->placeholder('https://www.nw-brands.com/api/revalidate'),
+                                    ->placeholder('https://www.nw-brands.com/api/revalidate')
+                                    ->helperText(function () {
+                                        $last = \App\Support\ContentCache::lastPing();
+                                        if (! $last) {
+                                            return 'Use the address the website really answers on (with www. if the site redirects to it).';
+                                        }
+
+                                        return ($last['ok'] ? '✓ ' : '✗ ').'Last refresh '.\Illuminate\Support\Carbon::parse($last['at'])->diffForHumans().': '.$last['message'];
+                                    }),
                                 Forms\Components\TextInput::make('frontend_revalidate_secret')->label('Shared secret')->password()->revealable()
                                     ->helperText('Must match REVALIDATE_SECRET in the website’s environment.')
                                     ->suffixAction(\Filament\Actions\Action::make('generate')->icon('heroicon-o-key')->tooltip('Generate')
@@ -212,6 +275,17 @@ class SiteSettings extends Page implements HasForms
         }
 
         Notification::make()->title('Settings saved')->success()->send();
+    }
+
+    /** "Refresh website now": pings the website with the saved URL and secret and shows the answer. */
+    public function refreshWebsite(): void
+    {
+        $result = \App\Support\ContentCache::pingFrontend();
+        Notification::make()
+            ->title($result['ok'] ? 'Website refreshed' : 'Website not refreshed')
+            ->body($result['message'])
+            ->{$result['ok'] ? 'success' : 'danger'}()
+            ->send();
     }
 
     /** Sends a test message with the SMTP values currently in the form (saved or not). */

@@ -8,9 +8,9 @@ import { contact, socials } from "@/data/content";
 // Was: fallback "https://www.naturalwunderz.com" (pre-launch address); the live site is www.nw-brands.com
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.nw-brands.com").replace(/\/$/, "");
 /**
- * Search-engine indexing switch. OFF until launch: robots.txt blocks everything, every page sends
- * noindex/nofollow (meta tag + X-Robots-Tag header). To go live set NEXT_PUBLIC_SITE_INDEXABLE=true
- * in the production environment and redeploy.
+ * Search-engine indexing fallback. The switch lives in the CMS (Site settings → Search engines, see
+ * isIndexable in lib/content.ts); this env value is used only without the CMS or before that switch
+ * is first saved. NEXT_PUBLIC_SITE_INDEXABLE=false keeps a deployment out of search regardless.
  */
 export const SITE_INDEXABLE = process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
 export const SITE_NAME = "Natural Wunderz";
@@ -31,7 +31,8 @@ export const SITE_KEYWORDS = [
   "Southern California cosmetics manufacturer",
 ];
 export const SITE_LOCALE = "en_US";
-export const TWITTER_HANDLE = "@naturalwunderz"; // placeholder
+/** Fallback for withSeo only; the real X account is set in the CMS (Site settings → Search engines → Sharing). */
+export const TWITTER_HANDLE = "";
 export const THEME_COLOR = "#404b43"; // forest
 
 /** Real social profile URLs only (skips "#" placeholders and mailto links). */
@@ -66,7 +67,7 @@ export function withSeo(meta: Metadata, path: string): Metadata {
     } as Metadata["openGraph"],
     twitter: {
       card: "summary_large_image",
-      site: TWITTER_HANDLE,
+      ...(TWITTER_HANDLE ? { site: TWITTER_HANDLE } : {}),
       title: ogTitle,
       description,
       images,

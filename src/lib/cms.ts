@@ -53,7 +53,9 @@ export async function fromCms<T>(path: string, attempt = 1): Promise<Fetched<T>>
   if (!CMS_API || Date.now() < refusedUntil) return { ok: false, reason: "unavailable" };
   try {
     const res = await fetch(`${CMS_API}/api/v1${path}`, {
-      headers: { Accept: "application/json" },
+      // no-cache: a proxy in front of the CMS (cPanel's nginx, a CDN) must ask the CMS, never answer from
+      // its own copy; this site does the caching (tagged "cms", refreshed by /api/revalidate)
+      headers: { Accept: "application/json", "Cache-Control": "no-cache", Pragma: "no-cache" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
       ...(process.env.NODE_ENV === "development"
         ? { cache: "no-store" as const }

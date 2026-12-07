@@ -10,6 +10,10 @@
             <x-filament::button type="button" color="gray" outlined wire:click="testSmtp">
                 Send test email to me
             </x-filament::button>
+
+            <x-filament::button type="button" color="gray" outlined wire:click="refreshWebsite" icon="heroicon-o-arrow-path">
+                Refresh website now
+            </x-filament::button>
         </div>
     </form>
 </x-filament-panels::page>

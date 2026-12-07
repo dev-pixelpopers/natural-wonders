@@ -7,8 +7,8 @@ import PreloaderGate from "@/components/preloader/PreloaderGate";
 import { pageDefaults } from "@/content/defaults";
 import { CONSENT_DECIDED_SCRIPT, CONSENT_MODE_DEFAULT_SCRIPT } from "@/lib/consent";
 import { PRELOADER_SEEN_SCRIPT } from "@/lib/preloader";
-import { getNavigation, getShared, getSite, socialLinks } from "@/lib/content";
-import { SITE_INDEXABLE, SITE_KEYWORDS, SITE_LOCALE, THEME_COLOR, TWITTER_HANDLE } from "@/lib/site";
+import { getNavigation, getShared, getSite, isIndexable, socialLinks, twitterHandle } from "@/lib/content";
+import { SITE_KEYWORDS, SITE_LOCALE, THEME_COLOR } from "@/lib/site";
 import "./globals.css";
 
 /** The MIME type for an icon URL, so browsers pick it without sniffing. */
@@ -23,7 +23,7 @@ const DEFAULT_SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630 
 
 /**
  * Site-wide defaults: CMS → Site settings → SEO defaults (each page sets its own title and description).
- * Indexing stays off until launch: NEXT_PUBLIC_SITE_INDEXABLE=true (src/lib/site.ts).
+ * Indexing, robots.txt, verification tags and the X account: CMS → Site settings → Search engines.
  */
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -41,19 +41,23 @@ export async function generateMetadata(): Promise<Metadata> {
     category: "Beauty & Personal Care",
     formatDetection: { email: false, address: false, telephone: false },
     openGraph: { type: "website", siteName: site.site_name, locale: SITE_LOCALE, url: "/", title: site.site_title, description: site.site_description, images },
-    twitter: { card: "summary_large_image", site: TWITTER_HANDLE, title: site.site_title, description: site.site_description, images },
-    // noindex until launch (SITE_INDEXABLE in src/lib/site.ts)
-    robots: SITE_INDEXABLE
+    twitter: { card: "summary_large_image", ...(twitterHandle(site) ? { site: twitterHandle(site) } : {}), title: site.site_title, description: site.site_description, images },
+    // noindex until indexing is switched on (CMS → Site settings → Search engines; see isIndexable)
+    robots: isIndexable(site)
       ? {
           index: true,
           follow: true,
           googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
         }
       : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
-    // <meta> verification tags (CMS → Site settings → SEO defaults → Search engine verification).
+    // <meta> verification tags (CMS → Site settings → Search engines → Search engine verification).
     verification: {
       ...(site.google_site_verification ? { google: site.google_site_verification } : {}),
-      ...(site.bing_site_verification ? { other: { "msvalidate.01": site.bing_site_verification } } : {}),
+      ...(site.yandex_site_verification ? { yandex: site.yandex_site_verification } : {}),
+      other: {
+        ...(site.bing_site_verification ? { "msvalidate.01": site.bing_site_verification } : {}),
+        ...(site.pinterest_site_verification ? { "p:domain_verify": site.pinterest_site_verification } : {}),
+      },
     },
     ...(site.favicon
       ? { icons: { icon: [{ url: site.favicon, ...iconType(site.favicon) }], shortcut: site.favicon, apple: site.apple_touch_icon || site.favicon } }

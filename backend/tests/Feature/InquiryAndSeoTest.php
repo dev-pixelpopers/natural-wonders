@@ -10,6 +10,8 @@ use App\Models\Page;
 use App\Models\Redirect;
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\ContentCache;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
@@ -111,5 +113,64 @@ class InquiryAndSeoTest extends TestCase
     public function test_the_cms_itself_is_never_indexed(): void
     {
         $this->get('/api/v1/site')->assertHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    }
+
+    public function test_robots_txt_follows_the_search_engine_settings(): void
+    {
+        Setting::set('site_url', 'https://www.nw-brands.com');
+
+        // Off (the default): every crawler kept out, no sitemap.
+        $off = $this->getJson('/api/v1/robots')->assertOk()->json('data');
+        $this->assertFalse($off['indexing']);
+        $this->assertStringContainsString("User-agent: *\nDisallow: /\n", $off['text']);
+        $this->assertStringNotContainsString('Sitemap:', $off['text']);
+        $this->assertFalse($this->getJson('/api/v1/site')->json('data.search_indexing'));
+
+        // On, through the settings page.
+        $this->actingAs(User::first());
+        Livewire::test(\App\Filament\Pages\SiteSettings::class)
+            ->set('data.search_indexing', true)
+            ->set('data.robots_disallow', ['/api/', 'https://www.nw-brands.com/thank-you', 'drafts'])
+            ->set('data.robots_block_ai', true)
+            ->set('data.robots_extra', "User-agent: AhrefsBot\r\nDisallow: /")
+            ->set('data.twitter_handle', '@nw')
+            ->call('save')->assertHasNoFormErrors();
+
+        $on = $this->getJson('/api/v1/robots')->json('data');
+        $this->assertTrue($on['indexing']);
+        foreach (["User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /thank-you\nDisallow: /drafts", "User-agent: GPTBot", "User-agent: AhrefsBot\nDisallow: /", "Sitemap: https://www.nw-brands.com/sitemap.xml"] as $line) {
+            $this->assertStringContainsString($line, $on['text']);
+        }
+        $site = $this->getJson('/api/v1/site')->json('data');
+        $this->assertTrue($site['search_indexing']);
+        $this->assertSame('@nw', $site['twitter_handle']);
+        $this->get(\App\Filament\Pages\SiteSettings::getUrl())->assertOk()->assertSee('Disallow: /thank-you');
+    }
+
+    public function test_no_proxy_may_cache_the_api(): void
+    {
+        // cPanel's nginx kept serving old content to the website when the API said "public, max-age=60…"
+        $res = $this->get('/api/v1/pages/home');
+        $this->assertStringContainsString('no-store', $res->headers->get('Cache-Control'));
+        $res->assertHeader('X-Accel-Expires', '0');
+    }
+
+    public function test_a_save_tells_the_website_and_the_result_is_kept(): void
+    {
+        Http::fake([
+            'https://nw-brands.com/*' => Http::response('', 308, ['Location' => 'https://www.nw-brands.com/api/revalidate']),
+            'https://www.nw-brands.com/*' => Http::response(['revalidated' => true]),
+        ]);
+        Setting::set('frontend_revalidate_url', 'https://nw-brands.com/api/revalidate');
+        Setting::set('frontend_revalidate_secret', 'shh');
+
+        $result = ContentCache::pingFrontend();
+        $this->assertTrue($result['ok']);
+        Http::assertSent(fn ($req) => $req->method() === 'POST' && $req->hasHeader('x-revalidate-secret', 'shh'));
+        $this->assertSame($result, ContentCache::lastPing());
+
+        Http::fake(['https://wrong-secret.example/*' => Http::response(['message' => 'Invalid secret.'], 401)]);
+        Setting::set('frontend_revalidate_url', 'https://wrong-secret.example/api/revalidate');
+        $this->assertStringContainsString('401', ContentCache::pingFrontend()['message']);
     }
 }

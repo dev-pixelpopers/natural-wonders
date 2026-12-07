@@ -18,7 +18,7 @@ import { brands as staticBrands, categories as staticCategories, testimonials as
 import { fallbackInstagramPosts, INSTAGRAM_POST_COUNT, type InstagramPost } from "@/data/instagram";
 import { brandDetails, type BrandDetail } from "@/data/pages";
 import { collection, fromCms } from "@/lib/cms";
-import { SITE_INDEXABLE, SITE_LOCALE, SITE_URL, TWITTER_HANDLE } from "@/lib/site";
+import { SITE_INDEXABLE, SITE_LOCALE, SITE_URL } from "@/lib/site";
 
 /* ───────────────────────────── Types ───────────────────────────── */
 
@@ -58,6 +58,11 @@ const SITE_FALLBACK = {
   tiktok_pixel_id: null as string | null,
   google_site_verification: null as string | null,
   bing_site_verification: null as string | null,
+  pinterest_site_verification: null as string | null,
+  yandex_site_verification: null as string | null,
+  // Site settings → Search engines
+  search_indexing: null as boolean | null,
+  twitter_handle: null as string | null,
   nav_main: null as NavItem[] | null,
   nav_footer_1: null as NavItem[] | null,
   nav_footer_2: null as NavItem[] | null,
@@ -80,6 +85,22 @@ export const getSite = cache(async () => {
 });
 
 export type SiteSettings = Awaited<ReturnType<typeof getSite>>;
+
+/**
+ * May search engines index the site? CMS → Site settings → Search engines decides. Without the CMS
+ * (or before that switch is ever saved) NEXT_PUBLIC_SITE_INDEXABLE=true does; set it to "false" on a
+ * staging deployment to keep that one out of search whatever the CMS says.
+ */
+export function isIndexable(site: SiteSettings): boolean {
+  if (process.env.NEXT_PUBLIC_SITE_INDEXABLE === "false") return false;
+  return typeof site.search_indexing === "boolean" ? site.search_indexing : SITE_INDEXABLE;
+}
+
+/** The X (Twitter) account credited on shared links, "@handle" (CMS → Search engines → Sharing), or undefined. */
+export function twitterHandle(site: SiteSettings): string | undefined {
+  const h = site.twitter_handle?.trim().replace(/^https?:\/\/(www\.)?(twitter|x)\.com\//i, "").replace(/\/.*$/, "");
+  return h ? (h.startsWith("@") ? h : `@${h}`) : undefined;
+}
 
 const SOCIAL_ICONS: Record<string, string> = {
   instagram: "/assets/images/icon-instagram.png",
@@ -291,14 +312,14 @@ export async function seoMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      site: TWITTER_HANDLE,
+      ...(twitterHandle(site) ? { site: twitterHandle(site) } : {}),
       title: options.absoluteTitle ? title : `${title} | ${site.site_name}`,
       description,
       images,
     },
-    // Until launch every page stays noindex (the root layout's robots, NEXT_PUBLIC_SITE_INDEXABLE);
-    // after it, a page set to "noindex" in the CMS keeps out of search.
-    ...(SITE_INDEXABLE && robots ? { robots: { index: !robots.includes("noindex"), follow: !robots.includes("nofollow") } } : {}),
+    // While indexing is off (CMS → Site settings → Search engines) every page keeps the root layout's
+    // noindex; once on, a page set to "noindex" in the CMS still keeps out of search.
+    ...(isIndexable(site) && robots ? { robots: { index: !robots.includes("noindex"), follow: !robots.includes("nofollow") } } : {}),
   };
 }
 

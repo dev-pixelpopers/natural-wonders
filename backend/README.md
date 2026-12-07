@@ -67,6 +67,25 @@ The “Why work with us” fan is designed for five pillars, and the capability
 slider for its current number of slides; you can change their text and icons
 freely.
 
+## Search engines (indexing, robots.txt, verification)
+
+Everything about search engines is in **Site settings → Search engines**:
+
+- **Let search engines index the website**: the one switch. Off: `/robots.txt` keeps every crawler
+  out and every page carries `noindex`. On: pages can be indexed and robots.txt lists the sitemap.
+  New installs start with it off.
+- **robots.txt**: paths to keep crawlers out of (default `/api/`), a switch to keep AI *training*
+  crawlers out (GPTBot, ClaudeBot, CCBot, Google-Extended…; search engines are unaffected) and
+  extra rules added as written. The page shows the exact robots.txt crawlers get.
+- **Sitemap**: built automatically at `/sitemap.xml`. Switched-off pages and pages set to “noindex”
+  (Pages → page → Page & SEO → Search engines) are left out.
+- **Verification**: Google Search Console, Bing, Pinterest and Yandex meta tags.
+- **Sharing**: the X (Twitter) account credited on shared links.
+
+Each change reaches the website on save (through the revalidation set under **Frontend**). On the
+website, `NEXT_PUBLIC_SITE_INDEXABLE` is now only a fallback for when the CMS can't be reached;
+setting it to `false` forces a deployment (e.g. staging) out of search whatever the CMS says.
+
 ## API
 
 All read endpoints return `{ "data": … }` in the website’s own TypeScript

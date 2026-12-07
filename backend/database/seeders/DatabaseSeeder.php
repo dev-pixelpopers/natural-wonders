@@ -55,6 +55,10 @@ class DatabaseSeeder extends Seeder
             'smtp_port' => 587,
             'smtp_encryption' => 'tls',
             'notify_on_contact' => true,
+            // Site settings → Search engines: indexing stays off until switched on there.
+            'search_indexing' => false,
+            'robots_disallow' => \App\Support\Robots::DEFAULT_DISALLOW,
+            'robots_block_ai' => false,
             'auto_reply_enabled' => false,
             'auto_reply_subject' => 'Thanks for contacting Natural Wunderz',
             'auto_reply_body' => "Hi {name},\n\nThank you for reaching out about {interest}. Our team will get back to you within one business day.\n\nNatural Wunderz",

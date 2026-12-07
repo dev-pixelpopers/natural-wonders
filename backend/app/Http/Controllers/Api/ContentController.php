@@ -13,13 +13,20 @@ use App\Models\Redirect;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Support\ContentCache;
+use App\Support\Robots;
 use App\Support\Instagram;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
  * Read-only content for the website. Every response is cached until content
- * changes (see ContentCache) and carries a short CDN cache header.
+ * changes (see ContentCache).
+ *
+ * Page content is marked no-store so no proxy in front of the CMS (cPanel's
+ * nginx, a CDN) keeps an old copy: the website caches the content itself and
+ * re-fetches it the moment the CMS says something changed. A proxy that
+ * answered that re-fetch with its old copy would put stale content back on
+ * the website for minutes.
  */
 class ContentController extends Controller
 {
@@ -28,7 +35,8 @@ class ContentController extends Controller
         abort_if($data === null, 404);
 
         return response()->json(['data' => $data])
-            ->header('Cache-Control', 'public, max-age=60, stale-while-revalidate=600');
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('X-Accel-Expires', '0'); // nginx: never cache, whatever its defaults
     }
 
     public function site(): JsonResponse
@@ -140,6 +148,15 @@ class ContentController extends Controller
         return $this->respond(ContentCache::remember('scripts', fn () => CustomScript::active()->orderBy('sort_order')->orderBy('id')->get()
             ->map(fn (CustomScript $s) => ['id' => $s->id, 'target' => $s->target, 'location' => $s->location, 'consent' => $s->consent ?: 'none', 'code' => $s->code])
             ->all()));
+    }
+
+    /** The website's robots.txt and whether search engines may index it (Site settings → Search engines). */
+    public function robots(): JsonResponse
+    {
+        return $this->respond(ContentCache::remember('robots', fn () => [
+            'indexing' => Robots::indexing(),
+            'text' => Robots::build(),
+        ]));
     }
 
     /** Every public URL with its last change, for the website's sitemap. */

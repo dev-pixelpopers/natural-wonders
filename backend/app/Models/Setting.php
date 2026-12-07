@@ -23,6 +23,8 @@ class Setting extends Model
         'company_name', 'company_email', 'company_phone', 'company_address', 'company_location', 'copyright',
         'social_instagram', 'social_facebook', 'social_tiktok', 'social_linkedin', 'social_youtube', 'social_x', 'social_pinterest',
         'google_analytics_id', 'google_tag_manager_id', 'meta_pixel_id', 'tiktok_pixel_id', 'google_ads_id', 'google_site_verification', 'bing_site_verification',
+        // Site settings → Search engines (robots.txt itself: GET /api/v1/robots).
+        'search_indexing', 'twitter_handle', 'pinterest_site_verification', 'yandex_site_verification',
         // Settings → Navigation (see App\Support\Navigation).
         'nav_main', 'nav_footer_1', 'nav_footer_2', 'nav_legal',
     ];

@@ -55,20 +55,59 @@ class ContentCache
         return (int) Cache::get(self::VERSION_KEY, 1);
     }
 
+    private const STATUS_KEY = 'frontend-revalidate-status';
+
     private static function revalidateFrontend(): void
     {
         self::$revalidateQueued = false;
-        $url = (string) Setting::get('frontend_revalidate_url', '');
+        self::pingFrontend();
+    }
+
+    /**
+     * Tells the website to refresh. Returns (and remembers, for Site settings
+     * → Frontend) what happened: ['ok' => bool, 'message' => string, 'at' => ISO time].
+     *
+     * Redirects are followed as POST (strict), so an address such as
+     * https://nw-brands.com/… that redirects to https://www.nw-brands.com/…
+     * still works, though the final address is better.
+     */
+    public static function pingFrontend(): array
+    {
+        $url = trim((string) Setting::get('frontend_revalidate_url', ''));
         $secret = (string) Setting::get('frontend_revalidate_secret', '');
 
         if ($url === '' || $secret === '') {
-            return;
+            return ['ok' => false, 'message' => 'No revalidation URL or secret saved.', 'at' => now()->toIso8601String()];
         }
 
         try {
-            Http::timeout(5)->withHeaders(['x-revalidate-secret' => $secret])->post($url, ['tag' => 'cms']);
+            $response = Http::timeout(10)
+                ->withOptions(['allow_redirects' => ['max' => 3, 'strict' => true, 'track_redirects' => true]])
+                ->withHeaders(['x-revalidate-secret' => $secret])
+                ->post($url, ['tag' => 'cms']);
+            $redirected = $response->header('X-Guzzle-Redirect-History') !== '';
+            $status = [
+                'ok' => $response->successful(),
+                'message' => $response->successful()
+                    ? 'The website refreshed'.($redirected ? ' (the URL redirects — save the final address, e.g. with www.)' : '').'.'
+                    : ($response->status() === 401
+                        ? 'The website refused the secret (401): it must match REVALIDATE_SECRET on the website, then redeploy it.'
+                        : 'The website answered HTTP '.$response->status().'.'),
+            ];
         } catch (Throwable $exception) {
             Log::warning('Frontend revalidation failed.', ['error' => $exception->getMessage()]);
+            $status = ['ok' => false, 'message' => 'Could not reach the website: '.$exception->getMessage()];
         }
+
+        $status['at'] = now()->toIso8601String();
+        Cache::forever(self::STATUS_KEY, $status);
+
+        return $status;
+    }
+
+    /** The last refresh attempt, or null before the first. */
+    public static function lastPing(): ?array
+    {
+        return Cache::get(self::STATUS_KEY);
     }
 }

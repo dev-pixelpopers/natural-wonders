@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->group(function () {
     Route::get('/site', [ContentController::class, 'site']);
     Route::get('/sitemap', [ContentController::class, 'sitemap']);
+    Route::get('/robots', [ContentController::class, 'robots']);
     Route::get('/redirects', [ContentController::class, 'redirects']);
     Route::get('/scripts', [ContentController::class, 'scripts']);
     Route::get('/instagram', [ContentController::class, 'instagram']);

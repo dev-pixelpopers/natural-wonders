@@ -51,8 +51,10 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          // Also covers non-HTML files (images, PDFs) that a meta tag can't; dropped once NEXT_PUBLIC_SITE_INDEXABLE=true
-          ...(process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true" ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
+          // Indexing is switched in the CMS (Site settings → Search engines: meta robots + robots.txt).
+          // NEXT_PUBLIC_SITE_INDEXABLE=false forces a deployment (e.g. staging) out of search entirely,
+          // non-HTML files (images, PDFs) included, whatever the CMS says.
+          ...(process.env.NEXT_PUBLIC_SITE_INDEXABLE === "false" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
         ],
       },
       {

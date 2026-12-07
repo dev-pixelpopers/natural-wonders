@@ -29,7 +29,7 @@ function refresh(): Promise<void> {
   pending ??= (async () => {
     try {
       const res = await fetch(`${API}/api/v1/redirects`, {
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json", "Cache-Control": "no-cache", Pragma: "no-cache" },
         signal: AbortSignal.timeout(TIMEOUT_MS),
         cache: "no-store",
       });
