@@ -66,9 +66,20 @@ function TestimonialCard({ t }: { t: Testimonial }) {
                     )}
                   </div>
                 )}
+                {/* Was: one span — {t.source || "Walmart Verified Buyer"}{t.date ? ` • ${t.date}` : ""}
                 <span className="mt-1 text-[13px] font-light leading-tight text-forest/85">
                   {t.source || "Walmart Verified Buyer"}
                   {t.date ? ` • ${t.date}` : ""}
+                </span> */}
+                {/* Source and date in separate tags: one row above 1024px, stacked (bullet hidden) at 1024px and below. */}
+                <span className="mt-1 flex flex-wrap items-center gap-x-1 text-[13px] font-light leading-tight text-forest/85 max-[1024.98px]:flex-col max-[1024.98px]:items-start max-[1024.98px]:gap-y-0.5">
+                  <span>{t.source || "Walmart Verified Buyer"}</span>
+                  {t.date && (
+                    <>
+                      <span aria-hidden className="max-[1024.98px]:hidden">•</span>
+                      <span>{t.date}</span>
+                    </>
+                  )}
                 </span>
               </div>
 

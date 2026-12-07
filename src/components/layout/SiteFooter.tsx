@@ -24,7 +24,9 @@ export async function SiteFooter({ overlap = true }: SiteFooterProps) {
     // On xl screens the contact form overhangs into the footer by --contact-overhang (164px at 1920); adding it to the
     // 128px gap from Figma gives the old 292px. Side padding sm:pr-[133px] sm:pl-[125px] is now fluid, landing on those values at 1920.
     // <footer className={`bg-night px-4 pt-20 pb-[65px] text-white sm:pr-[133px] sm:pl-[125px] ${overlap ? "xl:pt-[292px]" : "xl:pt-[128px]"}`}>
-    <footer className={`bg-night pr-[clamp(16px,6.9271vw,133px)] pl-[clamp(16px,6.5105vw,125px)] pt-[clamp(64px,6.6667vw,128px)] pb-[clamp(40px,3.3855vw,65px)] text-white ${overlap ? "xl:pt-[calc(var(--contact-overhang)+clamp(64px,6.6667vw,128px))]" : ""}`}>
+    // Was: <footer className={`bg-night pr-... (no `relative`). Positioned now so it paints over decorative overflow from
+    // earlier isolated sections (e.g. the About page's Reach arc), which otherwise washed out the footer.
+    <footer className={`relative bg-night pr-[clamp(16px,6.9271vw,133px)] pl-[clamp(16px,6.5105vw,125px)] pt-[clamp(64px,6.6667vw,128px)] pb-[clamp(40px,3.3855vw,65px)] text-white ${overlap ? "xl:pt-[calc(var(--contact-overhang)+clamp(64px,6.6667vw,128px))]" : ""}`}>
       {/* Figma column widths need ~1860px; narrower desktops get proportional columns */}
       {/* <div className="grid grid-cols-2 gap-10 xl:grid-cols-4 3xl:grid-cols-[auto_312px_326px_445px] 3xl:gap-0"> */}
       {/* Laptop widths: each column takes its content's width and the spare room goes between them,

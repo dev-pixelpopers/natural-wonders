@@ -25,7 +25,8 @@ export async function Contact({ title, intro, defaultInterest, showLink = true }
 
   return (
     // Side padding was sm:px-[94px] sm:pr-[100px]; now the page gutter (94px) with the 100px right side kept
-    <section id="contact" className="relative isolate px-gutter-x pr-[clamp(16px,5.2084vw,100px)] pt-[clamp(120px,13.6vw,261px)]">
+    // Was: className="relative isolate px-gutter-x ..." (no z-10). z-10 keeps the form's overhang above the footer, which is now `relative`.
+    <section id="contact" className="relative isolate z-10 px-gutter-x pr-[clamp(16px,5.2084vw,100px)] pt-[clamp(120px,13.6vw,261px)]">
       {/* The page turns dark two thirds of the way down the panel (488px of its 650px at 1920) */}
       {/* <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 bg-night" style={{ top: "calc(clamp(120px, 13.6vw, 261px) + 488px)" }} /> */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 bg-night" style={{ top: "calc(clamp(120px, 13.6vw, 261px) + clamp(390px, 25.4167vw, 488px))" }} />

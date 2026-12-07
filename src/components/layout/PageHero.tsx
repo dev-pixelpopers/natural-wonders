@@ -129,7 +129,8 @@ export function CircleBadge({ href, label }: { href: string; label: string }) {
     <Link
       href={href}
       // Was: className="group relative flex size-[clamp(180px,10.9375vw,210px)] shrink-0 flex-col items-center justify-center text-center"
-      className="group relative flex size-[clamp(180px,10.9375vw,210px)] shrink-0 flex-col items-center justify-center text-center max-sm:size-[150px]"
+      // Was: size-[clamp(180px,10.9375vw,210px)] (floored at 180px, overlapped the category pills at 1280). Now floors at 160px.
+      className="group relative flex size-[clamp(160px,10.9375vw,210px)] shrink-0 flex-col items-center justify-center text-center max-sm:size-[150px]"
     >
       <Image
         src={img("circle-dashed-lg.png")}
@@ -147,7 +148,8 @@ export function CircleBadge({ href, label }: { href: string; label: string }) {
         className="relative ml-[12px] size-[clamp(34px,2.1355vw,41px)] -rotate-45 object-contain max-sm:ml-0 max-sm:size-[30px]"
       />
       {/* Was: className="relative mt-[14px] w-[clamp(116px,7.0313vw,135px)] text-[clamp(19px,1.0938vw,21px)] leading-[1.21] text-cream" */}
-      <span className="relative mt-[14px] w-[clamp(116px,7.0313vw,135px)] text-[clamp(19px,1.0938vw,21px)] leading-[1.21] text-cream max-sm:mt-[10px] max-sm:w-[110px] max-sm:text-[17px]">
+      {/* Was: text-[clamp(19px,1.0938vw,21px)] (floored at 19px). Now floors at 16px. */}
+      <span className="relative mt-[14px] w-[clamp(116px,7.0313vw,135px)] text-[clamp(16px,1.0938vw,21px)] leading-[1.21] text-cream max-sm:mt-[10px] max-sm:w-[110px] max-sm:text-[17px]">
         {label}
       </span>
     </Link>
