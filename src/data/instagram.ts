@@ -34,9 +34,9 @@ export const INSTAGRAM_POST_COUNT = 5;
  * so the section never renders empty.
  */
 export const fallbackInstagramPosts: InstagramPost[] = [
-  { id: "f1", mediaType: "IMAGE", mediaUrl: img("skin-care.jpg"), permalink: instagramProfile.url, caption: "Skin care" },
-  { id: "f2", mediaType: "IMAGE", mediaUrl: img("hair-care.jpeg"), permalink: instagramProfile.url, caption: "Hair care" },
-  { id: "f3", mediaType: "IMAGE", mediaUrl: img("body-care.jpg"), permalink: instagramProfile.url, caption: "Body care" },
-  { id: "f4", mediaType: "IMAGE", mediaUrl: img("men-care.jpg"), permalink: instagramProfile.url, caption: "Men's care" },
-  { id: "f5", mediaType: "IMAGE", mediaUrl: img("baby-care.jpg"), permalink: instagramProfile.url, caption: "Baby care" },
+  { id: "f1", mediaType: "IMAGE", mediaUrl: img("post-1.jpg"), permalink: instagramProfile.url, caption: "Skin care" },
+  { id: "f2", mediaType: "IMAGE", mediaUrl: img("post-2.jpg"), permalink: instagramProfile.url, caption: "Hair care" },
+  { id: "f3", mediaType: "IMAGE", mediaUrl: img("post-3.jpg"), permalink: instagramProfile.url, caption: "Body care" },
+  { id: "f4", mediaType: "IMAGE", mediaUrl: img("post-4.jpg"), permalink: instagramProfile.url, caption: "Men's care" },
+  { id: "f5", mediaType: "IMAGE", mediaUrl: img("post-5.jpg"), permalink: instagramProfile.url, caption: "Baby care" },
 ];
