@@ -96,6 +96,17 @@ export function isIndexable(site: SiteSettings): boolean {
   return typeof site.search_indexing === "boolean" ? site.search_indexing : SITE_INDEXABLE;
 }
 
+/** A page's robots metadata, with the same googleBot preview limits as the root layout when it can be indexed. */
+function pageRobots(index: boolean, follow: boolean): Metadata["robots"] {
+  return {
+    index,
+    follow,
+    googleBot: index
+      ? { index, follow, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 }
+      : { index, follow },
+  };
+}
+
 /** The X (Twitter) account credited on shared links, "@handle" (CMS → Search engines → Sharing), or undefined. */
 export function twitterHandle(site: SiteSettings): string | undefined {
   const h = site.twitter_handle?.trim().replace(/^https?:\/\/(www\.)?(twitter|x)\.com\//i, "").replace(/\/.*$/, "");
@@ -319,7 +330,10 @@ export async function seoMetadata(
     },
     // While indexing is off (CMS → Site settings → Search engines) every page keeps the root layout's
     // noindex; once on, a page set to "noindex" in the CMS still keeps out of search.
-    ...(isIndexable(site) && robots ? { robots: { index: !robots.includes("noindex"), follow: !robots.includes("nofollow") } } : {}),
+    // Was: ...(isIndexable(site) && robots ? { robots: { index: !robots.includes("noindex"), follow: !robots.includes("nofollow") } } : {}),
+    // That replaced the root layout's robots object, dropping its googleBot extras. Now an indexable page keeps them
+    // (large image previews, full snippets); a page set to "noindex" sends noindex to Googlebot too.
+    ...(isIndexable(site) && robots ? { robots: pageRobots(!robots.includes("noindex"), !robots.includes("nofollow")) } : {}),
   };
 }
 
