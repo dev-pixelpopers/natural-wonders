@@ -18,12 +18,12 @@ export function SlideNav({
   className?: string;
 }) {
   const arrow =
-    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white";
+    "flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white";
 
   return (
     <div className={`flex items-center justify-center gap-[14px] ${className}`}>
       <button type="button" onClick={() => onSelect((active - 1 + count) % count)} className={arrow} aria-label={`Previous ${itemLabel}`}>
-        <span aria-hidden className="inline-block rotate-180 font-mono text-sm leading-none">
+        <span aria-hidden className="inline-block rotate-180 font-mono text-[20px] leading-none">
           →
         </span>
       </button>
@@ -41,18 +41,17 @@ export function SlideNav({
             {/* 24px hit area (WCAG 2.5.8) around the visual dot */}
             <span
               aria-hidden
-              className={`block rounded-full transition-all duration-300 ${
-                active === i
-                  ? "h-2.5 w-7 bg-mint shadow-[0_0_8px_rgba(194,255,214,0.6)] forced-colors:bg-[Highlight]"
-                  : "h-2.5 w-2.5 bg-[#C2FFD6]/40 group-hover:bg-[#C2FFD6]/70 forced-colors:bg-[CanvasText]"
-              }`}
+              className={`block rounded-full transition-all duration-300 ${active === i
+                ? "h-2.5 w-7 bg-mint shadow-[0_0_8px_rgba(194,255,214,0.6)] forced-colors:bg-[Highlight]"
+                : "h-2.5 w-2.5 bg-[#C2FFD6]/40 group-hover:bg-[#C2FFD6]/70 forced-colors:bg-[CanvasText]"
+                }`}
             />
           </button>
         ))}
       </div>
 
       <button type="button" onClick={() => onSelect((active + 1) % count)} className={arrow} aria-label={`Next ${itemLabel}`}>
-        <span aria-hidden className="font-mono text-sm leading-none">
+        <span aria-hidden className="font-mono text-[20px] leading-none">
           →
         </span>
       </button>

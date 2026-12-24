@@ -235,56 +235,56 @@ export function Testimonials({ testimonials, heading }: { testimonials: Testimon
           keeps the tilted cards' corners from being clipped. */}
       {/* Tapping, clicking or swiping the reviews or their arrows/dots stops autoplay for good */}
       <div onPointerDown={() => setStopped(true)}>
-      <div
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Customer reviews"
-        // className="mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
-        className="relative mx-auto mt-[clamp(40px,3.6459vw,70px)] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
-      >
-        {/* Pause / play: hidden until reached with Tab, always found by screen readers (WCAG 2.2.2) */}
-        <MotionToggle
-          paused={autoplayOff}
-          onToggle={() => setStopped(!autoplayOff)}
-          label="automatic review rotation"
-        />
-        <ul
-          aria-live={autoplayOff ? "polite" : "off"}
-          className="flex items-stretch motion-reduce:transition-none"
-          style={{
-            transform: `translateX(calc(${-index} * 100% / var(--v)))`,
-            transition: animate ? `transform ${SLIDE_MS}ms cubic-bezier(0.65, 0, 0.35, 1)` : "none",
-          }}
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Customer reviews"
+          // className="mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
+          className="relative mx-auto mt-[clamp(40px,3.6459vw,70px)] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
         >
-          {track.map((t, i) => (
-            <li
-              key={i}
-              aria-hidden={i >= total || undefined}
-              aria-roledescription="slide"
-              aria-label={i < total ? `Review ${i + 1} of ${total}` : undefined}
-              className="flex shrink-0 grow-0 basis-[calc(100%/var(--v))] justify-center px-4 lg:px-[clamp(16px,1.5625vw,30px)]"
-            >
-              <TestimonialCard t={t} />
-            </li>
-          ))}
-        </ul>
-      </div>
+          {/* Pause / play: hidden until reached with Tab, always found by screen readers (WCAG 2.2.2) */}
+          <MotionToggle
+            paused={autoplayOff}
+            onToggle={() => setStopped(!autoplayOff)}
+            label="automatic review rotation"
+          />
+          <ul
+            aria-live={autoplayOff ? "polite" : "off"}
+            className="flex items-stretch motion-reduce:transition-none"
+            style={{
+              transform: `translateX(calc(${-index} * 100% / var(--v)))`,
+              transition: animate ? `transform ${SLIDE_MS}ms cubic-bezier(0.65, 0, 0.35, 1)` : "none",
+            }}
+          >
+            {track.map((t, i) => (
+              <li
+                key={i}
+                aria-hidden={i >= total || undefined}
+                aria-roledescription="slide"
+                aria-label={i < total ? `Review ${i + 1} of ${total}` : undefined}
+                className="flex shrink-0 grow-0 basis-[calc(100%/var(--v))] justify-center px-4 lg:px-[clamp(16px,1.5625vw,30px)]"
+              >
+                <TestimonialCard t={t} />
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      {/* Interactive Carousel Controls */}
-      <div className="mx-auto mt-[clamp(24px,2.0834vw,40px)] flex items-center justify-center gap-[clamp(14px,1.0417vw,20px)]">
-        <button
-          type="button"
-          onClick={previous}
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white"
-          aria-label="Previous review"
-        >
-          <span className="inline-block rotate-180 font-mono text-sm leading-none">
-            →
-          </span>
-        </button>
+        {/* Interactive Carousel Controls */}
+        <div className="mx-auto mt-[clamp(24px,2.0834vw,40px)] flex items-center justify-center gap-[clamp(14px,1.0417vw,20px)]">
+          <button
+            type="button"
+            onClick={previous}
+            className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white"
+            aria-label="Previous review"
+          >
+            <span className="inline-block rotate-180 font-mono text-[20px] leading-none">
+              →
+            </span>
+          </button>
 
-        {/* Visible pause button replaced by the hidden MotionToggle in the slider (kept the design clean) */}
-        {/* <button
+          {/* Visible pause button replaced by the hidden MotionToggle in the slider (kept the design clean) */}
+          {/* <button
           type="button"
           onClick={() => setStopped(!autoplayOff)}
           className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white"
@@ -295,44 +295,42 @@ export function Testimonials({ testimonials, heading }: { testimonials: Testimon
           </span>
         </button> */}
 
-        {/* Phones: 16 dots (24px tap areas) plus the arrows don't fit one row, so only a 5-dot window that follows the
+          {/* Phones: 16 dots (24px tap areas) plus the arrows don't fit one row, so only a 5-dot window that follows the
             active review is shown below sm (max-sm:hidden on the rest); every dot shows from sm up. */}
-        <div className="flex flex-wrap items-center justify-center">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={`Go to review ${i + 1}`}
-              aria-current={active === i ? "true" : undefined}
-              className={`group flex h-6 min-w-6 cursor-pointer items-center justify-center ${
-                i < dotWindowStart || i >= dotWindowStart + DOT_WINDOW ? "max-sm:hidden" : ""
-              }`}
-            >
-              {/* 24px hit area (WCAG 2.5.8) around the visual dot */}
-              <span
-                aria-hidden
-                className={`block rounded-full transition-all duration-300 ${
-                  active === i
-                    ? "h-2.5 w-7 bg-mint shadow-[0_0_8px_rgba(194,255,214,0.6)] forced-colors:bg-[Highlight]"
-                    : "h-2.5 w-2.5 bg-[#C2FFD6]/40 group-hover:bg-[#C2FFD6]/70 forced-colors:bg-[CanvasText]"
-                }`}
-              />
-            </button>
-          ))}
-        </div>
+          <div className="flex flex-wrap items-center justify-center">
+            {testimonials.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Go to review ${i + 1}`}
+                aria-current={active === i ? "true" : undefined}
+                className={`group flex h-6 min-w-6 cursor-pointer items-center justify-center ${i < dotWindowStart || i >= dotWindowStart + DOT_WINDOW ? "max-sm:hidden" : ""
+                  }`}
+              >
+                {/* 24px hit area (WCAG 2.5.8) around the visual dot */}
+                <span
+                  aria-hidden
+                  className={`block rounded-full transition-all duration-300 ${active === i
+                      ? "h-2.5 w-7 bg-mint shadow-[0_0_8px_rgba(194,255,214,0.6)] forced-colors:bg-[Highlight]"
+                      : "h-2.5 w-2.5 bg-[#C2FFD6]/40 group-hover:bg-[#C2FFD6]/70 forced-colors:bg-[CanvasText]"
+                    }`}
+                />
+              </button>
+            ))}
+          </div>
 
-        <button
-          type="button"
-          onClick={next}
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white"
-          aria-label="Next review"
-        >
-          <span className="inline-block font-mono text-sm leading-none">
-            →
-          </span>
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={next}
+            className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white"
+            aria-label="Next review"
+          >
+            <span className="inline-block font-mono text-[20px] leading-none">
+              →
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );
