@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import Image from "next/image";
 import type { Testimonial } from "@/data/content";
 import { Lines } from "@/components/ui/Lines";
@@ -112,6 +112,9 @@ function TestimonialCard({ t }: { t: Testimonial }) {
 const MAX_VISIBLE = 2;
 /** Slide duration (ms) for one card step. */
 const SLIDE_MS = 700;
+/** Finger travel (px) before a touch counts as a horizontal drag, and before letting go changes the review. */
+const DRAG_START = 8;
+const SWIPE_DISTANCE = 50;
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const subscribeReducedMotion = (cb: () => void) => {
@@ -128,6 +131,9 @@ export function Testimonials({ testimonials, heading }: { testimonials: Testimon
   const [index, setIndex] = useState(0); // first visible card
   const [animate, setAnimate] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
+  // Swipe: how far the strip is dragged (px), null when no drag is under way
+  const [drag, setDrag] = useState<number | null>(null);
+  const touch = useRef<{ id: number; x: number; y: number; dragging: boolean } | null>(null);
   // Visitor's own play/pause choice (WCAG 2.2.2); until they choose, autoplay is off for "reduce motion".
   const [stopped, setStopped] = useState<boolean | null>(null);
   const reduceMotion = useSyncExternalStore(
@@ -164,17 +170,51 @@ export function Testimonials({ testimonials, heading }: { testimonials: Testimon
     setIndex(i);
   };
 
+  // Swipe (touch and pen; a mouse keeps text selection). The strip follows the finger, then settles on the
+  // next or previous review. Vertical swipes still scroll the page (touch-pan-y → pointercancel).
+  const onSwipeStart = (e: PointerEvent) => {
+    if (e.pointerType === "mouse" || !e.isPrimary || total <= 1) return;
+    touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false };
+  };
+
+  const onSwipeMove = (e: PointerEvent<HTMLElement>) => {
+    const start = touch.current;
+    if (!start || start.id !== e.pointerId) return;
+    const dx = e.clientX - start.x;
+    if (!start.dragging) {
+      if (Math.abs(dx) < DRAG_START || Math.abs(dx) <= Math.abs(e.clientY - start.y)) return;
+      start.dragging = true;
+    }
+    // At either end, swap to the identical card at the other end so there is always one to drag in
+    setIndex((i) => (dx > 0 && i === 0 ? total : dx < 0 && i === total ? 0 : i));
+    // One card at most per swipe
+    const card = e.currentTarget.querySelector("li")?.offsetWidth ?? 0;
+    setDrag(Math.max(-card, Math.min(card, dx)));
+  };
+
+  const onSwipeEnd = (e: PointerEvent) => {
+    const start = touch.current;
+    if (!start || start.id !== e.pointerId) return;
+    touch.current = null;
+    if (!start.dragging) return;
+    setDrag(null);
+    setAnimate(true);
+    const dx = e.clientX - start.x;
+    if (e.type === "pointercancel" || Math.abs(dx) < SWIPE_DISTANCE) return; // slides back
+    setIndex((i) => (dx < 0 ? (i % total) + 1 : (i || total) - 1));
+  };
+
   // After sliding onto the clones, snap back to the matching real card invisibly once the
   // slide has finished. Time-based rather than `transitionend`, which may not fire when the
   // tab is in the background.
   useEffect(() => {
-    if (index < total) return;
+    if (index < total || drag !== null) return;
     const id = setTimeout(() => {
       setAnimate(false);
       setIndex((i) => i - total);
     }, SLIDE_MS);
     return () => clearTimeout(id);
-  }, [index, total]);
+  }, [index, total, drag]);
 
   // Autoplay: one card per tick
   useEffect(() => {
@@ -240,7 +280,11 @@ export function Testimonials({ testimonials, heading }: { testimonials: Testimon
           aria-roledescription="carousel"
           aria-label="Customer reviews"
           // className="mx-auto mt-[70px] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
-          className="relative mx-auto mt-[clamp(40px,3.6459vw,70px)] max-w-[1400px] overflow-hidden py-8 [--v:1] lg:[--v:2]"
+          className="relative mx-auto mt-[clamp(40px,3.6459vw,70px)] max-w-[1400px] touch-pan-y touch-pinch-zoom overflow-hidden py-8 [--v:1] lg:[--v:2]"
+          onPointerDown={onSwipeStart}
+          onPointerMove={onSwipeMove}
+          onPointerUp={onSwipeEnd}
+          onPointerCancel={onSwipeEnd}
         >
           {/* Pause / play: hidden until reached with Tab, always found by screen readers (WCAG 2.2.2) */}
           <MotionToggle
@@ -252,8 +296,8 @@ export function Testimonials({ testimonials, heading }: { testimonials: Testimon
             aria-live={autoplayOff ? "polite" : "off"}
             className="flex items-stretch motion-reduce:transition-none"
             style={{
-              transform: `translateX(calc(${-index} * 100% / var(--v)))`,
-              transition: animate ? `transform ${SLIDE_MS}ms cubic-bezier(0.65, 0, 0.35, 1)` : "none",
+              transform: `translateX(calc(${-index} * 100% / var(--v) + ${drag ?? 0}px))`,
+              transition: animate && drag === null ? `transform ${SLIDE_MS}ms cubic-bezier(0.65, 0, 0.35, 1)` : "none",
             }}
           >
             {track.map((t, i) => (

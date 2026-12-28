@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* deck: phones below 600px with motion allowed. The scroll-driven mobile animations (Why Work With Us
-   cards arcing in one by one, the Instagram card deck) lay their items out for it; with reduced motion
+   cards arcing in one by one) lay their items out for it; with reduced motion
    the normal grid stays. Must match DECK_QUERY in src/lib/design.ts. */
 @custom-variant deck {
   @media (max-width: 599.98px) and (prefers-reduced-motion: no-preference) {
