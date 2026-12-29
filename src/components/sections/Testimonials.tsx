@@ -7,6 +7,7 @@ import type { Testimonial } from "@/data/content";
 import { Lines } from "@/components/ui/Lines";
 import { img } from "@/lib/design";
 import { MotionToggle } from "@/components/ui/MotionToggle";
+import { SliderArrow } from "@/components/ui/SliderArrow";
 
 const CORNERS = [
   "-top-[3px] -left-[3px]",
@@ -322,9 +323,10 @@ export function Testimonials({ testimonials, heading }: { testimonials: Testimon
             className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white"
             aria-label="Previous review"
           >
-            <span className="inline-block rotate-180 font-mono text-[20px] leading-none">
+            {/* <span className="inline-block rotate-180 font-mono text-[20px] leading-none">
               →
-            </span>
+            </span> */}
+            <SliderArrow direction="prev" />
           </button>
 
           {/* Visible pause button replaced by the hidden MotionToggle in the slider (kept the design clean) */}
@@ -370,9 +372,10 @@ export function Testimonials({ testimonials, heading }: { testimonials: Testimon
             className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/80 transition-all hover:border-white/60 hover:text-white"
             aria-label="Next review"
           >
-            <span className="inline-block font-mono text-[20px] leading-none">
+            {/* <span className="inline-block font-mono text-[20px] leading-none">
               →
-            </span>
+            </span> */}
+            <SliderArrow direction="next" />
           </button>
         </div>
       </div>

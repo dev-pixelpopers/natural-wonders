@@ -1,3 +1,5 @@
+import { SliderArrow } from "@/components/ui/SliderArrow";
+
 /**
  * Phone slider controls: previous / next arrows and one dot per slide, styled like the Testimonials controls.
  * Used under the Capabilities sliders below sm, where the scrolling tab strip doesn't read as a slider
@@ -23,9 +25,10 @@ export function SlideNav({
   return (
     <div className={`flex items-center justify-center gap-[14px] ${className}`}>
       <button type="button" onClick={() => onSelect((active - 1 + count) % count)} className={arrow} aria-label={`Previous ${itemLabel}`}>
-        <span aria-hidden className="inline-block rotate-180 font-mono text-[20px] leading-none">
+        {/* <span aria-hidden className="inline-block rotate-180 font-mono text-[20px] leading-none">
           →
-        </span>
+        </span> */}
+        <SliderArrow direction="prev" />
       </button>
 
       <div className="flex items-center">
@@ -51,9 +54,10 @@ export function SlideNav({
       </div>
 
       <button type="button" onClick={() => onSelect((active + 1) % count)} className={arrow} aria-label={`Next ${itemLabel}`}>
-        <span aria-hidden className="font-mono text-[20px] leading-none">
+        {/* <span aria-hidden className="font-mono text-[20px] leading-none">
           →
-        </span>
+        </span> */}
+        <SliderArrow direction="next" />
       </button>
     </div>
   );
